@@ -1,59 +1,44 @@
-```
+```gitignore
 # Python
 __pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-
-# Virtual environments
-venv/
-ENV/
-env.bak/
-.venv/
-
-# IDE
-.vscode/
-.idea/
+*.pyc
+*.pyo
+*.pyd
+*.py~
+*.py.class
+*.py.backup
 *.swp
 *.swo
 
-# Logs
-*.log
-
-# Environment variables
+# Dependencies
+venv/
+.venv/
 .env
 .env.local
 *.env.*
 
-# Coverage reports
-.coverage
-htmlcov/
-.coverage.*
+# Build and distribution artifacts
+build/
+dist/
+*.egg-info/
+
+# Logs
+*.log
 
 # Temporary files
 *.tmp
+*~
+
+# Coverage reports
+.coverage
+htmlcov/
+coverage/
+
+# IDE
+.vscode/
+.idea/
+
+# System
 .DS_Store
 Thumbs.db
-
-# Output directories
-output/
-
-# Temp phases
-temp_phases/
 ```

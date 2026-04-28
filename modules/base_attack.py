@@ -52,10 +52,112 @@ from pathlib import Path
 import json
 import hashlib
 from enum import Enum
+import uuid
 
 import httpx
 
 logger = logging.getLogger("bbrah.module")
+
+
+# ── Baseline Manager (NEW - False Positive Reduction) ─────────────────────────────
+class BaselineManager:
+    """
+    Records clean request fingerprints for a given URL.
+    Used to later decide if a response is truly anomalous.
+    """
+    def __init__(self):
+        self.baselines: Dict[str, dict] = {}
+
+    async def record_baseline(self, session: httpx.AsyncClient, url: str) -> dict:
+        """Send a clean GET to `url` and store baseline metrics."""
+        try:
+            resp = await session.get(url, headers={"User-Agent": session.headers.get("User-Agent", "")})
+            content = resp.text
+            baseline = {
+                "status": resp.status_code,
+                "length": len(content),
+                "time": resp.elapsed.total_seconds(),
+                "body_sample": content[:200],         # first 200 chars
+                "headers": dict(resp.headers),
+            }
+            self.baselines[url] = baseline
+            return baseline
+        except Exception:
+            return {}
+
+    def get_baseline(self, url: str) -> dict:
+        return self.baselines.get(url, {})
+
+
+# ── Nonce Payload Factory (NEW - False Positive Reduction) ────────────────────────
+class NoncePayloadFactory:
+    """
+    Injects unique nonces into payloads to verify they originate from our requests.
+    """
+    @staticmethod
+    def inject_nonce(payload: str, context: str = "html") -> tuple[str, str]:
+        """
+        Returns (modified_payload, nonce).
+        The nonce is embedded in a way that doesn't break the payload.
+        """
+        nonce = uuid.uuid4().hex[:12]
+        if context == "html":
+            if "<script>" in payload:
+                modified = payload.replace("alert(1)", f"alert(`{nonce}`)")
+            else:
+                modified = f"{payload}<!--{nonce}-->"
+        elif context == "sql":
+            modified = f"{payload} /*{nonce}*/"
+        else:
+            modified = f"{payload}{nonce}"
+        return modified, nonce
+
+    @staticmethod
+    def verify_nonce(response_body: str, nonce: str) -> bool:
+        """Check that the exact nonce string appears in the response."""
+        return nonce in response_body
+
+
+# ── Response Analyzer (NEW - False Positive Reduction) ─────────────────────────────
+class ResponseAnalyzer:
+    """
+    Enforces strict Proof-of-Execution before reporting vulnerabilities.
+    """
+    SQL_ERROR_PATTERNS = [
+        "you have an error in your sql syntax", "mysql_fetch", "ora-", "postgresql",
+        "sqlite", "microsoft ole db", "unclosed quotation mark", "syntax error",
+        "warning.*mysql", "valid mysql result", "mysql resultset", "mysql_numrows",
+        "supplied argument is not a valid mysql", "invalid query", "sql syntax"
+    ]
+    TIME_THRESHOLD_MULTIPLIER = 5
+    TIME_ABSOLUTE_MINIMUM = 4.0
+
+    def check_reflected_xss(self, response_body: str, payload: str, nonce: str = None) -> tuple[bool, str]:
+        """XSS confirmed ONLY if nonce (or raw payload) exists in HTML."""
+        if nonce and nonce in response_body:
+            base_payload = payload.split(f"<!--{nonce}-->")[0] if f"<!--{nonce}-->" in payload else payload
+            if base_payload in response_body or nonce in response_body:
+                return True, f"Reflected XSS with nonce {nonce}."
+            return False, "Nonce reflected but base payload missing."
+        if payload in response_body:
+            return True, f"Reflected XSS: '{payload}' found in source."
+        return False, "XSS payload not reflected."
+
+    def check_error_based_sqli(self, response_body: str) -> tuple[bool, str]:
+        """SQLi confirmed ONLY if SQL error keywords are present."""
+        body_lower = response_body.lower()
+        for pattern in self.SQL_ERROR_PATTERNS:
+            if pattern in body_lower:
+                return True, f"Error-based SQLi: DB error '{pattern}' detected."
+        return False, "No SQL error indicators found."
+
+    def check_time_based_sqli(self, response_time: float, baseline_time: float) -> tuple[bool, str]:
+        """Confirmed ONLY if response time exceeds dynamic + absolute thresholds."""
+        dynamic_threshold = baseline_time * self.TIME_THRESHOLD_MULTIPLIER
+        effective_threshold = max(dynamic_threshold, self.TIME_ABSOLUTE_MINIMUM)
+        if response_time > effective_threshold:
+            return True, f"Time-based SQLi: {response_time:.2f}s >> threshold {effective_threshold:.2f}s."
+        return False, f"No timing anomaly: {response_time:.2f}s within limit {effective_threshold:.2f}s."
 
 
 # ── Argument descriptor (pwncat pattern) ──────────────────────────────────────────
@@ -299,6 +401,52 @@ class AttackModule(ABC):
         self._findings: List[Finding] = []
         self._waf_detected = False
         self._progress = 0.0
+        self.baseline_mgr = BaselineManager()       # <-- NEW: Baseline Manager
+        
+    async def _establish_baseline_if_needed(self, url: str):
+        """Ensure a clean baseline exists for `url`."""
+        if url not in self.baseline_mgr.baselines:
+            await self.baseline_mgr.record_baseline(self._session, url)
+
+    def _verify_finding(self, result: 'AttackResult', baseline: dict = None) -> bool:
+        """
+        Strict verification gate. Returns True only if finding passes
+        evidence‑based checks (overridable per module).
+        
+        Default: at least one strong indicator (not just status code).
+        """
+        # If the module sets a confidence < 0.3, consider it noise
+        if result.confidence < 0.3:
+            return False
+        
+        # If baseline exists, ensure response isn't just a generic error page
+        if baseline and result.response:
+            resp_len = len(result.response)
+            base_len = baseline.get("length", 0)
+            # If the response length is very close to the baseline length
+            # AND the response body doesn't contain any module-specific marker,
+            # it's likely a normal variation → reject.
+            if abs(resp_len - base_len) < 50 and not result.evidence:
+                return False
+        
+        return True
+
+    def add_result_verified(self, result: AttackResult, baseline_url: str = None):
+        """Add a finding only if it passes strict verification, else mark as FP."""
+        baseline = self.baseline_mgr.get_baseline(baseline_url) if baseline_url else None
+        if self._verify_finding(result, baseline):
+            self.add_result(result)
+        else:
+            logger.info("Finding rejected by strict verification: %s", result.vulnerability_type)
+            # Auto-mark in the Brain as false positive
+            try:
+                from modules.learning_core import brain_instance
+                brain_instance.mark_as_false_positive(
+                    finding_hash="auto_" + hashlib.md5(json.dumps(result.to_dict()).encode()).hexdigest()[:12],
+                    reason="Auto-rejected by strict verification"
+                )
+            except Exception:
+                pass
         
     async def __aenter__(self):
         """Initialize HTTP session."""

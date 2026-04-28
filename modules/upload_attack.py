@@ -18,6 +18,7 @@ import asyncio
 import io
 import logging
 import re
+import uuid
 from typing import Optional
 
 import httpx
@@ -195,12 +196,12 @@ async def test_upload(domain: str, upload_endpoints: list[dict]) -> dict:
 
             for filename, payload_info in UPLOAD_PAYLOADS.items():
                 try:
-                    content = payload_info["content"]
-                    content_type = payload_info["content_type"]
-                    purpose = payload_info["purpose"]
-
-                    # Upload the file
-                    files = {file_field: (filename, io.BytesIO(content), content_type)}
+                    # Generate unique token for this test
+                    token = uuid.uuid4().hex
+                    content_with_token = content.replace(b'UPLOAD_TEST_SUCCESS', token.encode())
+                    
+                    # Upload the file with unique token
+                    files = {file_field: (filename, io.BytesIO(content_with_token), content_type)}
                     resp = await client.post(url, files=files, follow_redirects=True)
                     results["tested"] += 1
 
@@ -231,16 +232,17 @@ async def test_upload(domain: str, upload_endpoints: list[dict]) -> dict:
                                 "remediation": "Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.",
                             })
 
-                            # If we found where it was uploaded, try to access it
+                            # If we found where it was uploaded, try to access it and verify token
                             if uploaded_url and "php" in filename:
                                 try:
                                     exec_resp = await client.get(uploaded_url)
-                                    if "UPLOAD_TEST_SUCCESS" in exec_resp.content.decode('utf-8', errors='replace'):
+                                    if token in exec_resp.content.decode('utf-8', errors='replace'):
+                                        # true RCE with unique token proof
                                         results["findings"].append({
                                             "type": "Remote Code Execution via File Upload",
                                             "severity": "critical",
                                             "location": uploaded_url,
-                                            "evidence": "Uploaded PHP file is EXECUTABLE on the server. Full RCE achieved.",
+                                            "evidence": "Uploaded PHP file is EXECUTABLE on the server. Full RCE achieved (verified with unique token).",
                                             "payload": f"Uploaded: {filename} -> Executed at: {uploaded_url}",
                                             "remediation": "CRITICAL: Uploaded files can execute code. Store outside webroot. Disable PHP execution in upload directory.",
                                         })

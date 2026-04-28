@@ -856,21 +856,34 @@ async def fingerprint_waf(domain: str) -> dict:
                     "engine": "evilwaf",
                 }
 
-        # Select best match
+        # Select best match with CONSENSUS REQUIREMENT (Fix: Reduce false WAF detections)
         if all_candidates:
             best_waf = max(all_candidates, key=lambda k: all_candidates[k]["score"])
             best_data = all_candidates[best_waf]
             
-            result["detected"] = best_waf
-            result["confidence"] = min(best_data["score"], 100)
-            result["evidence"] = list(set(best_data["evidence"]))[:10]  # Dedupe, limit to 10
-            result["engines_used"] = best_data.get("engines", [best_data["engine"]])
+            # === NEW: Strict consensus check ===
+            # Only report WAF if: (1) score >= 50 OR (2) >=2 engines agree
+            num_engines = len(best_data.get("engines", [best_data.get("engine", "")]))
+            confidence_score = min(best_data["score"], 100)
             
-            # Get bypass payloads
-            result["bypass_payloads"] = WAF_BYPASSES.get(best_waf, WAF_BYPASSES.get("default", {}))
-            
-            # Include all detected WAFs with scores
-            result["all_detected"] = {k: v["score"] for k, v in all_candidates.items()}
+            if confidence_score >= 50 or num_engines >= 2:
+                result["detected"] = best_waf
+                result["confidence"] = confidence_score
+                result["evidence"] = list(set(best_data["evidence"]))[:10]  # Dedupe, limit to 10
+                result["engines_used"] = best_data.get("engines", [best_data["engine"]])
+                
+                # Get bypass payloads
+                result["bypass_payloads"] = WAF_BYPASSES.get(best_waf, WAF_BYPASSES.get("default", {}))
+                
+                # Include all detected WAFs with scores
+                result["all_detected"] = {k: v["score"] for k, v in all_candidates.items()}
+            else:
+                # Not enough confidence or consensus → No WAF detected (avoid FP)
+                logger.debug(f"WAF candidate '{best_waf}' rejected: score={confidence_score}, engines={num_engines}")
+                result["detected"] = None
+                result["confidence"] = 0
+                result["evidence"] = []
+                result["bypass_payloads"] = WAF_BYPASSES.get("default", {})
         else:
             result["detected"] = None
             result["confidence"] = 0
