@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "domains": {
+    "test-verify.com": {
+      "scans": [
+        {
+          "date": "2026-04-15 21:18",
+          "subdomain": "test-verify.com",
+          "real_findings": 1,
+          "false_positives": 1,
+          "tech_stack": [
+            "python",
+            "django"
+          ]
+        }
+      ],
+      "tech_stack": [
+        "django",
+        "python"
+      ],
+      "real_findings_by_type": {
+        "xss": 1
+      },
+      "false_positives_by_type": {
+        "ssti": 1
+      },
+      "waf_history": []
+    },
+    "allizom.org": {
+      "scans": [
+        {
+          "date": "2026-04-15 22:02",
+          "subdomain": "addons.allizom.org",
+          "real_findings": 5,
+          "false_positives": 0,
+          "tech_stack": []
+        }
+      ],
+      "tech_stack": [],
+      "real_findings_by_type": {
+        "other": 4,
+        "oauth": 1
+      },
+      "false_positives_by_type": {},
+      "waf_history": [
+        {
+          "waf": "ModSecurity",
+          "bypass_success": 6,
+          "bypass_total": 115,
+          "date": "2026-04-15"
+        }
+      ]
+    }
+  },
+  "global_stats": {
+    "total_scans": 2,
+    "total_fp_learned": 1
+  }
+}

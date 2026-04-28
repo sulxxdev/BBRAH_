@@ -1,0 +1,2252 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Security Assessment Report - demo.testfire.net</title>
+<style>
+@page { size: A4; margin: 20mm; }
+@media print { .no-print { display: none; } .page-break { page-break-before: always; } }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Arial, sans-serif; color: #1a1a2e; background: #fff; line-height: 1.6; font-size: 13px; }
+
+.cover { background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3e 50%, #0d0d2b 100%); color: #e0e0ff; padding: 80px 60px; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+.cover h1 { font-size: 36px; color: #00ffcc; margin-bottom: 10px; letter-spacing: 2px; }
+.cover h2 { font-size: 22px; color: #8888cc; margin-bottom: 40px; }
+.cover .meta { font-size: 14px; color: #6666aa; line-height: 2; }
+.cover .meta strong { color: #aaaaee; }
+.cover .classification { margin-top: 40px; padding: 15px 25px; border: 2px solid #ff0040; color: #ff0040; display: inline-block; font-weight: bold; font-size: 14px; letter-spacing: 3px; }
+
+.section { padding: 30px 40px; }
+.section h2 { font-size: 20px; color: #1a1a3e; border-bottom: 3px solid #00cccc; padding-bottom: 8px; margin-bottom: 20px; }
+.section h3 { font-size: 16px; color: #333; margin: 15px 0 8px; }
+
+.exec-summary { background: #f5f5ff; padding: 25px; border-radius: 8px; margin: 15px 0; }
+.risk-box { display: inline-block; padding: 10px 25px; background: #ff0040; color: #fff; font-size: 18px; font-weight: bold; border-radius: 5px; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin: 20px 0; }
+.stat-card { background: #f0f0f8; padding: 15px; border-radius: 8px; text-align: center; }
+.stat-card .number { font-size: 28px; font-weight: bold; color: #1a1a3e; }
+.stat-card .label { font-size: 11px; color: #666; text-transform: uppercase; letter-spacing: 1px; }
+
+.finding { border: 1px solid #ddd; border-radius: 8px; margin: 15px 0; overflow: hidden; }
+.finding-header { padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; }
+.finding-body { padding: 15px 20px; }
+.finding-body p { margin: 8px 0; }
+.finding-body .label { font-weight: bold; color: #555; font-size: 11px; text-transform: uppercase; }
+.finding-body .value { margin-top: 3px; }
+.finding-body code { background: #f0f0f5; padding: 2px 6px; border-radius: 3px; font-size: 12px; }
+.finding-body .impact { background: #fff5f5; border-left: 3px solid #ff6600; padding: 10px 15px; margin: 10px 0; font-size: 12px; }
+.finding-body .remediation { background: #f0fff0; border-left: 3px solid #00cc66; padding: 10px 15px; margin: 10px 0; font-size: 12px; }
+.finding-body .cvss { font-family: monospace; font-size: 11px; color: #666; }
+
+.footer { text-align: center; padding: 20px; color: #999; font-size: 11px; border-top: 1px solid #eee; }
+table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+th { background: #1a1a3e; color: #fff; padding: 10px; text-align: left; font-size: 12px; }
+td { padding: 8px 10px; border-bottom: 1px solid #eee; font-size: 12px; }
+tr:nth-child(even) { background: #f8f8fc; }
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover">
+    <h1>SECURITY ASSESSMENT REPORT</h1>
+    <h2>demo.testfire.net</h2>
+    <div class="meta">
+        <strong>Date:</strong> April 16, 2026<br>
+        <strong>Assessor:</strong> Automated Bug Bounty Agent v1.0<br>
+        <strong>Methodology:</strong> OWASP Testing Guide v4.2 + Custom Attack Chains<br>
+        <strong>Scope:</strong> External web application penetration test<br>
+        <strong>Total Findings:</strong> 62<br>
+        <strong>Overall Risk:</strong> <span style="color:#ff0040;font-weight:bold">CRITICAL</span><br>
+        <strong>Estimated Bounty Range:</strong> $21,400 - $214,200 USD
+    </div>
+    <div class="classification">CONFIDENTIAL</div>
+</div>
+
+<!-- EXECUTIVE SUMMARY -->
+<div class="section page-break">
+    <h2>1. Executive Summary</h2>
+    <div class="exec-summary">
+        <p>A comprehensive security assessment was conducted against <strong>demo.testfire.net</strong> on April 16, 2026. 
+        The assessment identified <strong>62 security findings</strong> across multiple vulnerability categories.</p>
+        <p style="margin-top:15px">Overall Risk Rating: <span class="risk-box">CRITICAL</span></p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="number" style="color:#ff0040">8</div>
+            <div class="label">Critical</div>
+        </div>
+        <div class="stat-card">
+            <div class="number" style="color:#ff6600">16</div>
+            <div class="label">High</div>
+        </div>
+        <div class="stat-card">
+            <div class="number" style="color:#ffaa00">36</div>
+            <div class="label">Medium</div>
+        </div>
+        <div class="stat-card">
+            <div class="number" style="color:#00ccff">2</div>
+            <div class="label">Low/Info</div>
+        </div>
+    </div>
+
+    <h3>Key Metrics</h3>
+    <table>
+        <tr><td><strong>Total Findings</strong></td><td>62</td></tr>
+        <tr><td><strong>Average CVSS Score</strong></td><td>5.7</td></tr>
+        <tr><td><strong>HTTP Requests Made</strong></td><td>1049</td></tr>
+        <tr><td><strong>Attack Chains Discovered</strong></td><td>3</td></tr>
+        <tr><td><strong>Estimated Bounty Range</strong></td><td>$21,400 - $214,200 USD</td></tr>
+    </table>
+</div>
+
+<!-- FINDINGS SUMMARY TABLE -->
+<div class="section page-break">
+    <h2>2. Findings Summary</h2>
+    <table>
+        <tr><th>#</th><th>Severity</th><th>CVSS</th><th>Vulnerability</th><th>Location</th></tr>
+        <tr><td>1</td><td><span style="background:#888888;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">INFO</span></td><td>0.0</td><td>No WAF Detected</td><td><code>demo.testfire.net</code></td></tr>
+        <tr><td>2</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Forgotten Endpoint (Wayback)</td><td><code>https://demo.testfire.net/?get=D%3A%2Fdownloads%2FAltoroMutu</code></td></tr>
+        <tr><td>3</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Forgotten Endpoint (Wayback)</td><td><code>https://demo.testfire.net/?get=D%3A%2Fdownloads%2FAltoroMutu</code></td></tr>
+        <tr><td>4</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Forgotten Endpoint (Wayback)</td><td><code>https://demo.testfire.net/?fdir=D%3A%2Fdownloads%2FAltoroMut</code></td></tr>
+        <tr><td>5</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>8.2</td><td>Wayback: Backup Files Discovered</td><td><code>1 URLs found</code></td></tr>
+        <tr><td>6</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>8.2</td><td>Wayback: Config Files Discovered</td><td><code>5 URLs found</code></td></tr>
+        <tr><td>7</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Wayback: Debug Endpoints Discovered</td><td><code>2 URLs found</code></td></tr>
+        <tr><td>8</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>6.1</td><td>Reflected XSS</td><td><code>https://demo.testfire.net/index.jsp?content=</code></td></tr>
+        <tr><td>9</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>6.1</td><td>Reflected XSS (POST)</td><td><code>POST https://demo.testfire.net/search.jsp [field: query]</code></td></tr>
+        <tr><td>10</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>10.0</td><td>SQL Injection (Boolean-based POST)</td><td><code>POST https://demo.testfire.net/doLogin [field: passw]</code></td></tr>
+        <tr><td>11</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>4.3</td><td>Cross-Site Request Forgery (CSRF)</td><td><code>POST https://demo.testfire.net/doLogin</code></td></tr>
+        <tr><td>12</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>4.3</td><td>Cross-Site Request Forgery (CSRF)</td><td><code>POST https://demo.testfire.net/sendFeedback</code></td></tr>
+        <tr><td>13</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>7.5</td><td>Local File Inclusion (PHP filter)</td><td><code>https://demo.testfire.net/index.jsp?content=</code></td></tr>
+        <tr><td>14</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>7.5</td><td>Local File Inclusion (PHP filter)</td><td><code>https://demo.testfire.net/default.jsp?content=</code></td></tr>
+        <tr><td>15</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>7.5</td><td>Local File Inclusion (PHP filter)</td><td><code>https://demo.testfire.net/Privacypolicy.jsp?template=</code></td></tr>
+        <tr><td>16</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>6.1</td><td>Context-Aware XSS (html_body)</td><td><code>https://demo.testfire.net/index.jsp?content=</code></td></tr>
+        <tr><td>17</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>6.1</td><td>Context-Aware XSS POST (html_body)</td><td><code>POST https://demo.testfire.net/search.jsp [field: query]</code></td></tr>
+        <tr><td>18</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Response Anomaly (boolean_true)</td><td><code>https://demo.testfire.net/index.jsp?content=' AND '1'='1</code></td></tr>
+        <tr><td>19</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Response Anomaly (boolean_false)</td><td><code>https://demo.testfire.net/index.jsp?content=' AND '1'='2</code></td></tr>
+        <tr><td>20</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Response Anomaly (single_quote)</td><td><code>https://demo.testfire.net/index.jsp?content='</code></td></tr>
+        <tr><td>21</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Response Anomaly (double_quote)</td><td><code>https://demo.testfire.net/index.jsp?content="</code></td></tr>
+        <tr><td>22</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Response Anomaly (backslash)</td><td><code>https://demo.testfire.net/index.jsp?content=\</code></td></tr>
+        <tr><td>23</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Response Anomaly (null_byte)</td><td><code>https://demo.testfire.net/index.jsp?content=%00</code></td></tr>
+        <tr><td>24</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Response Anomaly (template_49)</td><td><code>https://demo.testfire.net/index.jsp?content={{7*7}}</code></td></tr>
+        <tr><td>25</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Response Anomaly (large_value)</td><td><code>https://demo.testfire.net/index.jsp?content=AAAAAAAAAAAAAAAA</code></td></tr>
+        <tr><td>26</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Response Anomaly (negative_id)</td><td><code>https://demo.testfire.net/index.jsp?content=-1</code></td></tr>
+        <tr><td>27</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Response Anomaly (zero_id)</td><td><code>https://demo.testfire.net/index.jsp?content=0</code></td></tr>
+        <tr><td>28</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Response Anomaly (max_int)</td><td><code>https://demo.testfire.net/index.jsp?content=999999999</code></td></tr>
+        <tr><td>29</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Response Anomaly (special_chars)</td><td><code>https://demo.testfire.net/index.jsp?content=<>"';&|`$(){}[]</code></td></tr>
+        <tr><td>30</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Response Anomaly (backslash)</td><td><code>https://demo.testfire.net/default.jsp?content=\</code></td></tr>
+        <tr><td>31</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Response Anomaly (template_49)</td><td><code>https://demo.testfire.net/default.jsp?content={{7*7}}</code></td></tr>
+        <tr><td>32</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Response Anomaly (special_chars)</td><td><code>https://demo.testfire.net/default.jsp?content=<>"';&|`$(){}[</code></td></tr>
+        <tr><td>33</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Response Anomaly (backslash)</td><td><code>https://demo.testfire.net/disclaimer.htm?url=\</code></td></tr>
+        <tr><td>34</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Response Anomaly (template_49)</td><td><code>https://demo.testfire.net/disclaimer.htm?url={{7*7}}</code></td></tr>
+        <tr><td>35</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Response Anomaly (special_chars)</td><td><code>https://demo.testfire.net/disclaimer.htm?url=<>"';&|`$(){}[]</code></td></tr>
+        <tr><td>36</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Response Anomaly (backslash)</td><td><code>https://demo.testfire.net/Privacypolicy.jsp?sec=\</code></td></tr>
+        <tr><td>37</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Response Anomaly (template_49)</td><td><code>https://demo.testfire.net/Privacypolicy.jsp?sec={{7*7}}</code></td></tr>
+        <tr><td>38</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Response Anomaly (special_chars)</td><td><code>https://demo.testfire.net/Privacypolicy.jsp?sec=<>"';&|`$(){</code></td></tr>
+        <tr><td>39</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Response Anomaly (backslash)</td><td><code>https://demo.testfire.net/Privacypolicy.jsp?template=\</code></td></tr>
+        <tr><td>40</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Response Anomaly (template_49)</td><td><code>https://demo.testfire.net/Privacypolicy.jsp?template={{7*7}}</code></td></tr>
+        <tr><td>41</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Response Anomaly (special_chars)</td><td><code>https://demo.testfire.net/Privacypolicy.jsp?template=<>"';&|</code></td></tr>
+        <tr><td>42</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Response Anomaly (backslash)</td><td><code>https://demo.testfire.net/survey_questions.jsp?step=\</code></td></tr>
+        <tr><td>43</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Response Anomaly (template_49)</td><td><code>https://demo.testfire.net/survey_questions.jsp?step={{7*7}}</code></td></tr>
+        <tr><td>44</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.4</td><td>Response Anomaly (special_chars)</td><td><code>https://demo.testfire.net/survey_questions.jsp?step=<>"';&|`</code></td></tr>
+        <tr><td>45</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.3</td><td>Missing Rate Limiting</td><td><code>https://demo.testfire.net/login.jsp</code></td></tr>
+        <tr><td>46</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.3</td><td>Missing Rate Limiting</td><td><code>http://demo.testfire.net/admin/login.aspx%E2%80%93</code></td></tr>
+        <tr><td>47</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>5.3</td><td>Missing Rate Limiting</td><td><code>http://demo.testfire.net:80/bank/login</code></td></tr>
+        <tr><td>48</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>5.3</td><td>Debug Mode Enabled via Parameter</td><td><code>https://demo.testfire.net/search.jsp?debug=true</code></td></tr>
+        <tr><td>49</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>5.3</td><td>Debug Mode Enabled via Parameter</td><td><code>https://demo.testfire.net/search.jsp?debug=1</code></td></tr>
+        <tr><td>50</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>5.3</td><td>Debug Mode Enabled via Parameter</td><td><code>https://demo.testfire.net/search.jsp?test=true</code></td></tr>
+        <tr><td>51</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>5.3</td><td>Debug Mode Enabled via Parameter</td><td><code>https://demo.testfire.net/search.jsp?test=1</code></td></tr>
+        <tr><td>52</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>5.3</td><td>Debug Mode Enabled via Parameter</td><td><code>https://demo.testfire.net/search.jsp?verbose=true</code></td></tr>
+        <tr><td>53</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>5.3</td><td>Debug Mode Enabled via Parameter</td><td><code>https://demo.testfire.net/search.jsp?verbose=1</code></td></tr>
+        <tr><td>54</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>5.3</td><td>Debug Mode Enabled via Parameter</td><td><code>https://demo.testfire.net/search.jsp?internal=true</code></td></tr>
+        <tr><td>55</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>5.3</td><td>Debug Mode Enabled via Parameter</td><td><code>https://demo.testfire.net/search.jsp?internal=1</code></td></tr>
+        <tr><td>56</td><td><span style="background:#888888;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">INFO</span></td><td>0.0</td><td>Second-Order Injection (Planted)</td><td><code>Multiple forms</code></td></tr>
+        <tr><td>57</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>9.3</td><td>SSRF to DIGITALOCEAN Cloud Metadata</td><td><code>https://demo.testfire.net/disclaimer.htm?url=</code></td></tr>
+        <tr><td>58</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>4.2</td><td>Client-Side Prototype Pollution Vector</td><td><code>https://demo.testfire.net/swagger/swagger-ui-standalone-pres</code></td></tr>
+        <tr><td>59</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>4.2</td><td>Client-Side Prototype Pollution Vector</td><td><code>https://demo.testfire.net/swagger/swagger-ui-bundle.js</code></td></tr>
+        <tr><td>60</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>10.0</td><td>CHAIN: XSS + Cookies Without HttpOnly = Session Hijacking</td><td><code>Multiple endpoints (see chain details)</code></td></tr>
+        <tr><td>61</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>10.0</td><td>CHAIN: SQL Injection + Sensitive Data = Full Breach</td><td><code>Multiple endpoints (see chain details)</code></td></tr>
+        <tr><td>62</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>7.5</td><td>CHAIN: Exposed Git + Secrets in Code = Full Compromise</td><td><code>Multiple endpoints (see chain details)</code></td></tr>
+    </table>
+</div>
+
+<!-- DETAILED FINDINGS -->
+<div class="section page-break">
+    <h2>3. Detailed Findings</h2>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#1</strong> <span style="background:#888888;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">INFO</span> No WAF Detected</span>
+            <span style="font-size:16px;font-weight:bold;color:#888888">0.0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>demo.testfire.net</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">No WAF fingerprints found. Target may be unprotected or using an unknown WAF.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This info-severity vulnerability (No WAF Detected) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Consider deploying a WAF (Cloudflare, AWS WAF, ModSecurity) for additional protection.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $100 USD (Top programs: up to $250)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#2</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Forgotten Endpoint (Wayback)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/?get=D%3A%2Fdownloads%2FAltoroMutual_v6%2Fwebsite%2F%2FWS_FTP.LOG</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Old endpoint still responds (HTTP 200, 9405 bytes). Found via Wayback Machine.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>http://demo.testfire.net:80/?get=D%3A%2Fdownloads%2FAltoroMutual_v6%2Fwebsite%2F%2FWS_FTP.LOG</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Forgotten Endpoint (Wayback)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Review if this endpoint should still be accessible. Remove or restrict if deprecated.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#3</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Forgotten Endpoint (Wayback)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/?get=D%3A%2Fdownloads%2FAltoroMutual_v6%2Fwebsite%2F%2Fweb.config</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Old endpoint still responds (HTTP 200, 9405 bytes). Found via Wayback Machine.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>http://demo.testfire.net:80/?get=D%3A%2Fdownloads%2FAltoroMutual_v6%2Fwebsite%2F%2Fweb.config</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Forgotten Endpoint (Wayback)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Review if this endpoint should still be accessible. Remove or restrict if deprecated.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#4</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Forgotten Endpoint (Wayback)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/?fdir=D%3A%2Fdownloads%2FAltoroMutual_v6%2Fwebsite%2F&del=D%3A%2Fdownloads%2FAltoroMutual_v6%2Fwebsite%2F%2Fweb.config</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Old endpoint still responds (HTTP 200, 9405 bytes). Found via Wayback Machine.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>http://demo.testfire.net:80/?fdir=D%3A%2Fdownloads%2FAltoroMutual_v6%2Fwebsite%2F&del=D%3A%2Fdownloads%2FAltoroMutual_v6%2Fwebsite%2F%2Fweb.config</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Forgotten Endpoint (Wayback)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Review if this endpoint should still be accessible. Remove or restrict if deprecated.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#5</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> Wayback: Backup Files Discovered</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">8.2</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>1 URLs found</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Wayback Machine reveals 1 backup files: http://demo.testfire.net:80/.config.php.swp</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This high-severity vulnerability (Wayback: Backup Files Discovered) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Review and remove exposed backup files from production.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$500 - $5,000 USD (Top programs: up to $10,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#6</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> Wayback: Config Files Discovered</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">8.2</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>5 URLs found</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Wayback Machine reveals 5 config files: http://demo.testfire.net:80/bank/queryxpath.aspxhttp://demo.testfire.net/PR/Docs.xml, http://demo.testfire.net:80/administration.config, http://demo.testfire.net:80/.config, http://demo.testfire.net:80/!.htaccess, https://demo.testfire.net/atom.xml</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This high-severity vulnerability (Wayback: Config Files Discovered) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Review and remove exposed config files from production.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$500 - $5,000 USD (Top programs: up to $10,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#7</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Wayback: Debug Endpoints Discovered</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>2 URLs found</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Wayback Machine reveals 2 debug endpoints: http://demo.testfire.net/%EF%82%97http://testasp.acunetix.com/, http://demo.testfire.net/%EF%82%97http://testasp.acunetix.com/%EF%82%97</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Wayback: Debug Endpoints Discovered) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Review and remove exposed debug endpoints from production.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#8</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> Reflected XSS</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">6.1</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/index.jsp?content=</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Payload reflected unescaped in HTML response</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>'-alert(1)-'</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>An attacker can craft malicious links that, when clicked by authenticated users, steal their session cookies, redirect them to phishing pages, or perform actions on their behalf (transfer funds, change passwords, exfiltrate data).</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Sanitize the 'content' parameter. Use output encoding. Implement Content-Security-Policy header.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$500 - $5,000 USD (Top programs: up to $10,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#9</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> Reflected XSS (POST)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">6.1</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.testfire.net/search.jsp [field: query]</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">POST form field 'query' reflects payload unescaped in HTML</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code><script>alert(1)</script></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>An attacker can craft malicious links that, when clicked by authenticated users, steal their session cookies, redirect them to phishing pages, or perform actions on their behalf (transfer funds, change passwords, exfiltrate data).</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Sanitize the 'query' field. Use output encoding.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$500 - $5,000 USD (Top programs: up to $10,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#10</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> SQL Injection (Boolean-based POST)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">10.0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.testfire.net/doLogin [field: passw]</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">TRUE vs FALSE response diff: 2455 bytes. TRUE=6199B, FALSE=8654B, Baseline=8654B</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>TRUE: ' OR '1'='1 | FALSE: ' OR '1'='2</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>An attacker can extract the entire database including customer credentials, PII (names, addresses, emails, phone numbers), financial records, and internal business data. This can lead to mass data breaches, regulatory fines (GDPR/CCPA), and complete loss of customer trust.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Use parameterized queries on 'passw'. Never concatenate user input into SQL.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$1,000 - $10,000 USD (Top programs: up to $25,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#11</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Cross-Site Request Forgery (CSRF)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">4.3</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.testfire.net/doLogin</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Form at https://demo.testfire.net/login.jsp has no CSRF token. Fields: uid, passw, btnSubmit. An attacker can forge requests on behalf of authenticated users.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Form fields: uid, passw, btnSubmit</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>An attacker can trick authenticated users into performing unintended actions (changing passwords, transferring funds, modifying settings) by luring them to a malicious page.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Add a CSRF token to all state-changing forms. Use SameSite cookie attribute.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#12</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Cross-Site Request Forgery (CSRF)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">4.3</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.testfire.net/sendFeedback</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Form at https://demo.testfire.net/feedback.jsp has no CSRF token. Fields: cfile, name, email_addr, subject, submit. An attacker can forge requests on behalf of authenticated users.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Form fields: cfile, name, email_addr, subject, submit, reset</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>An attacker can trick authenticated users into performing unintended actions (changing passwords, transferring funds, modifying settings) by luring them to a malicious page.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Add a CSRF token to all state-changing forms. Use SameSite cookie attribute.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#13</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> Local File Inclusion (PHP filter)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">7.5</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/index.jsp?content=</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">php://filter wrapper works. Can read source code via base64 encoding.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>php://filter/convert.base64-encode/resource=index</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This critical-severity vulnerability (Local File Inclusion (PHP filter)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Disable PHP wrappers. Don't use include() with user input.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$1,000 - $10,000 USD (Top programs: up to $25,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#14</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> Local File Inclusion (PHP filter)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">7.5</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/default.jsp?content=</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">php://filter wrapper works. Can read source code via base64 encoding.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>php://filter/convert.base64-encode/resource=index</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This critical-severity vulnerability (Local File Inclusion (PHP filter)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Disable PHP wrappers. Don't use include() with user input.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$1,000 - $10,000 USD (Top programs: up to $25,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#15</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> Local File Inclusion (PHP filter)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">7.5</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/Privacypolicy.jsp?template=</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">php://filter wrapper works. Can read source code via base64 encoding.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>php://filter/convert.base64-encode/resource=index</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This critical-severity vulnerability (Local File Inclusion (PHP filter)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Disable PHP wrappers. Don't use include() with user input.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$1,000 - $10,000 USD (Top programs: up to $25,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#16</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> Context-Aware XSS (html_body)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">6.1</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/index.jsp?content=</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Reflection context: html_body. Payload broke out of context successfully.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code><details open ontoggle=alert(1)></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This high-severity vulnerability (Context-Aware XSS (html_body)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Context: html_body. Apply context-specific output encoding for 'content'.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$500 - $5,000 USD (Top programs: up to $10,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#17</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> Context-Aware XSS POST (html_body)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">6.1</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.testfire.net/search.jsp [field: query]</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">POST field 'query' reflection context: html_body. Payload broke out.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code><img src=x onerror=alert(1)></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This high-severity vulnerability (Context-Aware XSS POST (html_body)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Context: html_body. Sanitize and encode 'query' field output.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$500 - $5,000 USD (Top programs: up to $10,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#18</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Response Anomaly (boolean_true)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/index.jsp?content=' AND '1'='1</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Param 'content' causes significant response change. Diffs: {'body_length': (10149, 6951), 'body_length_diff': 3198, 'body_changed': True, 'word_count': (787, 472), 'line_count': (203, 141)}</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>' AND '1'='1</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Response Anomaly (boolean_true)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Investigate the 'content' parameter for injection vulnerabilities.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#19</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Response Anomaly (boolean_false)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/index.jsp?content=' AND '1'='2</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Param 'content' causes significant response change. Diffs: {'body_length': (10149, 6951), 'body_length_diff': 3198, 'body_changed': True, 'word_count': (787, 472), 'line_count': (203, 141)}</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>' AND '1'='2</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Response Anomaly (boolean_false)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Investigate the 'content' parameter for injection vulnerabilities.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#20</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Response Anomaly (single_quote)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/index.jsp?content='</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Param 'content' causes significant response change. Diffs: {'body_length': (10149, 6940), 'body_length_diff': 3209, 'body_changed': True, 'word_count': (787, 470), 'line_count': (203, 141)}</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>'</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Response Anomaly (single_quote)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Investigate the 'content' parameter for injection vulnerabilities.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#21</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Response Anomaly (double_quote)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/index.jsp?content="</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Param 'content' causes significant response change. Diffs: {'body_length': (10149, 6940), 'body_length_diff': 3209, 'body_changed': True, 'word_count': (787, 470), 'line_count': (203, 141)}</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>"</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Response Anomaly (double_quote)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Investigate the 'content' parameter for injection vulnerabilities.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#22</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Response Anomaly (backslash)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/index.jsp?content=\</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Param 'content' causes significant response change. Diffs: {'status_code': (200, 400), 'body_length': (10149, 0), 'body_length_diff': 10149, 'body_changed': True, 'word_count': (787, 0), 'line_count': (203, 0), 'title': ('Altoro Mutual', ''), 'content_type': ('text/html;charset=ISO-8859-1', '')}</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>\</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Response Anomaly (backslash)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Investigate the 'content' parameter for injection vulnerabilities.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#23</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Response Anomaly (null_byte)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/index.jsp?content=%00</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Param 'content' causes significant response change. Diffs: {'body_length': (10149, 6940), 'body_length_diff': 3209, 'body_changed': True, 'word_count': (787, 470), 'line_count': (203, 141)}</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>%00</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Response Anomaly (null_byte)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Investigate the 'content' parameter for injection vulnerabilities.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#24</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Response Anomaly (template_49)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/index.jsp?content={{7*7}}</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Param 'content' causes significant response change. Diffs: {'status_code': (200, 400), 'body_length': (10149, 0), 'body_length_diff': 10149, 'body_changed': True, 'word_count': (787, 0), 'line_count': (203, 0), 'title': ('Altoro Mutual', ''), 'content_type': ('text/html;charset=ISO-8859-1', '')}</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>{{7*7}}</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Response Anomaly (template_49)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Investigate the 'content' parameter for injection vulnerabilities.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#25</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Response Anomaly (large_value)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/index.jsp?content=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Param 'content' causes significant response change. Diffs: {'body_length': (10149, 11939), 'body_length_diff': 1790, 'body_changed': True, 'word_count': (787, 470), 'line_count': (203, 141)}</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Response Anomaly (large_value)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Investigate the 'content' parameter for injection vulnerabilities.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#26</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Response Anomaly (negative_id)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/index.jsp?content=-1</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Param 'content' causes significant response change. Diffs: {'body_length': (10149, 6941), 'body_length_diff': 3208, 'body_changed': True, 'word_count': (787, 470), 'line_count': (203, 141)}</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>-1</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Response Anomaly (negative_id)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Investigate the 'content' parameter for injection vulnerabilities.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#27</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Response Anomaly (zero_id)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/index.jsp?content=0</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Param 'content' causes significant response change. Diffs: {'body_length': (10149, 6940), 'body_length_diff': 3209, 'body_changed': True, 'word_count': (787, 470), 'line_count': (203, 141)}</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>0</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Response Anomaly (zero_id)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Investigate the 'content' parameter for injection vulnerabilities.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#28</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Response Anomaly (max_int)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/index.jsp?content=999999999</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Param 'content' causes significant response change. Diffs: {'body_length': (10149, 6948), 'body_length_diff': 3201, 'body_changed': True, 'word_count': (787, 470), 'line_count': (203, 141)}</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>999999999</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Response Anomaly (max_int)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Investigate the 'content' parameter for injection vulnerabilities.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#29</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Response Anomaly (special_chars)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/index.jsp?content=<>"';&|`$(){}[]</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Param 'content' causes significant response change. Diffs: {'status_code': (200, 400), 'body_length': (10149, 0), 'body_length_diff': 10149, 'body_changed': True, 'word_count': (787, 0), 'line_count': (203, 0), 'title': ('Altoro Mutual', ''), 'content_type': ('text/html;charset=ISO-8859-1', '')}</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code><>"';&|`$(){}[]</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Response Anomaly (special_chars)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Investigate the 'content' parameter for injection vulnerabilities.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#30</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Response Anomaly (backslash)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/default.jsp?content=\</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Param 'content' causes significant response change. Diffs: {'status_code': (404, 400), 'body_length': (6958, 0), 'body_length_diff': 6958, 'body_changed': True, 'word_count': (475, 0), 'line_count': (138, 0), 'title': ('Altoro Mutual', ''), 'content_type': ('text/html;charset=ISO-8859-1', '')}</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>\</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Response Anomaly (backslash)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Investigate the 'content' parameter for injection vulnerabilities.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#31</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Response Anomaly (template_49)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/default.jsp?content={{7*7}}</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Param 'content' causes significant response change. Diffs: {'status_code': (404, 400), 'body_length': (6958, 0), 'body_length_diff': 6958, 'body_changed': True, 'word_count': (475, 0), 'line_count': (138, 0), 'title': ('Altoro Mutual', ''), 'content_type': ('text/html;charset=ISO-8859-1', '')}</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>{{7*7}}</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Response Anomaly (template_49)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Investigate the 'content' parameter for injection vulnerabilities.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#32</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Response Anomaly (special_chars)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/default.jsp?content=<>"';&|`$(){}[]</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Param 'content' causes significant response change. Diffs: {'status_code': (404, 400), 'body_length': (6958, 0), 'body_length_diff': 6958, 'body_changed': True, 'word_count': (475, 0), 'line_count': (138, 0), 'title': ('Altoro Mutual', ''), 'content_type': ('text/html;charset=ISO-8859-1', '')}</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code><>"';&|`$(){}[]</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Response Anomaly (special_chars)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Investigate the 'content' parameter for injection vulnerabilities.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#33</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Response Anomaly (backslash)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/disclaimer.htm?url=\</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Param 'url' causes significant response change. Diffs: {'status_code': (200, 400), 'body_length': (2083, 0), 'body_length_diff': 2083, 'body_changed': True, 'word_count': (197, 0), 'line_count': (73, 0), 'title': ('Altoro Mutual: Link Disclaimer', ''), 'content_type': ('text/html', '')}</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>\</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Response Anomaly (backslash)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Investigate the 'url' parameter for injection vulnerabilities.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#34</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Response Anomaly (template_49)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/disclaimer.htm?url={{7*7}}</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Param 'url' causes significant response change. Diffs: {'status_code': (200, 400), 'body_length': (2083, 0), 'body_length_diff': 2083, 'body_changed': True, 'word_count': (197, 0), 'line_count': (73, 0), 'title': ('Altoro Mutual: Link Disclaimer', ''), 'content_type': ('text/html', '')}</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>{{7*7}}</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Response Anomaly (template_49)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Investigate the 'url' parameter for injection vulnerabilities.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#35</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Response Anomaly (special_chars)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/disclaimer.htm?url=<>"';&|`$(){}[]</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Param 'url' causes significant response change. Diffs: {'status_code': (200, 400), 'body_length': (2083, 0), 'body_length_diff': 2083, 'body_changed': True, 'word_count': (197, 0), 'line_count': (73, 0), 'title': ('Altoro Mutual: Link Disclaimer', ''), 'content_type': ('text/html', '')}</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code><>"';&|`$(){}[]</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Response Anomaly (special_chars)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Investigate the 'url' parameter for injection vulnerabilities.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#36</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Response Anomaly (backslash)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/Privacypolicy.jsp?sec=\</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Param 'sec' causes significant response change. Diffs: {'status_code': (404, 400), 'body_length': (6958, 0), 'body_length_diff': 6958, 'body_changed': True, 'word_count': (475, 0), 'line_count': (138, 0), 'title': ('Altoro Mutual', ''), 'content_type': ('text/html;charset=ISO-8859-1', '')}</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>\</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Response Anomaly (backslash)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Investigate the 'sec' parameter for injection vulnerabilities.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#37</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Response Anomaly (template_49)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/Privacypolicy.jsp?sec={{7*7}}</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Param 'sec' causes significant response change. Diffs: {'status_code': (404, 400), 'body_length': (6958, 0), 'body_length_diff': 6958, 'body_changed': True, 'word_count': (475, 0), 'line_count': (138, 0), 'title': ('Altoro Mutual', ''), 'content_type': ('text/html;charset=ISO-8859-1', '')}</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>{{7*7}}</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Response Anomaly (template_49)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Investigate the 'sec' parameter for injection vulnerabilities.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#38</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Response Anomaly (special_chars)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/Privacypolicy.jsp?sec=<>"';&|`$(){}[]</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Param 'sec' causes significant response change. Diffs: {'status_code': (404, 400), 'body_length': (6958, 0), 'body_length_diff': 6958, 'body_changed': True, 'word_count': (475, 0), 'line_count': (138, 0), 'title': ('Altoro Mutual', ''), 'content_type': ('text/html;charset=ISO-8859-1', '')}</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code><>"';&|`$(){}[]</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Response Anomaly (special_chars)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Investigate the 'sec' parameter for injection vulnerabilities.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#39</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Response Anomaly (backslash)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/Privacypolicy.jsp?template=\</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Param 'template' causes significant response change. Diffs: {'status_code': (404, 400), 'body_length': (6958, 0), 'body_length_diff': 6958, 'body_changed': True, 'word_count': (475, 0), 'line_count': (138, 0), 'title': ('Altoro Mutual', ''), 'content_type': ('text/html;charset=ISO-8859-1', '')}</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>\</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Response Anomaly (backslash)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Investigate the 'template' parameter for injection vulnerabilities.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#40</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Response Anomaly (template_49)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/Privacypolicy.jsp?template={{7*7}}</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Param 'template' causes significant response change. Diffs: {'status_code': (404, 400), 'body_length': (6958, 0), 'body_length_diff': 6958, 'body_changed': True, 'word_count': (475, 0), 'line_count': (138, 0), 'title': ('Altoro Mutual', ''), 'content_type': ('text/html;charset=ISO-8859-1', '')}</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>{{7*7}}</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Response Anomaly (template_49)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Investigate the 'template' parameter for injection vulnerabilities.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#41</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Response Anomaly (special_chars)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/Privacypolicy.jsp?template=<>"';&|`$(){}[]</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Param 'template' causes significant response change. Diffs: {'status_code': (404, 400), 'body_length': (6958, 0), 'body_length_diff': 6958, 'body_changed': True, 'word_count': (475, 0), 'line_count': (138, 0), 'title': ('Altoro Mutual', ''), 'content_type': ('text/html;charset=ISO-8859-1', '')}</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code><>"';&|`$(){}[]</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Response Anomaly (special_chars)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Investigate the 'template' parameter for injection vulnerabilities.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#42</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Response Anomaly (backslash)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/survey_questions.jsp?step=\</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Param 'step' causes significant response change. Diffs: {'status_code': (200, 400), 'body_length': (7090, 0), 'body_length_diff': 7090, 'body_changed': True, 'word_count': (488, 0), 'line_count': (145, 0), 'title': ('Altoro Mutual', ''), 'content_type': ('text/html;charset=ISO-8859-1', '')}</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>\</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Response Anomaly (backslash)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Investigate the 'step' parameter for injection vulnerabilities.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#43</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Response Anomaly (template_49)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/survey_questions.jsp?step={{7*7}}</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Param 'step' causes significant response change. Diffs: {'status_code': (200, 400), 'body_length': (7090, 0), 'body_length_diff': 7090, 'body_changed': True, 'word_count': (488, 0), 'line_count': (145, 0), 'title': ('Altoro Mutual', ''), 'content_type': ('text/html;charset=ISO-8859-1', '')}</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>{{7*7}}</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Response Anomaly (template_49)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Investigate the 'step' parameter for injection vulnerabilities.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#44</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Response Anomaly (special_chars)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.4</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/survey_questions.jsp?step=<>"';&|`$(){}[]</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Param 'step' causes significant response change. Diffs: {'status_code': (200, 400), 'body_length': (7090, 0), 'body_length_diff': 7090, 'body_changed': True, 'word_count': (488, 0), 'line_count': (145, 0), 'title': ('Altoro Mutual', ''), 'content_type': ('text/html;charset=ISO-8859-1', '')}</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code><>"';&|`$(){}[]</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This medium-severity vulnerability (Response Anomaly (special_chars)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Investigate the 'step' parameter for injection vulnerabilities.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#45</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Missing Rate Limiting</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.3</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/login.jsp</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">No rate limiting after 12 rapid login attempts. Brute force possible.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>12 POST requests with wrong credentials</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>An attacker can perform brute force attacks against login endpoints, password reset functions, or OTP verification without being blocked.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Implement rate limiting (e.g., 5 attempts per minute). Add CAPTCHA after failed attempts. Use account lockout.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#46</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Missing Rate Limiting</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.3</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>http://demo.testfire.net/admin/login.aspx%E2%80%93</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">No rate limiting after 12 rapid login attempts. Brute force possible.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>12 POST requests with wrong credentials</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>An attacker can perform brute force attacks against login endpoints, password reset functions, or OTP verification without being blocked.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Implement rate limiting (e.g., 5 attempts per minute). Add CAPTCHA after failed attempts. Use account lockout.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#47</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Missing Rate Limiting</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">5.3</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>http://demo.testfire.net:80/bank/login</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">No rate limiting after 12 rapid login attempts. Brute force possible.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>12 POST requests with wrong credentials</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>An attacker can perform brute force attacks against login endpoints, password reset functions, or OTP verification without being blocked.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Implement rate limiting (e.g., 5 attempts per minute). Add CAPTCHA after failed attempts. Use account lockout.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$150 - $1,500 USD (Top programs: up to $3,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#48</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> Debug Mode Enabled via Parameter</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">5.3</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/search.jsp?debug=true</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Adding 'debug=true' enables debug output (2396 bytes extra)</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>debug=true</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This high-severity vulnerability (Debug Mode Enabled via Parameter) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Remove debug parameters from production. Use environment variables for debug mode.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$500 - $5,000 USD (Top programs: up to $10,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#49</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> Debug Mode Enabled via Parameter</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">5.3</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/search.jsp?debug=1</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Adding 'debug=1' enables debug output (2396 bytes extra)</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>debug=1</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This high-severity vulnerability (Debug Mode Enabled via Parameter) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Remove debug parameters from production. Use environment variables for debug mode.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$500 - $5,000 USD (Top programs: up to $10,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#50</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> Debug Mode Enabled via Parameter</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">5.3</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/search.jsp?test=true</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Adding 'test=true' enables debug output (2396 bytes extra)</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>test=true</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This high-severity vulnerability (Debug Mode Enabled via Parameter) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Remove debug parameters from production. Use environment variables for debug mode.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$500 - $5,000 USD (Top programs: up to $10,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#51</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> Debug Mode Enabled via Parameter</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">5.3</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/search.jsp?test=1</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Adding 'test=1' enables debug output (2396 bytes extra)</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>test=1</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This high-severity vulnerability (Debug Mode Enabled via Parameter) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Remove debug parameters from production. Use environment variables for debug mode.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$500 - $5,000 USD (Top programs: up to $10,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#52</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> Debug Mode Enabled via Parameter</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">5.3</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/search.jsp?verbose=true</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Adding 'verbose=true' enables debug output (2396 bytes extra)</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>verbose=true</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This high-severity vulnerability (Debug Mode Enabled via Parameter) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Remove debug parameters from production. Use environment variables for debug mode.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$500 - $5,000 USD (Top programs: up to $10,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#53</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> Debug Mode Enabled via Parameter</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">5.3</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/search.jsp?verbose=1</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Adding 'verbose=1' enables debug output (2396 bytes extra)</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>verbose=1</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This high-severity vulnerability (Debug Mode Enabled via Parameter) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Remove debug parameters from production. Use environment variables for debug mode.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$500 - $5,000 USD (Top programs: up to $10,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#54</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> Debug Mode Enabled via Parameter</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">5.3</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/search.jsp?internal=true</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Adding 'internal=true' enables debug output (2396 bytes extra)</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>internal=true</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This high-severity vulnerability (Debug Mode Enabled via Parameter) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Remove debug parameters from production. Use environment variables for debug mode.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$500 - $5,000 USD (Top programs: up to $10,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#55</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> Debug Mode Enabled via Parameter</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">5.3</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/search.jsp?internal=1</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Adding 'internal=1' enables debug output (2396 bytes extra)</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>internal=1</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This high-severity vulnerability (Debug Mode Enabled via Parameter) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Remove debug parameters from production. Use environment variables for debug mode.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$500 - $5,000 USD (Top programs: up to $10,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#56</strong> <span style="background:#888888;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">INFO</span> Second-Order Injection (Planted)</span>
+            <span style="font-size:16px;font-weight:bold;color:#888888">0.0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>Multiple forms</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Planted 3 second-order payloads in 1 forms. Check admin panels and data views for trigger.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>XSS + SQLi + SSTI payloads stored in form fields</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:H/PR:H/UI:R/S:U/C:N/I:N/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This info-severity vulnerability (Second-Order Injection (Planted)) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Sanitize data on OUTPUT as well as input. Use parameterized queries everywhere data is read.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $100 USD (Top programs: up to $250)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#57</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> SSRF to DIGITALOCEAN Cloud Metadata</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">9.3</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/disclaimer.htm?url=</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Server fetched DIGITALOCEAN metadata endpoint. Found 'hostname' in response. Full cloud compromise possible.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>http://169.254.169.254/metadata/v1/</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>An attacker can force the server to make requests to internal services, potentially accessing cloud provider metadata (AWS keys, GCP tokens), internal APIs, databases, and admin panels that are not exposed to the internet.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Block requests to metadata IPs (169.254.169.254). Use allowlists for outbound URLs.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$1,000 - $10,000 USD (Top programs: up to $25,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#58</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> Client-Side Prototype Pollution Vector</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">4.2</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/swagger/swagger-ui-standalone-preset.js</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">JavaScript uses vulnerable pattern: Object.assign({}, ...). May allow prototype pollution via URL params or JSON input.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Pattern: Object\.assign\s*\(\s*\{\}</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This high-severity vulnerability (Client-Side Prototype Pollution Vector) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Replace Object.assign({}, ...) with safe alternatives. Use Object.create(null) for data objects.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$500 - $5,000 USD (Top programs: up to $10,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#59</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> Client-Side Prototype Pollution Vector</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">4.2</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.testfire.net/swagger/swagger-ui-bundle.js</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">JavaScript uses vulnerable pattern: Object.assign({}, ...). May allow prototype pollution via URL params or JSON input.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Pattern: Object\.assign\s*\(\s*\{\}</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This high-severity vulnerability (Client-Side Prototype Pollution Vector) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Replace Object.assign({}, ...) with safe alternatives. Use Object.create(null) for data objects.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$500 - $5,000 USD (Top programs: up to $10,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#60</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> CHAIN: XSS + Cookies Without HttpOnly = Session Hijacking</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">10.0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>Multiple endpoints (see chain details)</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">XSS combined with cookies that lack HttpOnly flag. Session cookies can be stolen via document.cookie.
+
+ATTACK SCENARIO:
+1. Exploit XSS to run document.cookie
+2. Exfiltrate cookies to attacker server
+3. Use stolen session to access victim's account</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This critical-severity vulnerability (CHAIN: XSS + Cookies Without HttpOnly = Session Hijacking) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Fix the individual vulnerabilities that enable this chain.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$1,000 - $10,000 USD (Top programs: up to $25,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#61</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> CHAIN: SQL Injection + Sensitive Data = Full Breach</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">10.0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>Multiple endpoints (see chain details)</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">SQL injection on an application that stores sensitive data. Full database extraction possible including credentials, PII, and financial data.
+
+ATTACK SCENARIO:
+1. Exploit SQLi to enumerate databases and tables
+2. Extract user credentials (emails, hashed passwords)
+3. Extract PII (names, addresses, phone numbers)
+4. Potentially execute OS commands via xp_cmdshell/LOAD_FILE</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>An attacker can extract the entire database including customer credentials, PII (names, addresses, emails, phone numbers), financial records, and internal business data. This can lead to mass data breaches, regulatory fines (GDPR/CCPA), and complete loss of customer trust.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Fix the individual vulnerabilities that enable this chain.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$1,000 - $10,000 USD (Top programs: up to $25,000)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#62</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> CHAIN: Exposed Git + Secrets in Code = Full Compromise</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">7.5</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>Multiple endpoints (see chain details)</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Exposed .git repository likely contains hardcoded credentials, API keys, and internal configuration in commit history.
+
+ATTACK SCENARIO:
+1. Download exposed .git directory
+2. Reconstruct full source code with git-dumper
+3. Search commit history for passwords, API keys, secrets
+4. Use discovered credentials to access internal systems</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p>This critical-severity vulnerability (CHAIN: Exposed Git + Secrets in Code = Full Compromise) could be exploited by an attacker to compromise the application's security posture.</p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Fix the individual vulnerabilities that enable this chain.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$1,000 - $10,000 USD (Top programs: up to $25,000)</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <p>Generated by Bug Bounty Agent v1.0 | April 16, 2026 | demo.testfire.net</p>
+    <p>This report is confidential and intended for the target organization's security team only.</p>
+</div>
+
+</body>
+</html>

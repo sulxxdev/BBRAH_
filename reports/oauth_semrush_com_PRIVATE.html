@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Security Assessment Report - oauth.semrush.com</title>
+<style>
+@page { size: A4; margin: 20mm; }
+@media print { .no-print { display: none; } .page-break { page-break-before: always; } }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Arial, sans-serif; color: #1a1a2e; background: #fff; line-height: 1.6; font-size: 13px; }
+
+.cover { background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3e 50%, #0d0d2b 100%); color: #e0e0ff; padding: 80px 60px; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+.cover h1 { font-size: 36px; color: #00ffcc; margin-bottom: 10px; letter-spacing: 2px; }
+.cover h2 { font-size: 22px; color: #8888cc; margin-bottom: 40px; }
+.cover .meta { font-size: 14px; color: #6666aa; line-height: 2; }
+.cover .meta strong { color: #aaaaee; }
+.cover .classification { margin-top: 40px; padding: 15px 25px; border: 2px solid #ff0040; color: #ff0040; display: inline-block; font-weight: bold; font-size: 14px; letter-spacing: 3px; }
+
+.section { padding: 30px 40px; }
+.section h2 { font-size: 20px; color: #1a1a3e; border-bottom: 3px solid #00cccc; padding-bottom: 8px; margin-bottom: 20px; }
+.section h3 { font-size: 16px; color: #333; margin: 15px 0 8px; }
+
+.exec-summary { background: #f5f5ff; padding: 25px; border-radius: 8px; margin: 15px 0; }
+.risk-box { display: inline-block; padding: 10px 25px; background: #ff0040; color: #fff; font-size: 18px; font-weight: bold; border-radius: 5px; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin: 20px 0; }
+.stat-card { background: #f0f0f8; padding: 15px; border-radius: 8px; text-align: center; }
+.stat-card .number { font-size: 28px; font-weight: bold; color: #1a1a3e; }
+.stat-card .label { font-size: 11px; color: #666; text-transform: uppercase; letter-spacing: 1px; }
+
+.finding { border: 1px solid #ddd; border-radius: 8px; margin: 15px 0; overflow: hidden; }
+.finding-header { padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; }
+.finding-body { padding: 15px 20px; }
+.finding-body p { margin: 8px 0; }
+.finding-body .label { font-weight: bold; color: #555; font-size: 11px; text-transform: uppercase; }
+.finding-body .value { margin-top: 3px; }
+.finding-body code { background: #f0f0f5; padding: 2px 6px; border-radius: 3px; font-size: 12px; }
+.finding-body .impact { background: #fff5f5; border-left: 3px solid #ff6600; padding: 10px 15px; margin: 10px 0; font-size: 12px; }
+.finding-body .remediation { background: #f0fff0; border-left: 3px solid #00cc66; padding: 10px 15px; margin: 10px 0; font-size: 12px; }
+.finding-body .cvss { font-family: monospace; font-size: 11px; color: #666; }
+
+.footer { text-align: center; padding: 20px; color: #999; font-size: 11px; border-top: 1px solid #eee; }
+table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+th { background: #1a1a3e; color: #fff; padding: 10px; text-align: left; font-size: 12px; }
+td { padding: 8px 10px; border-bottom: 1px solid #eee; font-size: 12px; }
+tr:nth-child(even) { background: #f8f8fc; }
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover">
+    <h1>SECURITY ASSESSMENT REPORT</h1>
+    <h2>oauth.semrush.com</h2>
+    <div class="meta">
+        <strong>Date:</strong> April 15, 2026<br>
+        <strong>Assessor:</strong> Automated Bug Bounty Agent v1.0<br>
+        <strong>Methodology:</strong> OWASP Testing Guide v4.2 + Custom Attack Chains<br>
+        <strong>Scope:</strong> External web application penetration test<br>
+        <strong>Total Findings:</strong> 28<br>
+        <strong>Overall Risk:</strong> <span style="color:#ff0040;font-weight:bold">CRITICAL</span><br>
+        <strong>Estimated Bounty Range:</strong> $0 - $0 USD
+    </div>
+    <div class="classification">CONFIDENTIAL</div>
+</div>
+
+<!-- EXECUTIVE SUMMARY -->
+<div class="section page-break">
+    <h2>1. Executive Summary</h2>
+    <div class="exec-summary">
+        <p>A comprehensive security assessment was conducted against <strong>oauth.semrush.com</strong> on April 15, 2026. 
+        The assessment identified <strong>28 security findings</strong> across multiple vulnerability categories.</p>
+        <p style="margin-top:15px">Overall Risk Rating: <span class="risk-box">CRITICAL</span></p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="number" style="color:#ff0040">20</div>
+            <div class="label">Critical</div>
+        </div>
+        <div class="stat-card">
+            <div class="number" style="color:#ff6600">2</div>
+            <div class="label">High</div>
+        </div>
+        <div class="stat-card">
+            <div class="number" style="color:#ffaa00">2</div>
+            <div class="label">Medium</div>
+        </div>
+        <div class="stat-card">
+            <div class="number" style="color:#00ccff">4</div>
+            <div class="label">Low/Info</div>
+        </div>
+    </div>
+
+    <h3>Key Metrics</h3>
+    <table>
+        <tr><td><strong>Total Findings</strong></td><td>28</td></tr>
+        <tr><td><strong>Average CVSS Score</strong></td><td>0.0</td></tr>
+        <tr><td><strong>HTTP Requests Made</strong></td><td>N/A</td></tr>
+        <tr><td><strong>Attack Chains Discovered</strong></td><td>0</td></tr>
+        <tr><td><strong>Estimated Bounty Range</strong></td><td>$0 - $0 USD</td></tr>
+    </table>
+</div>
+
+<!-- FINDINGS SUMMARY TABLE -->
+<div class="section page-break">
+    <h2>2. Findings Summary</h2>
+    <table>
+        <tr><th>#</th><th>Severity</th><th>CVSS</th><th>Vulnerability</th><th>Location</th></tr>
+        <tr><td>1</td><td><span style="background:#888888;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">INFO</span></td><td>0</td><td>No WAF Detected</td><td><code>oauth.semrush.com</code></td></tr>
+        <tr><td>2</td><td><span style="background:#888888;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">INFO</span></td><td>0</td><td>Reverse DNS Mismatch</td><td><code>34.117.207.188</code></td></tr>
+        <tr><td>3</td><td><span style="background:#888888;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">INFO</span></td><td>0</td><td>Server Information Disclosure</td><td><code>oauth.semrush.com</code></td></tr>
+        <tr><td>4</td><td><span style="background:#888888;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">INFO</span></td><td>0</td><td>ASN/Infrastructure Information</td><td><code>oauth.semrush.com</code></td></tr>
+        <tr><td>5</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>0</td><td>Hardcoded API Key in JS</td><td><code>ajst.js</code></td></tr>
+        <tr><td>6</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>0</td><td>JWT Missing Expiration</td><td><code>cookie:https://oauth.semrush.com</code></td></tr>
+        <tr><td>7</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>0</td><td>Client-Side Prototype Pollution Vector</td><td><code>https://oauth.semrush.com/static/js/lib/jquery-3.7.1.min.js</code></td></tr>
+        <tr><td>8</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>Server-Side Template Injection</td><td><code>https://oauth.semrush.com/signup/?trial=</code></td></tr>
+        <tr><td>9</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>Server-Side Template Injection</td><td><code>https://oauth.semrush.com/signup/?custom=</code></td></tr>
+        <tr><td>10</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>Server-Side Template Injection</td><td><code>https://oauth.semrush.com/signup/?redirect_to=</code></td></tr>
+        <tr><td>11</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>Server-Side Template Injection</td><td><code>https://oauth.semrush.com/signup/?src=</code></td></tr>
+        <tr><td>12</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>Server-Side Template Injection</td><td><code>https://oauth.semrush.com/login/?src=</code></td></tr>
+        <tr><td>13</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>Server-Side Template Injection</td><td><code>https://oauth.semrush.com/one/?utm_source=</code></td></tr>
+        <tr><td>14</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>Server-Side Template Injection</td><td><code>https://oauth.semrush.com/one/?utm_medium=</code></td></tr>
+        <tr><td>15</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>Server-Side Template Injection</td><td><code>https://oauth.semrush.com/enterprise/seo/?utm_source=</code></td></tr>
+        <tr><td>16</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>Server-Side Template Injection</td><td><code>https://oauth.semrush.com/signup/?amp;custom=</code></td></tr>
+        <tr><td>17</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>Server-Side Template Injection</td><td><code>https://oauth.semrush.com/enterprise/seo/?utm_medium=</code></td></tr>
+        <tr><td>18</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>Server-Side Template Injection</td><td><code>https://oauth.semrush.com/signup/?amp;trial=</code></td></tr>
+        <tr><td>19</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>Server-Side Template Injection</td><td><code>https://oauth.semrush.com/signup/?amp;redirect_to=</code></td></tr>
+        <tr><td>20</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>Server-Side Template Injection</td><td><code>https://oauth.semrush.com/signup/?amp;toolkit=</code></td></tr>
+        <tr><td>21</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>Server-Side Template Injection</td><td><code>https://oauth.semrush.com/signup/?amp;tk=</code></td></tr>
+        <tr><td>22</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>Server-Side Template Injection</td><td><code>https://oauth.semrush.com/lp/affiliate-program/en/?utm_sourc</code></td></tr>
+        <tr><td>23</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>Server-Side Template Injection</td><td><code>https://oauth.semrush.com/lp/affiliate-program/en/?amp;utm_m</code></td></tr>
+        <tr><td>24</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>Server-Side Template Injection</td><td><code>https://oauth.semrush.com/lp/insights/en/?utm_source=</code></td></tr>
+        <tr><td>25</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>Server-Side Template Injection</td><td><code>https://oauth.semrush.com/lp/insights/en/?amp;utm_medium=</code></td></tr>
+        <tr><td>26</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>Server-Side Template Injection</td><td><code>https://oauth.semrush.com/lp/mfour/en/?utm_source=</code></td></tr>
+        <tr><td>27</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>Server-Side Template Injection</td><td><code>https://oauth.semrush.com/lp/mfour/en/?amp;utm_medium=</code></td></tr>
+        <tr><td>28</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>0</td><td>OAuth Open Redirect</td><td><code>https://oauth.semrush.com/oauth2/authorize</code></td></tr>
+    </table>
+</div>
+
+<!-- DETAILED FINDINGS -->
+<div class="section page-break">
+    <h2>3. Detailed Findings</h2>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#1</strong> <span style="background:#888888;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">INFO</span> No WAF Detected</span>
+            <span style="font-size:16px;font-weight:bold;color:#888888">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>oauth.semrush.com</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">No WAF fingerprints found. Target may be unprotected or using an unknown WAF.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Consider deploying a WAF (Cloudflare, AWS WAF, ModSecurity) for additional protection.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#2</strong> <span style="background:#888888;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">INFO</span> Reverse DNS Mismatch</span>
+            <span style="font-size:16px;font-weight:bold;color:#888888">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>34.117.207.188</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">IP 34.117.207.188 resolves to '188.207.117.34.bc.googleusercontent.com' (forward: oauth.semrush.com). May indicate shared hosting or CDN.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>PTR 34.117.207.188 = 188.207.117.34.bc.googleusercontent.com</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Ensure PTR records match forward DNS. Review if shared hosting exposes other tenants.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#3</strong> <span style="background:#888888;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">INFO</span> Server Information Disclosure</span>
+            <span style="font-size:16px;font-weight:bold;color:#888888">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>oauth.semrush.com</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">OS: Windows (TTL ~128). Server: nginx. X-Powered-By: .</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>TTL + Server headers</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Remove Server and X-Powered-By headers. They help attackers fingerprint your stack.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#4</strong> <span style="background:#888888;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">INFO</span> ASN/Infrastructure Information</span>
+            <span style="font-size:16px;font-weight:bold;color:#888888">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>oauth.semrush.com</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">IP: 34.117.207.188 | ASN: AS396982 Google LLC | ISP: Google LLC | Org: Google Cloud | Country: United States</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>ip-api.com lookup on 34.117.207.188</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Review if infrastructure details should be this visible. Consider CDN/proxy to hide origin.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#5</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> Hardcoded API Key in JS</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>ajst.js</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">API Key: 1871c0b9cabf73748a4883849f5df640d6c38b1b</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>1871c0b9cabf73748a4883849f5df640d6c38b1b</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Remove hardcoded secrets from JS</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#6</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> JWT Missing Expiration</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>cookie:https://oauth.semrush.com</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">JWT has no 'exp' (expiration) claim. Token never expires. If stolen, it's valid forever.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJiYTFmYmU1ZWF...</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Always set an expiration time (exp) on JWTs. Use short-lived tokens with refresh mechanism.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#7</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Client-Side Prototype Pollution Vector</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://oauth.semrush.com/static/js/lib/jquery-3.7.1.min.js</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">JavaScript uses vulnerable pattern: lodash _.set() with user input. May allow prototype pollution via URL params or JSON input.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Pattern: _\.set\s*\(</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Replace lodash _.set() with user input with safe alternatives. Use Object.create(null) for data objects.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#8</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> Server-Side Template Injection</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://oauth.semrush.com/signup/?trial=</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Template expression '${7*7}' evaluated to '49'. Possible engines: Freemarker, Mako, EL. RCE likely possible.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>${7*7}</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'trial'.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#9</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> Server-Side Template Injection</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://oauth.semrush.com/signup/?custom=</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Template expression '{7*7}' evaluated to '49'. Possible engines: Smarty. RCE likely possible.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>{7*7}</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'custom'.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#10</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> Server-Side Template Injection</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://oauth.semrush.com/signup/?redirect_to=</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Template expression '{{7*7}}' evaluated to '49'. Possible engines: Jinja2, Twig, Pebble, Handlebars. RCE likely possible.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>{{7*7}}</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'redirect_to'.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#11</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> Server-Side Template Injection</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://oauth.semrush.com/signup/?src=</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Template expression '<%= 7*7 %>' evaluated to '49'. Possible engines: ERB, JSP. RCE likely possible.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code><%= 7*7 %></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'src'.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#12</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> Server-Side Template Injection</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://oauth.semrush.com/login/?src=</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Template expression '#{7*7}' evaluated to '49'. Possible engines: Ruby ERB, Thymeleaf. RCE likely possible.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>#{7*7}</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'src'.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#13</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> Server-Side Template Injection</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://oauth.semrush.com/one/?utm_source=</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Template expression '<%= 7*7 %>' evaluated to '49'. Possible engines: ERB, JSP. RCE likely possible.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code><%= 7*7 %></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'utm_source'.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#14</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> Server-Side Template Injection</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://oauth.semrush.com/one/?utm_medium=</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Template expression '{{7*7}}' evaluated to '49'. Possible engines: Jinja2, Twig, Pebble, Handlebars. RCE likely possible.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>{{7*7}}</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'utm_medium'.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#15</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> Server-Side Template Injection</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://oauth.semrush.com/enterprise/seo/?utm_source=</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Template expression '{{7*7}}' evaluated to '49'. Possible engines: Jinja2, Twig, Pebble, Handlebars. RCE likely possible.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>{{7*7}}</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'utm_source'.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#16</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> Server-Side Template Injection</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://oauth.semrush.com/signup/?amp;custom=</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Template expression '{{7*7}}' evaluated to '49'. Possible engines: Jinja2, Twig, Pebble, Handlebars. RCE likely possible.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>{{7*7}}</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'amp;custom'.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#17</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> Server-Side Template Injection</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://oauth.semrush.com/enterprise/seo/?utm_medium=</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Template expression '${7*7}' evaluated to '49'. Possible engines: Freemarker, Mako, EL. RCE likely possible.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>${7*7}</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'utm_medium'.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#18</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> Server-Side Template Injection</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://oauth.semrush.com/signup/?amp;trial=</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Template expression '${7*7}' evaluated to '49'. Possible engines: Freemarker, Mako, EL. RCE likely possible.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>${7*7}</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'amp;trial'.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#19</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> Server-Side Template Injection</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://oauth.semrush.com/signup/?amp;redirect_to=</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Template expression '{7*7}' evaluated to '49'. Possible engines: Smarty. RCE likely possible.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>{7*7}</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'amp;redirect_to'.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#20</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> Server-Side Template Injection</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://oauth.semrush.com/signup/?amp;toolkit=</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Template expression '<%= 7*7 %>' evaluated to '49'. Possible engines: ERB, JSP. RCE likely possible.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code><%= 7*7 %></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'amp;toolkit'.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#21</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> Server-Side Template Injection</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://oauth.semrush.com/signup/?amp;tk=</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Template expression '{7*7}' evaluated to '49'. Possible engines: Smarty. RCE likely possible.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>{7*7}</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'amp;tk'.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#22</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> Server-Side Template Injection</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://oauth.semrush.com/lp/affiliate-program/en/?utm_source=</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Template expression '${7*7}' evaluated to '49'. Possible engines: Freemarker, Mako, EL. RCE likely possible.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>${7*7}</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'utm_source'.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#23</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> Server-Side Template Injection</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://oauth.semrush.com/lp/affiliate-program/en/?amp;utm_medium=</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Template expression '{{7*7}}' evaluated to '49'. Possible engines: Jinja2, Twig, Pebble, Handlebars. RCE likely possible.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>{{7*7}}</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'amp;utm_medium'.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#24</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> Server-Side Template Injection</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://oauth.semrush.com/lp/insights/en/?utm_source=</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Template expression '{{7*7}}' evaluated to '49'. Possible engines: Jinja2, Twig, Pebble, Handlebars. RCE likely possible.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>{{7*7}}</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'utm_source'.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#25</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> Server-Side Template Injection</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://oauth.semrush.com/lp/insights/en/?amp;utm_medium=</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Template expression '{{7*7}}' evaluated to '49'. Possible engines: Jinja2, Twig, Pebble, Handlebars. RCE likely possible.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>{{7*7}}</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'amp;utm_medium'.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#26</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> Server-Side Template Injection</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://oauth.semrush.com/lp/mfour/en/?utm_source=</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Template expression '{{7*7}}' evaluated to '49'. Possible engines: Jinja2, Twig, Pebble, Handlebars. RCE likely possible.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>{{7*7}}</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'utm_source'.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#27</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> Server-Side Template Injection</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://oauth.semrush.com/lp/mfour/en/?amp;utm_medium=</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Template expression '${7*7}' evaluated to '49'. Possible engines: Freemarker, Mako, EL. RCE likely possible.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>${7*7}</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'amp;utm_medium'.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#28</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> OAuth Open Redirect</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://oauth.semrush.com/oauth2/authorize</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">OAuth endpoint redirects to attacker-controlled URL. Location header: https://oauth.semrush.com/auth/login?client_id=test&redirect_uri=https%3A%2F%2Fevil.com&response_type=code</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>redirect_uri=https://evil.com</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Strictly validate redirect_uri against registered values. Use exact string matching.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <p>Generated by Bug Bounty Agent v1.0 | April 15, 2026 | oauth.semrush.com</p>
+    <p>This report is confidential and intended for the target organization's security team only.</p>
+</div>
+
+</body>
+</html>

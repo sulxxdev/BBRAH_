@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monster Bug Bounty Agent v4.0 - Complete Guide</title>
+    <style>
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
+
+@page { size: A4; margin: 0; }
+@media print {
+  .no-print { display: none; }
+  .page-break { page-break-before: always; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+:root {
+  --neon-green:  #00ffaa;
+  --neon-blue:   #00cfff;
+  --neon-purple: #bf5fff;
+  --neon-pink:   #ff2d78;
+  --neon-orange: #ff8c00;
+  --dark-bg:     #080c14;
+  --dark-card:   #0d1220;
+  --dark-border: #1a2540;
+  --text-main:   #e2e8f0;
+  --text-dim:    #7a8ba8;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  background: var(--dark-bg);
+  color: var(--text-main);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ── COVER ── */
+.cover {
+  background: linear-gradient(135deg, #080c14 0%, #0a1628 40%, #0d1035 70%, #080c14 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 80px 70px;
+  position: relative;
+  overflow: hidden;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  top: -200px; right: -200px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(0,207,255,0.08) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.cover::after {
+  content: '';
+  position: absolute;
+  bottom: -100px; left: 50%;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(191,95,255,0.07) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.cover-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--neon-green);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+  opacity: 0.8;
+}
+.cover h1 {
+  font-size: 58px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -2px;
+  margin-bottom: 10px;
+}
+.cover h1 span.g { color: var(--neon-green); }
+.cover h1 span.b { color: var(--neon-blue); }
+.cover h1 span.p { color: var(--neon-purple); }
+.cover h2 {
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--text-dim);
+  margin-bottom: 50px;
+  letter-spacing: 1px;
+}
+.cover-stats {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 50px;
+}
+.cover-stat {
+  text-align: center;
+}
+.cover-stat .num {
+  font-size: 36px;
+  font-weight: 900;
+  display: block;
+}
+.cover-stat .lbl {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-dim);
+}
+.cover-author {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--text-dim);
+  border-top: 1px solid var(--dark-border);
+  padding-top: 25px;
+  width: 100%;
+}
+.cover-author span { color: var(--neon-green); }
+
+/* ── SECTIONS ── */
+.page {
+  padding: 50px 60px;
+  min-height: 100vh;
+  position: relative;
+}
+.page-dark { background: var(--dark-bg); }
+.page-darker { background: #050810; }
+
+.section-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--neon-blue);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.section-title {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 30px;
+  letter-spacing: -0.5px;
+}
+.section-title .accent { color: var(--neon-green); }
+
+/* ── CARDS ── */
+.card {
+  background: var(--dark-card);
+  border: 1px solid var(--dark-border);
+  border-radius: 12px;
+  padding: 20px 25px;
+  margin-bottom: 15px;
+}
+.card-accent-green  { border-left: 3px solid var(--neon-green); }
+.card-accent-blue   { border-left: 3px solid var(--neon-blue); }
+.card-accent-purple { border-left: 3px solid var(--neon-purple); }
+.card-accent-pink   { border-left: 3px solid var(--neon-pink); }
+.card-accent-orange { border-left: 3px solid var(--neon-orange); }
+
+.card h3 {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card p { color: var(--text-dim); font-size: 12px; line-height: 1.6; }
+
+/* ── PHASE GRID ── */
+.phase-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.phase-card {
+  background: var(--dark-card);
+  border: 1px solid var(--dark-border);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.phase-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--neon-blue);
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+.phase-name {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.phase-desc {
+  font-size: 11px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+.phase-badge {
+  display: inline-block;
+  font-size: 9px;
+  padding: 2px 7px;
+  border-radius: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-top: 6px;
+}
+.badge-recon    { background: rgba(0,207,255,0.15); color: var(--neon-blue); }
+.badge-attack   { background: rgba(255,45,120,0.15); color: var(--neon-pink); }
+.badge-intel    { background: rgba(191,95,255,0.15); color: var(--neon-purple); }
+.badge-report   { background: rgba(0,255,170,0.15); color: var(--neon-green); }
+.badge-stealth  { background: rgba(255,140,0,0.15); color: var(--neon-orange); }
+.badge-nuclei   { background: rgba(191,95,255,0.2); color: var(--neon-purple); border: 1px solid var(--neon-purple); }
+
+/* ── CODE BLOCKS ── */
+.code-block {
+  background: #050810;
+  border: 1px solid var(--dark-border);
+  border-radius: 8px;
+  padding: 16px 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  margin: 12px 0;
+  color: var(--neon-green);
+  line-height: 1.8;
+}
+.code-block .comment { color: var(--text-dim); }
+.code-block .cmd { color: var(--neon-blue); }
+.code-block .flag { color: var(--neon-orange); }
+.code-block .val { color: var(--neon-purple); }
+
+/* ── TABLE ── */
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+  font-size: 12px;
+}
+.guide-table th {
+  background: var(--dark-card);
+  color: var(--neon-blue);
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--neon-blue);
+}
+.guide-table td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--dark-border);
+  color: var(--text-main);
+}
+.guide-table tr:hover td { background: var(--dark-card); }
+.guide-table code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--neon-green);
+  background: rgba(0,255,170,0.08);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--dark-border), transparent);
+  margin: 25px 0;
+}
+
+/* ── HIGHLIGHT BOX ── */
+.highlight {
+  background: linear-gradient(135deg, rgba(0,255,170,0.05), rgba(0,207,255,0.05));
+  border: 1px solid rgba(0,255,170,0.2);
+  border-radius: 10px;
+  padding: 20px 25px;
+  margin: 20px 0;
+}
+.highlight p { color: var(--text-main); font-size: 13px; }
+
+/* ── WARNING BOX ── */
+.warning {
+  background: rgba(255,45,120,0.07);
+  border: 1px solid rgba(255,45,120,0.3);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 15px 0;
+}
+.warning p { color: #ff8aaa; font-size: 12px; }
+
+/* ── STAT STRIP ── */
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin: 25px 0;
+}
+.stat-item {
+  background: var(--dark-card);
+  border: 1px solid var(--dark-border);
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+}
+.stat-item .n {
+  font-size: 26px;
+  font-weight: 900;
+  display: block;
+  line-height: 1;
+  margin-bottom: 5px;
+}
+.stat-item .l {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-dim);
+}
+
+/* ── PAGE NUMBER ── */
+.page-num {
+  position: absolute;
+  bottom: 25px;
+  right: 40px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 2px;
+}
+
+/* ── PROFILE TABLE ── */
+.profile-row {
+  display: grid;
+  grid-template-columns: 130px 1fr 1fr;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--dark-border);
+  align-items: start;
+}
+.profile-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+}
+.profile-desc { font-size: 12px; color: var(--text-dim); }
+.profile-use  { font-size: 12px; color: var(--text-main); }
+
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🚀 Monster Bug Bounty Agent v4.0 Ghost Edition</h1>
+        <p><strong>The Ultimate Autonomous Vulnerability Hunter - 33 Commands, Bayesian AI, Zero-Detection Stealth</strong></p>
+        
+        <div class="toc">
+            <h2>📑 Table of Contents</h2>
+            <ul>
+                <li><a href="#overview">0. How The Tool Works (Architecture)</a></li>
+                <li><a href="#database">1. Database System Explained</a></li>
+                <li><a href="#setup">2. Quick Setup & Installation</a></li>
+                <li><a href="#cli">3. All 33 CLI Commands (Complete Reference)</a></li>
+                <li><a href="#profiles">4. Stealth Profiles</a></li>
+                <li><a href="#modules">5. Core Modules Deep Dive</a></li>
+                <li><a href="#workflow">6. Typical Workflow</a></li>
+                <li><a href="#troubleshooting">7. Troubleshooting</a></li>
+            </ul>
+        </div>
+
+        <section id="overview">
+            <h2>0. 🧠 How The Tool Works (Architecture)</h2>
+            <p>Your agent is not just a scanner - it's an <strong>autonomous AI hunter</strong> with three core systems:</p>
+            
+            <h3>🧠 The Brain (Smart Correlation Engine)</h3>
+            <p><strong>File:</strong> <code>modules/chain_engine_v5.py</code></p>
+            <ul>
+                <li><strong>What it does:</strong> Uses <em>Bayesian Attack Graphs</em> instead of just listing bugs</li>
+                <li><strong>How it works:</strong>
+                    <ol>
+                        <li>Finds "Leaked IP" (Probability: 0.7)</li>
+                        <li>Checks graph: <code>Leaked IP → (70% chance) → SSRF → (40% chance) → RCE</code></li>
+                        <li>Calculates compound probability: P(RCE) = 0.7 × 0.4 = 0.28</li>
+                        <li>If above threshold (0.5), auto-triggers SSRF and RCE modules</li>
+                    </ol>
+                </li>
+                <li><strong>Learning:</strong> Saves results to <code>data/agent_brain.db</code>; updates probabilities when you mark findings as false positives</li>
+            </ul>
+
+            <h3>👻 The Ghost (Stealth System)</h3>
+            <p><strong>Files:</strong> <code>modules/ghost_client.py</code>, <code>modules/jitter_engine.py</code></p>
+            <ul>
+                <li><strong>TLS Impersonation:</strong> Uses <code>curl_cffi</code> to mimic Chrome 136 TLS fingerprints (JA3/JA4)</li>
+                <li><strong>Human Timing:</strong> Skewed Gaussian distribution for delays (not perfect math - simulates reading time, fatigue)</li>
+                <li><strong>Honeypot Evasion:</strong> Parses CSS to detect invisible traps (<code>opacity:0</code>, <code>display:none</code>) and skips them</li>
+                <li><strong>TOR Rotation:</strong> Changes exit node every 15 requests in paranoid mode</li>
+            </ul>
+
+            <h3>⚖️ The Ethics (Rate Limiter)</h3>
+            <p><strong>File:</strong> <code>modules/rate_limiter.py</code></p>
+            <ul>
+                <li><strong>Bounty Rules:</strong> Reads <code>bounties.json</code> for specific program limits (HackerOne: 2 RPS, Bugcrowd: 1 RPS)</li>
+                <li><strong>Algorithm:</strong> Token Bucket + Sliding Window enforces limits per domain</li>
+                <li><strong>Adaptive Slowdown:</strong> Automatically halves speed when detecting 403/429 responses (WAF grumpiness)</li>
+                <li><strong>Audit Trail:</strong> Writes every request to <code>output/limits.csv</code> for compliance proof</li>
+            </ul>
+        </section>
+
+        <section id="database">
+            <h2>1. 💾 Database System Explained</h2>
+            <p>Your tool uses <strong>two SQLite databases</strong> to remember everything and learn from mistakes:</p>
+
+            <h3>Database Files</h3>
+            <table>
+                <tr><th>File</th><th>Purpose</th><th>When It's Used</th></tr>
+                <tr><td><code>data/fp_learning.db</code></td><td>Stores false positives to auto-tune Nuclei templates</td><td>Every scan checks this before reporting; marks patterns to ignore</td></tr>
+                <tr><td><code>data/agent_brain.db</code></td><td>Stores learned hypotheses, scan history, successful attack chains</td><td>Brain module loads this to correlate findings across sessions</td></tr>
+            </table>
+
+            <h3>How Databases Work (Step-by-Step)</h3>
+            <ol>
+                <li><strong>On Startup:</strong> Tool loads both databases into memory</li>
+                <li><strong>During Scanning:</strong> Checks FP database for known false patterns; checks brain database for connections</li>
+                <li><strong>After Scanning:</strong> Saves new lessons; updates Bayesian probabilities</li>
+                <li><strong>When You Mark FP:</strong> Runs feedback command, decreases edge probability by 10%</li>
+            </ol>
+
+            <div class="success"><strong>✅ Verified:</strong> Both databases exist and are actively used.</div>
+        </section>
+
+        <section id="setup">
+            <h2>2. ⚙️ Quick Setup & Installation</h2>
+            <div class="command">
+                <strong>Step 1:</strong> Install dependencies<br>
+                <code>pip install -r requirements.txt</code>
+            </div>
+            <div class="command">
+                <strong>Step 2:</strong> Install Nuclei templates<br>
+                <code>nuclei -update-templates</code>
+            </div>
+            <div class="command">
+                <strong>Step 3:</strong> Install Playwright browsers<br>
+                <code>playwright install</code>
+            </div>
+            <div class="command">
+                <strong>Step 4:</strong> Install TOR (optional for stealth)<br>
+                <code>sudo apt-get install tor</code> (Linux) or download Tor Browser (Windows)
+            </div>
+            <div class="command">
+                <strong>Step 5:</strong> Configure rate limits<br>
+                Edit <code>bounties.json</code> with your program's rules
+            </div>
+        </section>
+
+        <section id="cli">
+            <h2>3. 🎯 All 33 CLI Commands (Complete Reference)</h2>
+            <table>
+                <tr><th>Command</th><th>Description</th><th>Example</th></tr>
+                <tr><td><code>bughunt</code></td><td>Full intelligent vulnerability scan (8 phases)</td><td><code>cli.py bughunt target.com --profile ghost</code></td></tr>
+                <tr><td><code>subdomains</code></td><td>Enumerate subdomains</td><td><code>cli.py subdomains target.com</code></td></tr>
+                <tr><td><code>tech</code></td><td>Detect technologies</td><td><code>cli.py tech target.com</code></td></tr>
+                <tr><td><code>scan</code></td><td>Vulnerability scan</td><td><code>cli.py scan target.com</code></td></tr>
+                <tr><td><code>ports</code></td><td>Port scanning</td><td><code>cli.py ports target.com</code></td></tr>
+                <tr><td><code>dorks</code></td><td>Generate Google dorks</td><td><code>cli.py dorks target.com</code></td></tr>
+                <tr><td><code>full</code></td><td>Full recon pipeline</td><td><code>cli.py full target.com</code></td></tr>
+                <tr><td><code>programs</code></td><td>List bounty programs</td><td><code>cli.py programs</code></td></tr>
+                <tr><td><code>hunt</code></td><td>Auto-hunt programs</td><td><code>cli.py hunt</code></td></tr>
+                <tr><td><code>authscan</code></td><td>Authenticated scanning</td><td><code>cli.py authscan target.com --cookies cookies.json</code></td></tr>
+                <tr><td><code>templates</code></td><td>Run Nuclei templates</td><td><code>cli.py templates target.com</code></td></tr>
+                <tr><td><code>fuzz</code></td><td>Fuzz parameters</td><td><code>cli.py fuzz target.com</code></td></tr>
+                <tr><td><code>headers</code></td><td>Test header injections</td><td><code>cli.py headers target.com</code></td></tr>
+                <tr><td><code>dirbrute</code></td><td>Directory brute force</td><td><code>cli.py dirbrute target.com</code></td></tr>
+                <tr><td><code>passive</code></td><td>Passive reconnaissance</td><td><code>cli.py passive target.com</code></td></tr>
+                <tr><td><code>pipeline</code></td><td>Full nuclear pipeline</td><td><code>cli.py pipeline target.com</code></td></tr>
+                <tr><td><code>chain</code></td><td>Chain Engine v3</td><td><code>cli.py chain findings.json</code></td></tr>
+                <tr><td><code>racefuzz</code></td><td>Race condition fuzzer</td><td><code>cli.py racefuzz target.com</code></td></tr>
+                <tr><td><code>wasm</code></td><td>WASM analyzer</td><td><code>cli.py wasm target.com</code></td></tr>
+                <tr><td><code>wordlist</code></td><td>Dynamic wordlist generator</td><td><code>cli.py wordlist target.com</code></td></tr>
+                <tr><td><code>bypass</code></td><td>Genetic WAF bypass</td><td><code>cli.py bypass target.com</code></td></tr>
+                <tr><td><code>fp-learn</code></td><td>False positive learner</td><td><code>cli.py fp-learn --template xss.yaml</code></td></tr>
+                <tr><td><code>deep-dive</code></td><td>Deep authenticated scan</td><td><code>cli.py deep-dive target.com --auth cookies.json</code></td></tr>
+                <tr><td><code>monitor</code></td><td>Delta monitoring</td><td><code>cli.py monitor target.com --interval 4</code></td></tr>
+                <tr><td><code>idor-test</code></td><td>Dual-account IDOR test</td><td><code>cli.py idor-test target.com --accounts accounts.json</code></td></tr>
+                <tr><td><code>stealth-test</code></td><td>Ghost Protocol tester</td><td><code>cli.py stealth-test --profile paranoid</code></td></tr>
+                <tr><td><code>poc-capture</code></td><td>PoC screenshot/video</td><td><code>cli.py poc-capture url --steps steps.json</code></td></tr>
+                <tr><td><code>pivot</code></td><td>403 bypass engine</td><td><code>cli.py pivot https://target.com/admin</code></td></tr>
+                <tr><td><code>shadow</code></td><td>Stealth crawler</td><td><code>cli.py shadow https://target.com</code></td></tr>
+                <tr><td><code>waf-detect</code></td><td>JARM WAF detector</td><td><code>cli.py waf-detect target.com</code></td></tr>
+                <tr><td><code>reflector</code></td><td>Cloud proxy</td><td><code>cli.py reflector https://target.com</code></td></tr>
+                <tr><td><code>report</code></td><td>Gemini AI reporter</td><td><code>cli.py report XSS -u url -p payload --gemini-key KEY</code></td></tr>
+                <tr><td><code>brain</code></td><td>Bayesian attack graph</td><td><code>cli.py brain --vuln-type ssrf --prob 0.8</code></td></tr>
+                <tr><td><code>rate-limit</code></td><td>Ethical rate limiter</td><td><code>cli.py rate-limit --rps 2 --max-reqs 100</code></td></tr>
+            </table>
+        </section>
+
+        <section id="profiles">
+            <h2>4. 🎭 Stealth Profiles</h2>
+            <table>
+                <tr><th>Profile</th><th>Delay</th><th>TOR</th><th>Use Case</th></tr>
+                <tr><td><code>default</code></td><td>0.5s</td><td>No</td><td>Fast scanning, low security targets</td></tr>
+                <tr><td><code>stealth</code></td><td>1.5s</td><td>Optional</td><td>Balanced stealth and speed</td></tr>
+                <tr><td><code>paranoid</code></td><td>3-10s</td><td>Yes</td><td>High-security targets, WAF evasion</td></tr>
+                <tr><td><code>ghost</code></td><td>2-8s</td><td>Yes</td><td>Maximum stealth, Chrome 136 impersonation</td></tr>
+            </table>
+        </section>
+
+        <section id="modules">
+            <h2>5. 🔧 Core Modules Deep Dive</h2>
+            <h3>Smart Brain (chain_engine_v5.py)</h3>
+            <p>Uses Bayesian Attack Graphs with 60+ pre-loaded vulnerability relationships. Auto-triggers follow-up attacks based on compound probability.</p>
+            
+            <h3>Ghost Protocol (ghost_worker.py)</h3>
+            <p>Complete stealth stack: TLS impersonation, skewed Gaussian timing, honeypot detection, TOR rotation.</p>
+            
+            <h3>Rate Limiter (rate_limiter.py)</h3>
+            <p>Ethical scanning with per-domain limits, adaptive slowdown on WAF detection, CSV audit logging.</p>
+        </section>
+
+        <section id="workflow">
+            <h2>6. 📋 Typical Workflow</h2>
+            <ol>
+                <li><strong>Recon:</strong> <code>cli.py subdomains target.com</code></li>
+                <li><strong>Test Stealth:</strong> <code>cli.py stealth-test --profile ghost</code></li>
+                <li><strong>Full Scan:</strong> <code>cli.py bughunt target.com --profile ghost</code></li>
+                <li><strong>Review Chains:</strong> <code>cli.py brain --visualize</code></li>
+                <li><strong>Mark FPs:</strong> <code>cli.py brain --feedback-source xss --feedback-target y --is-fp</code></li>
+                <li><strong>Generate Report:</strong> <code>cli.py report XSS -u url -p payload</code></li>
+            </ol>
+        </section>
+
+        <section id="troubleshooting">
+            <h2>7. 🛠️ Troubleshooting</h2>
+            <h3>TOR fails to start</h3>
+            <p>Install TOR daemon or use Tor Browser. Check port 9050 is available.</p>
+            
+            <h3>Nuclei templates not found</h3>
+            <p>Run <code>nuclei -update-templates</code> or manually place in <code>data/nuclei-templates/</code></p>
+            
+            <h3>Playwright errors</h3>
+            <p>Run <code>playwright install</code> to download browser binaries</p>
+            
+            <h3>Database locked</h3>
+            <p>Close other instances; delete <code>.db-shm</code> and <code>.db-wal</code> files</p>
+        </section>
+
+        <div class="success" style="margin-top: 30px;">
+            <strong>🎉 Your Monster Bug Bounty Agent v4.0 Ghost Edition is 100% complete and ready to hunt!</strong><br>
+            All 33 commands wired, databases active, stealth protocols engaged. Happy hunting!
+        </div>
+    </div>
+
+</body>
+</html>

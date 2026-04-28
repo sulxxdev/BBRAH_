@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} - {{ target }}</title>
+    <style>
+        :root {
+            --bg: #0d1117; --bg2: #161b22; --card: #1c2333;
+            --border: #30363d; --text: #e6edf3; --muted: #7d8590;
+            --red: #f85149; --orange: #d29922; --green: #3fb950;
+            --blue: #58a6ff; --purple: #bc8cff; --cyan: #39d353;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg); color: var(--text); font-family: 'Consolas','Fira Code',monospace; font-size: 14px; line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        .header { text-align: center; padding: 2rem; border-bottom: 1px solid var(--border); margin-bottom: 2rem; }
+        .header h1 { font-size: 1.8rem; color: var(--red); text-transform: uppercase; letter-spacing: 3px; }
+        .header .target { font-size: 1.3rem; color: var(--orange); margin: 0.5rem 0; }
+        .header .meta { color: var(--muted); font-size: 0.85rem; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .stat { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.2rem; text-align: center; }
+        .stat .num { font-size: 2rem; font-weight: 700; }
+        .stat .lbl { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
+        .stat.critical .num { color: var(--red); }
+        .stat.warn .num { color: var(--orange); }
+        .stat.ok .num { color: var(--green); }
+        .section { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 1.5rem; overflow: hidden; }
+        .section-head { background: var(--card); padding: 0.8rem 1.2rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.5rem; }
+        .section-head h2 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; color: var(--red); }
+        .section-head .badge { margin-left: auto; background: var(--red); color: var(--bg); padding: 0.1rem 0.5rem; border-radius: 10px; font-size: 0.7rem; font-weight: 700; }
+        .section-body { padding: 1.2rem; }
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; padding: 0.5rem 0.8rem; color: var(--muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid var(--border); }
+        td { padding: 0.4rem 0.8rem; border-bottom: 1px solid rgba(48,54,61,0.4); font-size: 0.85rem; }
+        tr:hover { background: rgba(248,81,73,0.03); }
+        a { color: var(--blue); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .sev-critical { color: var(--red); font-weight: 700; }
+        .sev-high { color: var(--red); }
+        .sev-medium { color: var(--orange); }
+        .sev-low { color: var(--blue); }
+        .sev-info { color: var(--muted); }
+        .finding { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; margin-bottom: 0.8rem; }
+        .finding .f-title { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+        .finding .f-desc { color: var(--muted); font-size: 0.85rem; margin-bottom: 0.3rem; }
+        .finding .f-url { color: var(--blue); font-size: 0.85rem; }
+        .finding .f-fix { color: var(--green); font-size: 0.8rem; margin-top: 0.3rem; }
+        .footer { text-align: center; padding: 1.5rem; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>{{ title }}</h1>
+        <div class="target">// TARGET: {{ target }}</div>
+        <div class="meta">{{ generated_at }} | {{ author }}</div>
+    </div>
+
+    <div class="stats">
+        {% if scan_data.subdomains %}
+        <div class="stat ok"><div class="num">{{ scan_data.subdomains.resolved }}</div><div class="lbl">Subdomains</div></div>
+        {% endif %}
+        {% if scan_data.tech %}
+        <div class="stat"><div class="num">{{ scan_data.tech.tech_count | default(0) }}</div><div class="lbl">Technologies</div></div>
+        {% endif %}
+        {% if scan_data.ports %}
+        <div class="stat warn"><div class="num">{{ scan_data.ports.open }}</div><div class="lbl">Open Ports</div></div>
+        {% endif %}
+        {% if scan_data.vulns %}
+        <div class="stat critical"><div class="num">{{ scan_data.vulns.total_findings }}</div><div class="lbl">Findings</div></div>
+        {% endif %}
+        {% if scan_data.dorks %}
+        <div class="stat"><div class="num">{{ scan_data.dorks.total_dorks }}</div><div class="lbl">Dork Queries</div></div>
+        {% endif %}
+    </div>
+
+    {% if scan_data.subdomains and scan_data.subdomains.subdomains %}
+    <div class="section">
+        <div class="section-head"><h2>Subdomains</h2><span class="badge">{{ scan_data.subdomains.resolved }}</span></div>
+        <div class="section-body">
+            <table><thead><tr><th>Subdomain</th><th>IP Address</th><th>Source</th></tr></thead><tbody>
+            {% for s in scan_data.subdomains.subdomains %}
+            <tr><td>{{ s.subdomain }}</td><td>{{ s.ips | join(', ') }}</td><td>{{ s.source }}</td></tr>
+            {% endfor %}
+            </tbody></table>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if scan_data.tech and scan_data.tech.technologies %}
+    <div class="section">
+        <div class="section-head"><h2>Technologies</h2><span class="badge">{{ scan_data.tech.tech_count }}</span></div>
+        <div class="section-body">
+            {% for t in scan_data.tech.technologies %}<span style="display:inline-block;background:var(--card);border:1px solid var(--border);border-radius:4px;padding:0.2rem 0.6rem;margin:0.2rem;font-size:0.85rem;color:var(--green);">{{ t }}</span>{% endfor %}
+            {% if scan_data.tech.server %}<div style="margin-top:1rem;color:var(--muted);">Server: {{ scan_data.tech.server }}</div>{% endif %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if scan_data.ports and scan_data.ports.open_ports %}
+    <div class="section">
+        <div class="section-head"><h2>Open Ports</h2><span class="badge">{{ scan_data.ports.open }}</span></div>
+        <div class="section-body">
+            <table><thead><tr><th>Port</th><th>Service</th><th>State</th><th>Banner</th><th>Time</th></tr></thead><tbody>
+            {% for p in scan_data.ports.open_ports %}
+            <tr><td>{{ p.port }}</td><td>{{ p.service }}</td><td style="color:var(--green);">{{ p.state }}</td><td style="color:var(--muted);font-size:0.8rem;">{{ p.banner[:80] }}</td><td>{{ p.response_time }}s</td></tr>
+            {% endfor %}
+            </tbody></table>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if scan_data.vulns and scan_data.vulns.findings %}
+    <div class="section">
+        <div class="section-head"><h2>Vulnerability Findings</h2><span class="badge">{{ scan_data.vulns.total_findings }}</span></div>
+        <div class="section-body">
+            {% for f in scan_data.vulns.findings %}
+            <div class="finding">
+                <div class="f-title">
+                    <strong>{{ f.title }}</strong>
+                    <span class="sev-{{ f.severity }}">{{ f.severity | upper }}</span>
+                </div>
+                <div class="f-desc">{{ f.description }}</div>
+                <div class="f-url">{{ f.url }}</div>
+                {% if f.evidence %}<div class="f-desc">Evidence: {{ f.evidence }}</div>{% endif %}
+                {% if f.remediation %}<div class="f-fix">Fix: {{ f.remediation }}</div>{% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if scan_data.dorks %}
+    <div class="section">
+        <div class="section-head"><h2>Google Dorks</h2><span class="badge">{{ scan_data.dorks.total_dorks }}</span></div>
+        <div class="section-body">
+            {% for d in scan_data.dorks.dorks %}
+            <div style="background:var(--card);border:1px solid var(--border);border-radius:4px;padding:0.6rem;margin-bottom:0.5rem;">
+                <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);font-size:0.85rem;">{{ d.description }}</span><span class="sev-{{ d.severity }}">{{ d.severity | upper }}</span></div>
+                <div style="color:var(--green);margin-top:0.3rem;font-family:monospace;">{{ d.query }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="footer">
+        <p><strong style="color:var(--red);">{{ author }}</strong></p>
+        <p>{{ generated_at }} | For authorized testing only</p>
+        <p style="color:var(--orange);margin-top:0.5rem;">Only use on targets with explicit permission. Unauthorized testing is illegal.</p>
+    </div>
+</div>
+</body>
+</html>

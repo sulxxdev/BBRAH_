@@ -1,0 +1,47 @@
+{
+  "_comment": "Monster Bug Bounty Agent v4.0 - Dual-Account IDOR Testing Configuration",
+  "_description": "Store two separate user sessions for automated IDOR detection.",
+  "_usage": "Fill in real cookies/headers from two different accounts (User A and User B).",
+  "_security_warning": "NEVER commit this file to Git! Add to .gitignore immediately.",
+  
+  "user_a": {
+    "description": "Victim account (the one whose data we try to access)",
+    "user_id": "12345",
+    "cookies": {
+      "session": "REPLACE_WITH_USER_A_SESSION_COOKIE",
+      "auth_token": "REPLACE_WITH_USER_A_AUTH_TOKEN"
+    },
+    "headers": {
+      "Authorization": "Bearer REPLACE_WITH_USER_A_JWT",
+      "X-User-ID": "12345"
+    }
+  },
+  
+  "user_b": {
+    "description": "Attacker account (trying to access User A's data)",
+    "user_id": "67890",
+    "cookies": {
+      "session": "REPLACE_WITH_USER_B_SESSION_COOKIE",
+      "auth_token": "REPLACE_WITH_USER_B_AUTH_TOKEN"
+    },
+    "headers": {
+      "Authorization": "Bearer REPLACE_WITH_USER_B_JWT",
+      "X-User-ID": "67890"
+    }
+  },
+  
+  "test_endpoints": [
+    "/api/user/{id}/profile",
+    "/api/user/{id}/orders",
+    "/api/user/{id}/settings",
+    "/api/account/{id}"
+  ],
+  
+  "instructions": {
+    "step_1": "Login as User A in Browser A, copy session cookies and auth headers",
+    "step_2": "Login as User B in Browser B, copy session cookies and auth headers",
+    "step_3": "Replace all 'REPLACE_WITH_...' placeholders above",
+    "step_4": "Run: python cli.py idor-test --target https://target.com --accounts accounts.json",
+    "step_5": "Check results for 'IDOR CONFIRMED' messages"
+  }
+}

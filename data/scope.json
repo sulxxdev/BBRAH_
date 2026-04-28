@@ -1,0 +1,15 @@
+{
+  "allowed": [
+    {
+      "domain": "semrush.com",
+      "program": "HackerOne",
+      "notes": "Public bug bounty program"
+    },
+    {
+      "domain": "*.semrush.com",
+      "program": "HackerOne",
+      "notes": "Public bug bounty program"
+    }
+  ],
+  "programs": {}
+}

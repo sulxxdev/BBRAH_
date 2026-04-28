@@ -1,0 +1,18 @@
+{
+  "hackerone.com": {
+    "rps": 2.0,
+    "max_reqs": 300
+  },
+  "bugcrowd.com": {
+    "rps": 1.0,
+    "max_reqs": 200
+  },
+  "private-program.com": {
+    "rps": 0.5,
+    "max_reqs": 100
+  },
+  "cloudflare.com": {
+    "rps": 0.5,
+    "max_reqs": 100
+  }
+}

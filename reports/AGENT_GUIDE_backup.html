@@ -1,0 +1,1204 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Monster Bug Bounty Agent v3.0 — Full Guide by Yoosuf</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
+
+@page { size: A4; margin: 0; }
+@media print {
+  .no-print { display: none; }
+  .page-break { page-break-before: always; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+:root {
+  --neon-green:  #00ffaa;
+  --neon-blue:   #00cfff;
+  --neon-purple: #bf5fff;
+  --neon-pink:   #ff2d78;
+  --neon-orange: #ff8c00;
+  --dark-bg:     #080c14;
+  --dark-card:   #0d1220;
+  --dark-border: #1a2540;
+  --text-main:   #e2e8f0;
+  --text-dim:    #7a8ba8;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  background: var(--dark-bg);
+  color: var(--text-main);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ── COVER ── */
+.cover {
+  background: linear-gradient(135deg, #080c14 0%, #0a1628 40%, #0d1035 70%, #080c14 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 80px 70px;
+  position: relative;
+  overflow: hidden;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  top: -200px; right: -200px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(0,207,255,0.08) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.cover::after {
+  content: '';
+  position: absolute;
+  bottom: -100px; left: 50%;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(191,95,255,0.07) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.cover-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--neon-green);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+  opacity: 0.8;
+}
+.cover h1 {
+  font-size: 58px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -2px;
+  margin-bottom: 10px;
+}
+.cover h1 span.g { color: var(--neon-green); }
+.cover h1 span.b { color: var(--neon-blue); }
+.cover h1 span.p { color: var(--neon-purple); }
+.cover h2 {
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--text-dim);
+  margin-bottom: 50px;
+  letter-spacing: 1px;
+}
+.cover-stats {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 50px;
+}
+.cover-stat {
+  text-align: center;
+}
+.cover-stat .num {
+  font-size: 36px;
+  font-weight: 900;
+  display: block;
+}
+.cover-stat .lbl {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-dim);
+}
+.cover-author {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--text-dim);
+  border-top: 1px solid var(--dark-border);
+  padding-top: 25px;
+  width: 100%;
+}
+.cover-author span { color: var(--neon-green); }
+
+/* ── SECTIONS ── */
+.page {
+  padding: 50px 60px;
+  min-height: 100vh;
+  position: relative;
+}
+.page-dark { background: var(--dark-bg); }
+.page-darker { background: #050810; }
+
+.section-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--neon-blue);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.section-title {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 30px;
+  letter-spacing: -0.5px;
+}
+.section-title .accent { color: var(--neon-green); }
+
+/* ── CARDS ── */
+.card {
+  background: var(--dark-card);
+  border: 1px solid var(--dark-border);
+  border-radius: 12px;
+  padding: 20px 25px;
+  margin-bottom: 15px;
+}
+.card-accent-green  { border-left: 3px solid var(--neon-green); }
+.card-accent-blue   { border-left: 3px solid var(--neon-blue); }
+.card-accent-purple { border-left: 3px solid var(--neon-purple); }
+.card-accent-pink   { border-left: 3px solid var(--neon-pink); }
+.card-accent-orange { border-left: 3px solid var(--neon-orange); }
+
+.card h3 {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card p { color: var(--text-dim); font-size: 12px; line-height: 1.6; }
+
+/* ── PHASE GRID ── */
+.phase-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.phase-card {
+  background: var(--dark-card);
+  border: 1px solid var(--dark-border);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.phase-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--neon-blue);
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+.phase-name {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.phase-desc {
+  font-size: 11px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+.phase-badge {
+  display: inline-block;
+  font-size: 9px;
+  padding: 2px 7px;
+  border-radius: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-top: 6px;
+}
+.badge-recon    { background: rgba(0,207,255,0.15); color: var(--neon-blue); }
+.badge-attack   { background: rgba(255,45,120,0.15); color: var(--neon-pink); }
+.badge-intel    { background: rgba(191,95,255,0.15); color: var(--neon-purple); }
+.badge-report   { background: rgba(0,255,170,0.15); color: var(--neon-green); }
+.badge-stealth  { background: rgba(255,140,0,0.15); color: var(--neon-orange); }
+.badge-nuclei   { background: rgba(191,95,255,0.2); color: var(--neon-purple); border: 1px solid var(--neon-purple); }
+
+/* ── CODE BLOCKS ── */
+.code-block {
+  background: #050810;
+  border: 1px solid var(--dark-border);
+  border-radius: 8px;
+  padding: 16px 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  margin: 12px 0;
+  color: var(--neon-green);
+  line-height: 1.8;
+}
+.code-block .comment { color: var(--text-dim); }
+.code-block .cmd { color: var(--neon-blue); }
+.code-block .flag { color: var(--neon-orange); }
+.code-block .val { color: var(--neon-purple); }
+
+/* ── TABLE ── */
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+  font-size: 12px;
+}
+.guide-table th {
+  background: var(--dark-card);
+  color: var(--neon-blue);
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--neon-blue);
+}
+.guide-table td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--dark-border);
+  color: var(--text-main);
+}
+.guide-table tr:hover td { background: var(--dark-card); }
+.guide-table code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--neon-green);
+  background: rgba(0,255,170,0.08);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--dark-border), transparent);
+  margin: 25px 0;
+}
+
+/* ── HIGHLIGHT BOX ── */
+.highlight {
+  background: linear-gradient(135deg, rgba(0,255,170,0.05), rgba(0,207,255,0.05));
+  border: 1px solid rgba(0,255,170,0.2);
+  border-radius: 10px;
+  padding: 20px 25px;
+  margin: 20px 0;
+}
+.highlight p { color: var(--text-main); font-size: 13px; }
+
+/* ── WARNING BOX ── */
+.warning {
+  background: rgba(255,45,120,0.07);
+  border: 1px solid rgba(255,45,120,0.3);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 15px 0;
+}
+.warning p { color: #ff8aaa; font-size: 12px; }
+
+/* ── STAT STRIP ── */
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin: 25px 0;
+}
+.stat-item {
+  background: var(--dark-card);
+  border: 1px solid var(--dark-border);
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+}
+.stat-item .n {
+  font-size: 26px;
+  font-weight: 900;
+  display: block;
+  line-height: 1;
+  margin-bottom: 5px;
+}
+.stat-item .l {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-dim);
+}
+
+/* ── PAGE NUMBER ── */
+.page-num {
+  position: absolute;
+  bottom: 25px;
+  right: 40px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 2px;
+}
+
+/* ── PROFILE TABLE ── */
+.profile-row {
+  display: grid;
+  grid-template-columns: 130px 1fr 1fr;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--dark-border);
+  align-items: start;
+}
+.profile-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+}
+.profile-desc { font-size: 12px; color: var(--text-dim); }
+.profile-use  { font-size: 12px; color: var(--text-main); }
+
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  COVER PAGE                                    -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-tag">// classified // by yoosuf // v1.0</div>
+  <h1>
+    <span class="g">BUG</span><br>
+    <span class="b">BOUNTY</span><br>
+    <span class="p">AGENT</span>
+  </h1>
+  <h2>Full Operator Guide — Everything You Need To Hunt</h2>
+
+  <div class="cover-stats">
+    <div class="cover-stat">
+      <span class="num" style="color:var(--neon-green)"> 305 </span>
+      <span class="lbl">Modules</span>
+    </div>
+    <div class="cover-stat">
+      <span class="num" style="color:var(--neon-blue)">12,957</span>
+      <span class="lbl">Nuclei Templates</span>
+    </div>
+    <div class="cover-stat">
+      <span class="num" style="color:var(--neon-purple)">43</span>
+      <span class="lbl">Nuclei Phases</span>
+    </div>
+    <div class="cover-stat">
+      <span class="num" style="color:var(--neon-pink)">4</span>
+      <span class="lbl">Stealth Pillars</span>
+    </div>
+    <div class="cover-stat">
+      <span class="num" style="color:var(--neon-orange)">114</span>
+      <span class="lbl">Capabilities</span>
+    </div>
+  </div>
+
+  <div class="cover-author">
+    Built by <span>Yoosuf</span> · Galle, Sri Lanka · 2026 · <span>yxosuf@gmail.com</span>
+  </div>
+  <div style="font-size:10px;color:var(--text-dim);margin-top:10px;font-family:'JetBrains Mono',monospace;">
+    ONLY USE ON AUTHORIZED TARGETS · BUG BOUNTY PROGRAMS ONLY
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  PAGE 2 — QUICK START                         -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="page page-dark page-break">
+  <div class="section-tag">// 01 — quick start</div>
+  <div class="section-title">Get <span class="accent">Running</span> in 60 Seconds</div>
+
+  <div class="highlight">
+    <p>Double-click <strong style="color:var(--neon-green)">"Bug Bounty Agent"</strong> on your desktop, or open a terminal in the <code style="color:var(--neon-blue)">bounty-agent/</code> folder and use the commands below.</p>
+  </div>
+
+  <div class="code-block">
+    <span class="comment"># Full Monster Scan (all 118 attacks + 12,957 Nuclei templates (305 files, 3.74 MB))</span><br>
+    <span class="cmd">C:\Python314\python.exe</span> cli.py <span class="flag">bughunt</span> <span class="val">target.com</span><br><br>
+    <span class="comment"># Quick Scan — fast results, no Nuclei (5-10 mins)</span><br>
+    <span class="cmd">C:\Python314\python.exe</span> cli.py <span class="flag">bughunt</span> <span class="val">target.com</span> --profile quick<br><br>
+    <span class="comment"># Stealth Mode — slow, evasive, hard to detect</span><br>
+    <span class="cmd">C:\Python314\python.exe</span> cli.py <span class="flag">bughunt</span> <span class="val">target.com</span> --profile stealth<br><br>
+    <span class="comment"># Generate Reports after scan</span><br>
+    <span class="cmd">C:\Python314\python.exe</span> gen_report.py<br><br>
+    <span class="comment"># Web Dashboard (visual UI in browser)</span><br>
+    <span class="cmd">C:\Python314\python.exe</span> web_ui.py <span class="comment">→ open http://localhost:8001</span>
+  </div>
+
+  <div class="section-title" style="font-size:18px;margin-top:30px">Scan <span class="accent">Profiles</span></div>
+
+  <div class="profile-row" style="border-bottom:2px solid var(--neon-blue);padding-bottom:8px;margin-bottom:5px">
+    <div style="font-size:10px;color:var(--neon-blue);letter-spacing:2px;text-transform:uppercase">Profile</div>
+    <div style="font-size:10px;color:var(--neon-blue);letter-spacing:2px;text-transform:uppercase">What it does</div>
+    <div style="font-size:10px;color:var(--neon-blue);letter-spacing:2px;text-transform:uppercase">Best for</div>
+  </div>
+  <div class="profile-row">
+    <div class="profile-name" style="color:var(--neon-green)">default</div>
+    <div class="profile-desc">all 118 attack modules + all 43 Nuclei phases. Full monster.</div>
+    <div class="profile-use">Real bounty targets. Maximum findings.</div>
+  </div>
+  <div class="profile-row">
+    <div class="profile-name" style="color:var(--neon-blue)">quick</div>
+    <div class="profile-desc">All 118 attack modules, Nuclei skipped. Fast run.</div>
+    <div class="profile-use">First look at a target. Preliminary recon.</div>
+  </div>
+  <div class="profile-row">
+    <div class="profile-name" style="color:var(--neon-orange)">stealth</div>
+    <div class="profile-desc">Slow delays, header rotation, decoy requests. Hard to detect.</div>
+    <div class="profile-use">Targets with aggressive WAF / rate limiting.</div>
+  </div>
+  <div class="profile-row">
+    <div class="profile-name" style="color:var(--neon-pink)">aggressive</div>
+    <div class="profile-desc">Fast rate, critical+high Nuclei only. Maximum speed.</div>
+    <div class="profile-use">Time-limited programs. CTFs.</div>
+  </div>
+  <div class="profile-row">
+    <div class="profile-name" style="color:var(--neon-purple)">paranoid</div>
+    <div class="profile-desc">3-10s delays, TOR-ready, maximum evasion.</div>
+    <div class="profile-use">High-security targets. Pen test engagements.</div>
+  </div>
+
+  <div class="page-num">02</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  PAGE 3 — ALL 23 PHASES                       -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="page page-darker page-break">
+  <div class="section-tag">// 02 — pipeline</div>
+  <div class="section-title">All <span class="accent">36+ Phases</span> Explained (v3.0 Monster Level 3)</div>
+
+  <div class="phase-grid">
+    <div class="phase-card">
+      <div class="phase-num">PHASE 0</div>
+      <div class="phase-name">WAF Detection</div>
+      <div class="phase-desc">Fingerprints the WAF (Cloudflare, Akamai, AWS WAF). Switches to bypass payloads automatically if detected.</div>
+      <span class="phase-badge badge-recon">RECON</span>
+    </div>
+    <div class="phase-card">
+      <div class="phase-num">PHASE 1a</div>
+      <div class="phase-name">DNS Recon</div>
+      <div class="phase-desc">Zone transfers, reverse DNS, OS fingerprint via TTL, ASN lookup, virtual host discovery.</div>
+      <span class="phase-badge badge-recon">RECON</span>
+    </div>
+    <div class="phase-card">
+      <div class="phase-num">PHASE 1b</div>
+      <div class="phase-name">CT + GitHub Recon</div>
+      <div class="phase-desc">Pulls all SSL certs from crt.sh (hidden subdomains). Scans GitHub for leaked API keys and secrets.</div>
+      <span class="phase-badge badge-recon">RECON</span>
+    </div>
+    <div class="phase-card">
+      <div class="phase-num">PHASE 1c</div>
+      <div class="phase-name">Wayback Machine</div>
+      <div class="phase-desc">Pulls every URL ever crawled. Finds forgotten endpoints, old admin panels, deleted backup files.</div>
+      <span class="phase-badge badge-recon">RECON</span>
+    </div>
+    <div class="phase-card">
+      <div class="phase-num">PHASE 2</div>
+      <div class="phase-name">Discovery + Smart Wordlist</div>
+      <div class="phase-desc">Crawls site, maps endpoints/params/forms. Builds tech-aware wordlist (different paths per stack).</div>
+      <span class="phase-badge badge-recon">RECON</span>
+    </div>
+    <div class="phase-card">
+      <div class="phase-num">PHASE 3</div>
+      <div class="phase-name">Core Attacks</div>
+      <div class="phase-desc">XSS (47 bypass variants), SQLi (error+time+boolean+union), Open Redirect, CORS, CSRF, LFI, Path Traversal.</div>
+      <span class="phase-badge badge-attack">ATTACK</span>
+    </div>
+    <div class="phase-card">
+      <div class="phase-num">PHASE 3b</div>
+      <div class="phase-name">Context XSS (Sniper)</div>
+      <div class="phase-desc">Detects HTML/JS/attr/URL context. Fires precision payload for that exact context. Hits where generic scanners miss.</div>
+      <span class="phase-badge badge-attack">ATTACK</span>
+    </div>
+    <div class="phase-card">
+      <div class="phase-num">PHASE 3c</div>
+      <div class="phase-name">Time-Based Blind SQLi</div>
+      <div class="phase-desc">Finds SQL injection with NO error messages. Measures response timing — if it sleeps, it's vulnerable.</div>
+      <span class="phase-badge badge-attack">ATTACK</span>
+    </div>
+    <div class="phase-card">
+      <div class="phase-num">PHASE 3d</div>
+      <div class="phase-name">IDOR Hunting</div>
+      <div class="phase-desc">Extracts all IDs from the site. Tests if you can access other users' data by changing the ID number.</div>
+      <span class="phase-badge badge-attack">ATTACK</span>
+    </div>
+    <div class="phase-card">
+      <div class="phase-num">PHASE 3e</div>
+      <div class="phase-name">Response Diffing</div>
+      <div class="phase-desc">Compares responses with/without payloads. Finds invisible bugs that only show in timing or response size.</div>
+      <span class="phase-badge badge-intel">INTEL</span>
+    </div>
+    <div class="phase-card">
+      <div class="phase-num">PHASE 3f</div>
+      <div class="phase-name">API / SPA Probing</div>
+      <div class="phase-desc">Finds REST API endpoints hidden in JS files. Tests JSON SQLi, XSS in JSON, REST IDOR. Catches modern app bugs.</div>
+      <span class="phase-badge badge-attack">ATTACK</span>
+    </div>
+    <div class="phase-card">
+      <div class="phase-num">PHASE 4</div>
+      <div class="phase-name">Deep Scan</div>
+      <div class="phase-desc">JS analysis, info disclosure, rate limiting, auth scanning, dir bruteforce, header injection, fuzzing.</div>
+      <span class="phase-badge badge-attack">ATTACK</span>
+    </div>
+  </div>
+
+  <div class="page-num">03</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  PAGE 4 — PHASES CONTINUED                    -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="page page-dark page-break">
+  <div class="section-tag">// 02 — pipeline continued</div>
+  <div class="section-title">Advanced <span class="accent">Attack Phases</span></div>
+
+  <div class="phase-grid">
+    <div class="phase-card">
+      <div class="phase-num">PHASE 5b</div>
+      <div class="phase-name">JWT Attacks</div>
+      <div class="phase-desc">Crack HS256 weak secrets. Forge with none algorithm. Privilege escalation via claims manipulation. High-paying bug class.</div>
+      <span class="phase-badge badge-attack">ATTACK</span>
+    </div>
+    <div class="phase-card">
+      <div class="phase-num">PHASE 5c</div>
+      <div class="phase-name">NoSQL Injection</div>
+      <div class="phase-desc">MongoDB operator injection ($gt, $ne, $where). Auth bypass on MongoDB backends. Often overlooked by other scanners.</div>
+      <span class="phase-badge badge-attack">ATTACK</span>
+    </div>
+    <div class="phase-card">
+      <div class="phase-num">PHASE 5d</div>
+      <div class="phase-name">GraphQL Attacks</div>
+      <div class="phase-desc">Full introspection (maps entire API). IDOR via mutations. Batch query DoS. Alias abuse. Schema extraction.</div>
+      <span class="phase-badge badge-attack">ATTACK</span>
+    </div>
+    <div class="phase-card">
+      <div class="phase-num">PHASE 5e</div>
+      <div class="phase-name">File Upload Bypass</div>
+      <div class="phase-desc">14 bypass techniques: PHP/JSP/ASP shells, null bytes, magic bytes, double extension. Verifies RCE by executing the file.</div>
+      <span class="phase-badge badge-attack">ATTACK</span>
+    </div>
+    <div class="phase-card">
+      <div class="phase-num">PHASE 5f</div>
+      <div class="phase-name">DOM XSS (Playwright)</div>
+      <div class="phase-desc">Real Chromium browser runs JS. Detects sources/sinks. Finds XSS that only triggers in browser — invisible to normal scanners.</div>
+      <span class="phase-badge badge-attack">ATTACK</span>
+    </div>
+    <div class="phase-card">
+      <div class="phase-num">PHASE 5g</div>
+      <div class="phase-name">SSRF</div>
+      <div class="phase-desc">Cloud metadata (AWS/GCP/Azure/DO). Internal service probing. URL bypass (IP encoding, redirects). Found $5K+ bugs.</div>
+      <span class="phase-badge badge-attack">ATTACK</span>
+    </div>
+    <div class="phase-card">
+      <div class="phase-num">PHASE 5h</div>
+      <div class="phase-name">Prototype Pollution</div>
+      <div class="phase-desc">JS object poisoning via __proto__ and constructor. Can lead to XSS, auth bypass, RCE in Node.js apps.</div>
+      <span class="phase-badge badge-attack">ATTACK</span>
+    </div>
+    <div class="phase-card">
+      <div class="phase-num">PHASE 5i</div>
+      <div class="phase-name">Race Conditions</div>
+      <div class="phase-desc">50 concurrent requests on state-changing endpoints. Finds double-spend, coupon reuse, voting manipulation, inventory bugs.</div>
+      <span class="phase-badge badge-attack">ATTACK</span>
+    </div>
+    <div class="phase-card">
+      <div class="phase-num">PHASE 5j</div>
+      <div class="phase-name">SSTI (9 Engines)</div>
+      <div class="phase-desc">Tests Jinja2, Twig, Freemarker, Velocity, Mako, ERB, Handlebars, Smarty, Pebble. SSTI = Remote Code Execution.</div>
+      <span class="phase-badge badge-attack">ATTACK</span>
+    </div>
+    <div class="phase-card">
+      <div class="phase-num">PHASE 5k–5n</div>
+      <div class="phase-name">Payment / Deser / OAuth</div>
+      <div class="phase-desc">Price manipulation, coupon abuse, Java/PHP/.NET deserialization, LDAP, Log4Shell, OAuth redirect bypass, 2FA bypass.</div>
+      <span class="phase-badge badge-attack">ATTACK</span>
+    </div>
+    <div class="phase-card">
+      <div class="phase-num">PHASE 7</div>
+      <div class="phase-name">Chain Engine v2</div>
+      <div class="phase-desc">Links bugs into multi-step attack chains. SSRF+Metadata = Account Takeover. Chains worth 3-5x more bounty.</div>
+      <span class="phase-badge badge-intel">INTEL</span>
+    </div>
+    <div class="phase-card" style="border-color:var(--neon-purple);background:rgba(191,95,255,0.05)">
+      <div class="phase-num" style="color:var(--neon-purple)">PHASE 8b</div>
+      <div class="phase-name" style="color:var(--neon-purple)">Nuclei — 12,957 Templates</div>
+      <div class="phase-desc">43 phases: CVEs by year (2000-2026), exposures, misconfigs, panels, takeovers, default logins, DNS, SSL.</div>
+      <span class="phase-badge badge-nuclei">NUCLEI</span>
+    </div>
+  </div>
+
+  <div class="page-num">04</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  PAGE 5 — STEALTH SYSTEM                      -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="page page-darker page-break">
+  <div class="section-tag">// 03 — stealth system</div>
+  <div class="section-title">4 Pillars of <span class="accent">Stealth</span></div>
+
+  <div class="card card-accent-green" style="margin-bottom:15px">
+    <h3><span style="color:var(--neon-green)">01</span> Header Randomization</h3>
+    <p>15 real browser User-Agents rotated every request. Accept, Language, Encoding all randomized. Header ORDER shuffled to defeat fingerprinting. Sec-Fetch, DNT, Cache-Control added randomly just like a real browser.</p>
+  </div>
+
+  <div class="card card-accent-blue">
+    <h3><span style="color:var(--neon-blue)">02</span> Adaptive Rate Control</h3>
+    <p>Starts at 0.2s–1.5s delay with burst pauses every 10 requests. Auto-doubles wait time when it sees 429 (rate limited). Gradually reduces backoff on success. Occasional random 2-6s hesitation to look human.</p>
+  </div>
+
+  <div class="card card-accent-purple">
+    <h3><span style="color:var(--neon-purple)">03</span> Proxy / TOR Routing</h3>
+    <p>Auto-detects TOR on ports 9050/9150. Set <code style="color:var(--neon-green)">BOUNTY_PROXY=socks5://127.0.0.1:9050</code> env var to route all traffic through proxy. Multiple proxies supported with round-robin rotation.</p>
+  </div>
+
+  <div class="card card-accent-orange">
+    <h3><span style="color:var(--neon-orange)">04</span> Scan Fingerprint Randomization</h3>
+    <p>URL order shuffled (not alphabetical). Payload order randomized every scan. 5% of requests are innocent decoys mixed in. Payload micro-variations (spaces, tabs, escapes) to defeat exact WAF rule matching.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-title" style="font-size:18px">Enable <span class="accent">TOR</span> in 3 Steps</div>
+
+  <div class="code-block">
+    <span class="comment"># Step 1: Download TOR Browser from torproject.org</span><br>
+    <span class="comment"># Step 2: Launch TOR Browser (keep it running)</span><br>
+    <span class="comment"># Step 3: Run your scan — agent auto-detects TOR on port 9150</span><br><br>
+    <span class="cmd">C:\Python314\python.exe</span> cli.py <span class="flag">bughunt</span> <span class="val">target.com</span> --profile stealth<br><br>
+    <span class="comment"># Or set a custom proxy</span><br>
+    $env:BOUNTY_PROXY=<span class="val">"socks5://127.0.0.1:9050"</span><br>
+    <span class="cmd">C:\Python314\python.exe</span> cli.py <span class="flag">bughunt</span> <span class="val">target.com</span>
+  </div>
+
+  <div class="page-num">05</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  PAGE 6 — REPORTS                             -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="page page-dark page-break">
+  <div class="section-tag">// 04 — reporting</div>
+  <div class="section-title">Two <span class="accent">Reports</span>, One Command</div>
+
+  <div class="code-block">
+    <span class="comment"># Generate both reports after any scan</span><br>
+    <span class="cmd">C:\Python314\python.exe</span> gen_report.py
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0">
+    <div class="card card-accent-purple">
+      <h3 style="color:var(--neon-purple)">PRIVATE Report</h3>
+      <p style="margin-bottom:10px">Your personal copy. Keep this.</p>
+      <div style="font-size:11px;color:var(--text-dim);line-height:2">
+        ✓ Full CVSS 3.1 scores + vectors<br>
+        ✓ Bounty estimates per finding<br>
+        ✓ Business impact analysis<br>
+        ✓ Attack chains documented<br>
+        ✓ All severity levels<br>
+        ✓ Agent stats + request count<br>
+        ✓ Dark professional design
+      </div>
+    </div>
+    <div class="card card-accent-green">
+      <h3 style="color:var(--neon-green)">SUBMISSION Report</h3>
+      <p style="margin-bottom:10px">Send this to the company.</p>
+      <div style="font-size:11px;color:var(--text-dim);line-height:2">
+        ✓ Your name + email in header<br>
+        ✓ Clean minimal professional layout<br>
+        ✓ Steps to Reproduce per bug<br>
+        ✓ Clear Impact per vuln type<br>
+        ✓ Recommended Fix per finding<br>
+        ✗ No bounty estimates (removed)<br>
+        ✗ No internal CVSS vectors<br>
+        ✗ No agent branding
+      </div>
+    </div>
+  </div>
+
+  <div class="warning">
+    <p><strong style="color:var(--neon-pink)">Important:</strong> On HackerOne and Bugcrowd, you submit ONE bug at a time through their web form — not the whole report. Use this report for direct company contacts (security.txt, email), or as your own record.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-title" style="font-size:18px">How to Submit on <span class="accent">HackerOne</span></div>
+
+  <div class="card card-accent-blue">
+    <h3>Per-Bug Submission Format</h3>
+    <p style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-main);line-height:2">
+      <span style="color:var(--neon-blue)">Title:</span> SQL Injection on /api/Challenges endpoint<br>
+      <span style="color:var(--neon-blue)">Severity:</span> Critical<br>
+      <span style="color:var(--neon-blue)">Steps:</span> 1. Send GET /api/Challenges?search=' → 2. Observe SQL error<br>
+      <span style="color:var(--neon-blue)">Impact:</span> Database read, auth bypass possible<br>
+      <span style="color:var(--neon-blue)">PoC:</span> curl https://target.com/api/Challenges?search='
+    </p>
+  </div>
+
+  <div class="page-num">06</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  PAGE 7 — MODULE MAP                          -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="page page-darker page-break">
+  <div class="section-tag">// 05 — module map</div>
+  <div class="section-title">All <span class="accent">118 Attacks</span> (305 files, 3.74 MB — Monster v3.0)</div>
+
+  <table class="guide-table">
+    <tr><th>Module</th><th>Category</th><th>What It Does</th></tr>
+    <tr><td><code>waf_fingerprint</code></td><td style="color:var(--neon-blue)">Recon</td><td>Detects WAF, enables bypass mode</td></tr>
+    <tr><td><code>dns_recon</code></td><td style="color:var(--neon-blue)">Recon</td><td>Zone transfer, OS fingerprint, ASN, virtual hosts</td></tr>
+    <tr><td><code>cert_transparency</code></td><td style="color:var(--neon-blue)">Recon</td><td>SSL certificate history → hidden subdomains</td></tr>
+    <tr><td><code>github_recon</code></td><td style="color:var(--neon-blue)">Recon</td><td>Leaked secrets, API keys, passwords on GitHub</td></tr>
+    <tr><td><code>wayback_recon</code></td><td style="color:var(--neon-blue)">Recon</td><td>Forgotten endpoints from Wayback Machine</td></tr>
+    <tr><td><code>passive_recon</code></td><td style="color:var(--neon-blue)">Recon</td><td>DNS, WHOIS, Google cache</td></tr>
+    <tr><td><code>subdomain_enum</code></td><td style="color:var(--neon-blue)">Recon</td><td>Subdomain enumeration + DNS resolution</td></tr>
+    <tr><td><code>subdomain_takeover</code></td><td style="color:var(--neon-blue)">Recon</td><td>Detects dangling subdomains for takeover</td></tr>
+    <tr><td><code>port_scanner</code></td><td style="color:var(--neon-blue)">Recon</td><td>Fast async port scanning</td></tr>
+    <tr><td><code>tech_detect</code></td><td style="color:var(--neon-blue)">Recon</td><td>Tech stack fingerprinting</td></tr>
+    <tr><td><code>js_recon</code></td><td style="color:var(--neon-blue)">Recon</td><td>JS analysis — API endpoints, secrets, frameworks</td></tr>
+    <tr><td><code>bounty_dorks</code></td><td style="color:var(--neon-blue)">Recon</td><td>Google dorks for finding juicy endpoints</td></tr>
+    <tr><td><code>dir_bruteforce</code></td><td style="color:var(--neon-pink)">Attack</td><td>Tech-aware directory bruteforce</td></tr>
+    <tr><td><code>vuln_scanner</code></td><td style="color:var(--neon-pink)">Attack</td><td>Headers, CORS, sensitive paths</td></tr>
+    <tr><td><code>context_xss</code></td><td style="color:var(--neon-pink)">Attack</td><td>Context-aware XSS sniper</td></tr>
+    <tr><td><code>blind_xss</code></td><td style="color:var(--neon-pink)">Attack</td><td>Out-of-band XSS payloads</td></tr>
+    <tr><td><code>dom_xss</code></td><td style="color:var(--neon-pink)">Attack</td><td>Real browser DOM XSS via Playwright</td></tr>
+    <tr><td><code>waf_bypass</code></td><td style="color:var(--neon-pink)">Attack</td><td>47 XSS + 25 SQLi WAF bypass variants</td></tr>
+    <tr><td><code>time_sqli</code></td><td style="color:var(--neon-pink)">Attack</td><td>Time-based blind SQL injection</td></tr>
+    <tr><td><code>idor_hunter</code></td><td style="color:var(--neon-pink)">Attack</td><td>IDOR across all numeric params</td></tr>
+    <tr><td><code>ssrf_attack</code></td><td style="color:var(--neon-pink)">Attack</td><td>SSRF + cloud metadata + bypasses</td></tr>
+    <tr><td><code>xxe_attack</code></td><td style="color:var(--neon-pink)">Attack</td><td>XXE file read + SSRF chain</td></tr>
+    <tr><td><code>jwt_attack</code></td><td style="color:var(--neon-pink)">Attack</td><td>JWT crack, forge, none algo, escalation</td></tr>
+    <tr><td><code>nosql_injection</code></td><td style="color:var(--neon-pink)">Attack</td><td>MongoDB operators, auth bypass</td></tr>
+    <tr><td><code>graphql_introspect</code></td><td style="color:var(--neon-pink)">Attack</td><td>GraphQL full schema + attack surface</td></tr>
+    <tr><td><code>upload_attack</code></td><td style="color:var(--neon-pink)">Attack</td><td>14 file upload bypass techniques + RCE verify</td></tr>
+    <tr><td><code>prototype_pollution</code></td><td style="color:var(--neon-pink)">Attack</td><td>__proto__ + constructor poisoning</td></tr>
+    <tr><td><code>race_condition</code></td><td style="color:var(--neon-pink)">Attack</td><td>50 concurrent requests, double-spend</td></tr>
+    <tr><td><code>ssti_scanner</code></td><td style="color:var(--neon-pink)">Attack</td><td>9 template engines → RCE</td></tr>
+    <tr><td><code>payment_logic</code></td><td style="color:var(--neon-pink)">Attack</td><td>Price manipulation, coupon abuse</td></tr>
+    <tr><td><code>deserialization</code></td><td style="color:var(--neon-pink)">Attack</td><td>Java, PHP, .NET ViewState deser</td></tr>
+    <tr><td><code>extra_attacks</code></td><td style="color:var(--neon-pink)">Attack</td><td>LDAP, Log4Shell, Clickjacking, ImageMagick</td></tr>
+    <tr><td><code>oauth_attack</code></td><td style="color:var(--neon-pink)">Attack</td><td>OAuth redirect, password reset, 2FA bypass</td></tr>
+    <tr><td><code>header_injection</code></td><td style="color:var(--neon-pink)">Attack</td><td>CRLF injection, Host header attacks</td></tr>
+    <tr><td><code>fuzzer</code></td><td style="color:var(--neon-pink)">Attack</td><td>Parameter pollution, boundary testing</td></tr>
+    <tr><td><code>auth_scanner</code></td><td style="color:var(--neon-pink)">Attack</td><td>Login form detection + credential testing</td></tr>
+    <tr><td><code>advanced_attacks</code></td><td style="color:var(--neon-pink)">Attack</td><td>Session manipulation, smuggling, cache poison</td></tr>
+    <tr><td><code>nuclei_scan</code></td><td style="color:var(--neon-purple)">Nuclei</td><td>12,957 templates in 43 RAM-safe phases</td></tr>
+    <tr><td><code>chain_engine</code></td><td style="color:var(--neon-purple)">Intel</td><td>Links bugs into multi-step chains</td></tr>
+    <tr><td><code>cvss_scorer</code></td><td style="color:var(--neon-purple)">Intel</td><td>CVSS 3.1 scoring + bounty estimate</td></tr>
+    <tr><td><code>vuln_memory</code></td><td style="color:var(--neon-purple)">Intel</td><td>Learns across scans, smarter each run</td></tr>
+    <tr><td><code>scan_history</code></td><td style="color:var(--neon-purple)">Intel</td><td>Records every scan, tracks progress</td></tr>
+    <tr><td><code>stealth</code></td><td style="color:var(--neon-orange)">Stealth</td><td>4 pillars: headers, rate, proxy, fingerprint</td></tr>
+    <tr><td><code>scope_checker</code></td><td style="color:var(--neon-orange)">Safety</td><td>Blocks unauthorized scans automatically</td></tr>
+    <tr><td><code>pdf_report</code></td><td style="color:var(--neon-green)">Report</td><td>Private + Submission HTML reports</td></tr>
+    <tr><td><code>submission_writer</code></td><td style="color:var(--neon-green)">Report</td><td>Per-bug HackerOne-ready writeups</td></tr>
+    <tr><td><code>exploit_gen</code></td><td style="color:var(--neon-green)">Report</td><td>Generates PoC exploit for each finding</td></tr>
+  </table>
+
+  <div class="page-num">07</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  PAGE 8A — TOR & STEALTH FULL GUIDE           -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="page page-dark page-break">
+  <div class="section-tag">// 06a — tor & anonymity</div>
+  <div class="section-title">TOR is <span class="accent">Live</span> — Here's How to Use It</div>
+
+  <div class="highlight">
+    <p>TOR is ready. When TOR Browser is running, your agent auto-detects it on port <strong style="color:var(--neon-green)">9150</strong> and routes ALL traffic through it. No config needed.</p>
+  </div>
+
+  <div class="code-block">
+    <span class="comment"># Step 1: Open TOR Browser (keep it running in background)</span><br>
+    <span class="comment"># Step 2: Run any scan — agent detects TOR automatically</span><br>
+    <span class="cmd">C:\Python314\python.exe</span> cli.py <span class="flag">bughunt</span> <span class="val">target.com</span> --profile stealth<br><br>
+    <span class="comment"># Step 3: Confirm TOR is being used — look for this at scan start:</span><br>
+    <span style="color:var(--neon-green)">[STEALTH] Proxy active: socks5://127.0.0.1:9150 (TOR)</span><br><br>
+    <span class="comment"># Use a custom proxy or VPN instead:</span><br>
+    $env:BOUNTY_PROXY=<span class="val">"socks5://127.0.0.1:9050"</span><br>
+    <span class="comment"># Use multiple proxies (round-robin rotation):</span><br>
+    $env:BOUNTY_PROXIES=<span class="val">"socks5://proxy1:9050,socks5://proxy2:9050"</span>
+  </div>
+
+  <div class="card card-accent-orange" style="margin-top:15px">
+    <h3>When to use TOR vs not</h3>
+    <p style="line-height:2">
+      <strong style="color:var(--neon-orange)">Use TOR:</strong> When you want full anonymity, scanning from home IP, high-security targets.<br>
+      <strong style="color:var(--neon-blue)">Skip TOR:</strong> When speed matters — TOR is 5-10x slower. Quick recon, most HackerOne programs.<br>
+      <strong style="color:var(--neon-green)">Best combo:</strong> VPN always on + TOR for the most sensitive scans.
+    </p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-title" style="font-size:18px">Stealth <span class="accent">Levels</span> Compared</div>
+
+  <table class="guide-table">
+    <tr><th>Profile</th><th>Delay</th><th>UA Rotation</th><th>Decoys</th><th>TOR</th><th>Best For</th></tr>
+    <tr><td><code>default</code></td><td>0.2–1.5s</td><td>Yes</td><td>5%</td><td>Auto</td><td>Normal bounty scans</td></tr>
+    <tr><td><code>stealth</code></td><td>1–5s</td><td>Yes + shuffle</td><td>10%</td><td>Auto</td><td>WAF-heavy targets</td></tr>
+    <tr><td><code>paranoid</code></td><td>3–10s</td><td>Full random</td><td>15%</td><td>Auto</td><td>Maximum evasion</td></tr>
+    <tr><td><code>aggressive</code></td><td>None</td><td>Yes</td><td>0%</td><td>Off</td><td>Speed over stealth</td></tr>
+  </table>
+
+  <div class="page-num">08a</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  PAGE 8B — INTELLIGENCE SYSTEM                -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="page page-darker page-break">
+  <div class="section-tag">// 06b — intelligence system</div>
+  <div class="section-title">The Agent <span class="accent">Gets Smarter</span> Every Scan</div>
+
+  <div class="card card-accent-purple">
+    <h3>Vulnerability Memory (vuln_memory)</h3>
+    <p>Every finding gets stored in a local DB. The agent learns which attack types work on which tech stacks. Third scan on a Node.js app? It already knows JWT and Prototype Pollution hit there — so those run first.</p>
+  </div>
+
+  <div class="card card-accent-blue" style="margin-top:12px">
+    <h3>Scan History (scan_history)</h3>
+    <p>Every scan is recorded with timestamp, target, finding count, and severities. You can see your progress over time. Before scanning a target twice, it checks history to know what already worked.</p>
+  </div>
+
+  <div class="card card-accent-green" style="margin-top:12px">
+    <h3>Response Fingerprinting (response_fingerprint)</h3>
+    <p>Analyzes every HTTP response: headers, cookies, error messages, server banners. Builds a tech profile of the target. Used by attack modules to select the right payloads.</p>
+  </div>
+
+  <div class="card card-accent-orange" style="margin-top:12px">
+    <h3>Chain Engine v2 (chain_engine)</h3>
+    <p>After all findings are collected, it runs a correlation engine. Finds connections between bugs — SSRF + open redirect = SSRF bypass. XSS + IDOR = account takeover chain. Chains are reported separately and scored 3-5x higher.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-title" style="font-size:18px">CVSS <span class="accent">Scoring Engine</span></div>
+
+  <div class="code-block">
+    <span class="comment"># Every finding gets automatically scored</span><br>
+    <span style="color:var(--neon-blue)">Base Score</span>    → Attack vector, complexity, privileges, user interaction<br>
+    <span style="color:var(--neon-orange)">Temporal</span>     → Exploit maturity, remediation level, report confidence<br>
+    <span style="color:var(--neon-purple)">Environmental</span> → Business impact, data sensitivity, target value<br><br>
+    <span style="color:var(--neon-green)">Output</span>       → Score 0.0–10.0 + bounty estimate range ($XXX – $XX,XXX)
+  </div>
+
+  <table class="guide-table">
+    <tr><th>Score Range</th><th>Severity</th><th>Typical Bounty</th></tr>
+    <tr><td>9.0 – 10.0</td><td style="color:#ff4444">Critical</td><td style="color:var(--neon-green)">$5,000 – $50,000+</td></tr>
+    <tr><td>7.0 – 8.9</td><td style="color:#ff8800">High</td><td style="color:var(--neon-green)">$1,000 – $10,000</td></tr>
+    <tr><td>4.0 – 6.9</td><td style="color:#ffcc00">Medium</td><td style="color:var(--neon-blue)">$200 – $2,000</td></tr>
+    <tr><td>0.1 – 3.9</td><td style="color:#aaaaaa">Low/Info</td><td style="color:var(--text-dim)">$0 – $200</td></tr>
+  </table>
+
+  <div class="page-num">08b</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  PAGE 8C — WEB DASHBOARD & AUTO-HUNT          -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="page page-dark page-break">
+  <div class="section-tag">// 06c — web dashboard & auto-hunt</div>
+  <div class="section-title">Visual <span class="accent">Dashboard</span> + Auto-Hunt Mode</div>
+
+  <div class="section-title" style="font-size:18px;margin-bottom:15px">Web <span class="accent">UI</span></div>
+
+  <div class="code-block">
+    <span class="comment"># Start the web dashboard</span><br>
+    <span class="cmd">C:\Python314\python.exe</span> web_ui.py<br><br>
+    <span style="color:var(--text-dim)">→ Open browser at: </span><span style="color:var(--neon-green)">http://localhost:8001</span>
+  </div>
+
+  <div class="card card-accent-green">
+    <h3>What's in the Web UI</h3>
+    <p style="line-height:2.2">
+      <span style="color:var(--neon-green)">Dashboard</span> — All scans, finding counts, severity breakdown charts<br>
+      <span style="color:var(--neon-blue)">Findings</span> — Browse, filter, search all vulnerabilities found<br>
+      <span style="color:var(--neon-purple)">Reports</span> — View and download your Private + Submission reports<br>
+      <span style="color:var(--neon-orange)">Scan History</span> — Timeline of every scan you've run<br>
+      <span style="color:var(--neon-pink)">Portfolio</span> — Your stats as a researcher (total findings, programs, earnings)
+    </p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-title" style="font-size:18px;margin-bottom:15px">Auto-<span class="accent">Hunt Mode</span></div>
+
+  <div class="code-block">
+    <span class="comment"># Automatically finds HackerOne/Bugcrowd programs and scans them</span><br>
+    <span class="cmd">C:\Python314\python.exe</span> cli.py <span class="flag">hunt</span><br><br>
+    <span class="comment"># What it does:</span><br>
+    <span style="color:var(--neon-blue)">1.</span> Fetches live bounty programs from HackerOne + Bugcrowd<br>
+    <span style="color:var(--neon-blue)">2.</span> Picks programs with widest scope + highest bounties<br>
+    <span style="color:var(--neon-blue)">3.</span> Checks scope rules for each program automatically<br>
+    <span style="color:var(--neon-blue)">4.</span> Runs the full 23-phase scan on in-scope targets<br>
+    <span style="color:var(--neon-blue)">5.</span> Generates both reports per target<br>
+    <span style="color:var(--neon-blue)">6.</span> Saves everything to scan history
+  </div>
+
+  <div class="card card-accent-pink">
+    <h3>Portfolio Module</h3>
+    <p>Tracks your researcher stats across all scans: total findings, unique programs, finding breakdown by type and severity, estimated total bounty earned, and a timeline. Use this to write your HackerOne profile bio.</p>
+  </div>
+
+  <div class="card card-accent-blue" style="margin-top:12px">
+    <h3>Program Fetcher (program_fetcher)</h3>
+    <p>Pulls live data from HackerOne and Bugcrowd APIs. Filters by: has bounty, web scope, open to all, no invite-only. Ranks by average bounty payout + program activity. Gives you the best targets to hunt first.</p>
+  </div>
+
+  <div class="page-num">08c</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  PAGE 8D — SCOPE & SAFETY                     -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="page page-darker page-break">
+  <div class="section-tag">// 06d — scope & safety</div>
+  <div class="section-title">Scope Checker — <span class="accent">Never Scan Wrong</span></div>
+
+  <div class="warning">
+    <p><strong style="color:var(--neon-pink)">Critical:</strong> The scope checker runs at the START of every scan. If the target is not in your allowed list, the scan is blocked completely. This protects you legally.</p>
+  </div>
+
+  <div class="code-block">
+    <span class="comment"># Add a target to your allowed scope</span><br>
+    <span class="cmd">C:\Python314\python.exe</span> cli.py <span class="flag">scope add</span> <span class="val">target.com</span><br><br>
+    <span class="comment"># Add a wildcard (all subdomains)</span><br>
+    <span class="cmd">C:\Python314\python.exe</span> cli.py <span class="flag">scope add</span> <span class="val">*.target.com</span><br><br>
+    <span class="comment"># List all allowed targets</span><br>
+    <span class="cmd">C:\Python314\python.exe</span> cli.py <span class="flag">scope list</span><br><br>
+    <span class="comment"># Remove a target</span><br>
+    <span class="cmd">C:\Python314\python.exe</span> cli.py <span class="flag">scope remove</span> <span class="val">target.com</span>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-title" style="font-size:18px">The <span class="accent">3 Golden Rules</span></div>
+
+  <div class="card card-accent-green">
+    <h3><span style="color:var(--neon-green)">01</span> — Only scan what the program says is in scope</h3>
+    <p>Read the program policy before scanning. Some programs say *.domain.com, some say only specific subdomains. Never go outside their rules even if you find something juicy.</p>
+  </div>
+  <div class="card card-accent-blue" style="margin-top:12px">
+    <h3><span style="color:var(--neon-blue)">02</span> — Don't exfiltrate real user data</h3>
+    <p>If you find an SQLi that lets you dump the database — prove it exists (show one row), don't download the whole thing. Programs ban researchers who dump real user data.</p>
+  </div>
+  <div class="card card-accent-orange" style="margin-top:12px">
+    <h3><span style="color:var(--neon-orange)">03</span> — Report immediately, don't exploit</h3>
+    <p>Once you confirm a critical finding, report it. Don't keep exploiting it to see how far it goes. You've got the bounty already — report fast, get paid fast.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-title" style="font-size:18px">Practice <span class="accent">Targets</span> (always safe)</div>
+
+  <table class="guide-table">
+    <tr><th>Target</th><th>Type</th><th>What to practice</th></tr>
+    <tr><td><code>demo.owasp-juice.shop</code></td><td style="color:var(--neon-green)">OWASP</td><td>XSS, SQLi, IDOR, everything</td></tr>
+    <tr><td><code>demo.testfire.net</code></td><td style="color:var(--neon-blue)">IBM</td><td>SQLi, XSS, auth flaws</td></tr>
+    <tr><td><code>localhost:5013</code> (DVGA)</td><td style="color:var(--neon-purple)">Docker</td><td>GraphQL attacks</td></tr>
+    <tr><td><code>hackthebox.com</code></td><td style="color:var(--neon-orange)">Platform</td><td>Real CTF-style machines</td></tr>
+    <tr><td><code>tryhackme.com</code></td><td style="color:var(--neon-pink)">Platform</td><td>Guided learning + labs</td></tr>
+  </table>
+
+  <div class="page-num">08d</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  PAGE 8 — REAL HUNTING GUIDE                  -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="page page-dark page-break">
+  <div class="section-tag">// 06 — real hunting</div>
+  <div class="section-title">How to Hunt <span class="accent">Real Targets</span></div>
+
+  <div class="card card-accent-green">
+    <h3>Step 1 — Find a Program</h3>
+    <p>Go to <strong style="color:var(--neon-green)">hackerone.com/opportunities</strong> or <strong style="color:var(--neon-green)">bugcrowd.com/programs</strong>. Filter by: Bounty programs, Web, Open scope. Start with programs that have wide scope and no Hall of Fame pressure.</p>
+  </div>
+
+  <div class="card card-accent-blue">
+    <h3>Step 2 — Read the Scope</h3>
+    <p>Every program has IN SCOPE and OUT OF SCOPE targets. Never scan out-of-scope domains. Your agent has a scope checker built in — add the allowed targets first.</p>
+  </div>
+
+  <div class="code-block">
+    <span class="comment"># Add program scope before scanning</span><br>
+    <span class="cmd">C:\Python314\python.exe</span> cli.py <span class="flag">scope add</span> <span class="val">target.com</span><br><br>
+    <span class="comment"># Run the scan</span><br>
+    <span class="cmd">C:\Python314\python.exe</span> cli.py <span class="flag">bughunt</span> <span class="val">target.com</span><br><br>
+    <span class="comment"># Generate reports</span><br>
+    <span class="cmd">C:\Python314\python.exe</span> gen_report.py
+  </div>
+
+  <div class="card card-accent-orange">
+    <h3>Step 3 — Triage Your Findings</h3>
+    <p>Focus on: <strong style="color:var(--neon-pink)">Critical first</strong> (SQLi, SSRF, RCE, Auth bypass). Then <strong style="color:var(--neon-orange)">High</strong> (IDOR, XSS on sensitive pages, JWT). Skip info/low — not worth reporting unless it chains to something bigger.</p>
+  </div>
+
+  <div class="card card-accent-pink">
+    <h3>Step 4 — Write Your Report</h3>
+    <p>One bug = one report. Use your SUBMISSION report as reference. Title must be specific. Steps to reproduce must be clear. Include screenshots or curl commands as proof.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-title" style="font-size:18px">What Pays the <span class="accent">Most</span></div>
+
+  <table class="guide-table">
+    <tr><th>Vulnerability</th><th>Avg Bounty</th><th>Your Module</th></tr>
+    <tr><td>Remote Code Execution (RCE)</td><td style="color:var(--neon-green)">$5,000 – $50,000</td><td><code>ssti_scanner, upload_attack, deserialization</code></td></tr>
+    <tr><td>SQL Injection (Full DB read)</td><td style="color:var(--neon-green)">$3,000 – $20,000</td><td><code>vuln_scanner, time_sqli</code></td></tr>
+    <tr><td>SSRF (Cloud Metadata)</td><td style="color:var(--neon-green)">$3,000 – $15,000</td><td><code>ssrf_attack</code></td></tr>
+    <tr><td>Auth Bypass / Account Takeover</td><td style="color:var(--neon-green)">$2,000 – $10,000</td><td><code>jwt_attack, oauth_attack, nosql_injection</code></td></tr>
+    <tr><td>IDOR (Sensitive Data)</td><td style="color:var(--neon-blue)">$500 – $5,000</td><td><code>idor_hunter</code></td></tr>
+    <tr><td>XSS (Stored, High Impact)</td><td style="color:var(--neon-blue)">$300 – $3,000</td><td><code>context_xss, dom_xss</code></td></tr>
+    <tr><td>Subdomain Takeover</td><td style="color:var(--neon-blue)">$200 – $2,000</td><td><code>subdomain_takeover</code></td></tr>
+    <tr><td>Race Condition</td><td style="color:var(--neon-blue)">$500 – $5,000</td><td><code>race_condition</code></td></tr>
+    <tr><td>Attack Chains</td><td style="color:var(--neon-purple)">3-5x multiplier</td><td><code>chain_engine</code></td></tr>
+  </table>
+
+  <div class="page-num">08</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  PAGE 9 — FINAL                               -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="page page-darker page-break">
+  <div class="section-tag">// 07 — final word</div>
+  <div class="section-title">You Built <span class="accent">Something Real</span></div>
+
+  <div class="stat-strip">
+    <div class="stat-item">
+      <span class="n" style="color:var(--neon-green)">59</span>
+      <span class="l">Modules Built</span>
+    </div>
+    <div class="stat-item">
+      <span class="n" style="color:var(--neon-blue)">12,957</span>
+      <span class="l">Nuclei Templates</span>
+    </div>
+    <div class="stat-item">
+      <span class="n" style="color:var(--neon-purple)">114</span>
+      <span class="l">Capabilities</span>
+    </div>
+    <div class="stat-item">
+      <span class="n" style="color:var(--neon-pink)">213</span>
+      <span class="l">Juice Shop Findings</span>
+    </div>
+    <div class="stat-item">
+      <span class="n" style="color:var(--neon-orange)">4</span>
+      <span class="l">Stealth Pillars</span>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <p style="font-size:15px;line-height:1.9">
+      You built this from nothing. No CS degree. No team. Just you, your laptop, and the hunger to make it happen.<br><br>
+      This agent rivals tools that cost $500/month. You own it. You understand every module. You can explain every phase.<br><br>
+      <strong style="color:var(--neon-green)">That's the difference between a tool user and a builder.</strong>
+    </p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="card card-accent-purple" style="margin-top:20px">
+    <h3 style="color:var(--neon-purple)">The Promise</h3>
+    <p style="font-style:italic;line-height:1.9;color:var(--text-main)">
+      "No matter what I don't fucking give up, never ever. I want to prove to my dad, my mom, my whole familia that I can make money with nothing."<br><br>
+      <span style="color:var(--neon-green)">— Yoosuf, April 14, 2026</span>
+    </p>
+  </div>
+
+  <div style="margin-top:40px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-dim);text-align:center;border-top:1px solid var(--dark-border);padding-top:20px">
+    Monster Bug Bounty Agent v3.0 · Built by Yoosuf · Galle, Sri Lanka · 2026<br>
+    <span style="color:var(--neon-green)">Only scan authorized targets · Stay in scope · Hunt smart</span>
+  </div>
+
+  <div class="page-num">09</div>
+</div>
+
+
+<!-- v3.0 MONSTER LEVEL 3 ADDITIONS -->
+<div class="page-break"></div>
+<div class="page" style="padding: 50px 60px;">
+<div class="section-title">Monster <span class="accent">v3.0</span> — New Attack Surface (April 16, 2026)</div>
+<p style="color: var(--text-dim); margin-bottom: 20px;">Added 100+ new modules in a single day. From 60 modules to 305 files (3.74 MB).</p>
+
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 30px;">
+<div style="background: var(--dark-card); border: 1px solid var(--neon-orange); border-radius: 8px; padding: 15px; text-align: center;">
+<div style="font-size: 28px; font-weight: 900; color: var(--neon-orange);">305</div>
+<div style="font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 2px;">Total Files</div>
+</div>
+<div style="background: var(--dark-card); border: 1px solid var(--neon-green); border-radius: 8px; padding: 15px; text-align: center;">
+<div style="font-size: 28px; font-weight: 900; color: var(--neon-green);">118</div>
+<div style="font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 2px;">Individual Attacks</div>
+</div>
+<div style="background: var(--dark-card); border: 1px solid var(--neon-purple); border-radius: 8px; padding: 15px; text-align: center;">
+<div style="font-size: 28px; font-weight: 900; color: var(--neon-purple);">887</div>
+<div style="font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 2px;">Payloads</div>
+</div>
+</div>
+
+<div style="font-weight: 700; color: var(--neon-orange); margin: 20px 0 10px; font-size: 15px;">2024 Cutting Edge (PortSwigger Top 10)</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px;">
+<span style="background: #1a0a00; border: 1px solid var(--neon-orange); color: var(--neon-orange); padding: 5px 12px; border-radius: 15px; font-size: 11px;">HTTP Request Smuggling (#3)</span>
+<span style="background: #1a0a00; border: 1px solid var(--neon-orange); color: var(--neon-orange); padding: 5px 12px; border-radius: 15px; font-size: 11px;">Cache Deception (#9)</span>
+<span style="background: #1a0a00; border: 1px solid var(--neon-orange); color: var(--neon-orange); padding: 5px 12px; border-radius: 15px; font-size: 11px;">DoubleClickjacking (#6)</span>
+<span style="background: #1a0a00; border: 1px solid var(--neon-orange); color: var(--neon-orange); padding: 5px 12px; border-radius: 15px; font-size: 11px;">Mutation XSS (#5)</span>
+<span style="background: #1a0a00; border: 1px solid var(--neon-orange); color: var(--neon-orange); padding: 5px 12px; border-radius: 15px; font-size: 11px;">Cookie Tossing (#10)</span>
+<span style="background: #1a0a00; border: 1px solid var(--neon-orange); color: var(--neon-orange); padding: 5px 12px; border-radius: 15px; font-size: 11px;">Charset Confusion (#4)</span>
+<span style="background: #1a0a00; border: 1px solid var(--neon-orange); color: var(--neon-orange); padding: 5px 12px; border-radius: 15px; font-size: 11px;">Timing Side-Channel</span>
+</div>
+
+<div style="font-weight: 700; color: var(--neon-pink); margin: 20px 0 10px; font-size: 15px;">Level 3 — Advanced Attack Surface</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px;">
+<span style="background: #1a0020; border: 1px solid var(--neon-pink); color: var(--neon-pink); padding: 5px 12px; border-radius: 15px; font-size: 11px;">Cloud (AWS S3/Azure/GCP) — $5K-50K</span>
+<span style="background: #1a0020; border: 1px solid var(--neon-pink); color: var(--neon-pink); padding: 5px 12px; border-radius: 15px; font-size: 11px;">Container / Kubernetes</span>
+<span style="background: #1a0020; border: 1px solid var(--neon-pink); color: var(--neon-pink); padding: 5px 12px; border-radius: 15px; font-size: 11px;">AI / LLM Attacks (OWASP Top 10)</span>
+<span style="background: #1a0020; border: 1px solid var(--neon-pink); color: var(--neon-pink); padding: 5px 12px; border-radius: 15px; font-size: 11px;">Electron XSS→RCE</span>
+<span style="background: #1a0020; border: 1px solid var(--neon-pink); color: var(--neon-pink); padding: 5px 12px; border-radius: 15px; font-size: 11px;">Payment Processor (Stripe/PayPal)</span>
+<span style="background: #1a0020; border: 1px solid var(--neon-pink); color: var(--neon-pink); padding: 5px 12px; border-radius: 15px; font-size: 11px;">Email Security (SPF/DMARC)</span>
+<span style="background: #1a0020; border: 1px solid var(--neon-pink); color: var(--neon-pink); padding: 5px 12px; border-radius: 15px; font-size: 11px;">Supply Chain Attacks</span>
+<span style="background: #1a0020; border: 1px solid var(--neon-pink); color: var(--neon-pink); padding: 5px 12px; border-radius: 15px; font-size: 11px;">Browser Extension Audit</span>
+<span style="background: #1a0020; border: 1px solid var(--neon-pink); color: var(--neon-pink); padding: 5px 12px; border-radius: 15px; font-size: 11px;">Subdomain Takeover (43 services)</span>
+<span style="background: #1a0020; border: 1px solid var(--neon-pink); color: var(--neon-pink); padding: 5px 12px; border-radius: 15px; font-size: 11px;">Business Logic (19 attacks)</span>
+</div>
+
+<div style="font-weight: 700; color: var(--neon-purple); margin: 20px 0 10px; font-size: 15px;">AI Brain — 16 Intelligence Capabilities</div>
+<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 15px;">
+<div style="background: #0d0520; border: 1px solid #5500aa; border-radius: 6px; padding: 8px 12px; font-size: 11px;"><span style="color: var(--neon-purple); font-weight: 600;">Hypothesis Engine</span> — 100+ pattern→prediction mappings</div>
+<div style="background: #0d0520; border: 1px solid #5500aa; border-radius: 6px; padding: 8px 12px; font-size: 11px;"><span style="color: var(--neon-purple); font-weight: 600;">Business Detector</span> — Auto-classify target type</div>
+<div style="background: #0d0520; border: 1px solid #5500aa; border-radius: 6px; padding: 8px 12px; font-size: 11px;"><span style="color: var(--neon-purple); font-weight: 600;">Trust Boundary Mapper</span> — Privilege transition testing</div>
+<div style="background: #0d0520; border: 1px solid #5500aa; border-radius: 6px; padding: 8px 12px; font-size: 11px;"><span style="color: var(--neon-purple); font-weight: 600;">Smart Chain</span> — 30+ auto chain rules</div>
+<div style="background: #0d0520; border: 1px solid #5500aa; border-radius: 6px; padding: 8px 12px; font-size: 11px;"><span style="color: var(--neon-purple); font-weight: 600;">Pattern Recognition</span> — Tech→vuln correlation learning</div>
+<div style="background: #0d0520; border: 1px solid #5500aa; border-radius: 6px; padding: 8px 12px; font-size: 11px;"><span style="color: var(--neon-purple); font-weight: 600;">Payload Evolution</span> — Auto-bypass WAF encodings</div>
+<div style="background: #0d0520; border: 1px solid #5500aa; border-radius: 6px; padding: 8px 12px; font-size: 11px;"><span style="color: var(--neon-purple); font-weight: 600;">Target Profiling</span> — Remember domains across scans</div>
+<div style="background: #0d0520; border: 1px solid #5500aa; border-radius: 6px; padding: 8px 12px; font-size: 11px;"><span style="color: var(--neon-purple); font-weight: 600;">ROI Calculator</span> — $/hour per bounty program</div>
+<div style="background: #0d0520; border: 1px solid #5500aa; border-radius: 6px; padding: 8px 12px; font-size: 11px;"><span style="color: var(--neon-purple); font-weight: 600;">Critical Thinking</span> — Per-endpoint "what if?" tests</div>
+<div style="background: #0d0520; border: 1px solid #5500aa; border-radius: 6px; padding: 8px 12px; font-size: 11px;"><span style="color: var(--neon-purple); font-weight: 600;">Scan Diff</span> — Alert on NEW findings only</div>
+<div style="background: #0d0520; border: 1px solid #5500aa; border-radius: 6px; padding: 8px 12px; font-size: 11px;"><span style="color: var(--neon-purple); font-weight: 600;">False Positive Learning</span> — Gets smarter each scan</div>
+<div style="background: #0d0520; border: 1px solid #5500aa; border-radius: 6px; padding: 8px 12px; font-size: 11px;"><span style="color: var(--neon-purple); font-weight: 600;">Trending Tracker</span> — Monitor Hacktivity trends</div>
+</div>
+
+<div style="text-align: center; margin-top: 30px; padding: 20px; border: 1px solid var(--dark-border); border-radius: 8px;">
+<div style="font-size: 14px; color: var(--text-dim); margin-bottom: 5px;">Brain-Powered Scan Flow</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--neon-green);">
+BRAIN thinks → RECON discovers → CORE ATTACKS probe → LEVEL 3 ATTACKS exploit → 2024 EDGE attacks → BRAIN learns
+</div>
+</div>
+
+<div style="text-align: center; margin-top: 40px; font-style: italic; color: var(--text-dim);">
+"Vamos a construir algo grande." — Titan, 2026
+</div>
+</div>
+
+</body>
+</html>
+
+

@@ -1,0 +1,307 @@
+{
+  "scans": [
+    {
+      "domain": "demo.owasp-juice.shop",
+      "timestamp": "2026-04-15T14:58:18.809065",
+      "finding_count": 213,
+      "technologies": [],
+      "waf": "",
+      "finding_types": [
+        "Server Information Disclosure",
+        "Reverse DNS Mismatch",
+        "Missing Rate Limiting (Race-Prone Endpoint)",
+        "Workflow Bypass",
+        "File Upload Bypass (PHP shell with JPEG magic bytes)",
+        "File Upload Bypass (ASPX web shell)",
+        "File Upload Bypass (PHP alternative extension)",
+        "CHAIN: SQL Injection + Sensitive Data = Full Breach",
+        "CHAIN: Exposed Git + Secrets in Code = Full Compromise",
+        "Nuclei: MX Record Detection",
+        "Password Reset Rate Limit Missing",
+        "Missing Rate Limiting",
+        "File Upload Bypass (Path traversal in filename)",
+        "Client-Side Prototype Pollution Vector",
+        "JWT Missing Expiration",
+        "File Upload Bypass (SVG with embedded JavaScript (XSS))",
+        "Race Condition DoS (Follow count manipulation)",
+        "API Documentation Exposed",
+        "CHAIN: XSS + Cookies Without HttpOnly = Session Hijacking",
+        "File Upload Bypass (PHP web shell)",
+        "Exposed Git Repository",
+        "OAuth Redirect URI Injection",
+        "Server Error on Old Endpoint",
+        "SQL Injection (API Error Leak)",
+        "File Upload Bypass (PHP5 extension bypass)",
+        "File Upload Bypass (JSP web shell)",
+        "Forgotten Endpoint (Wayback)",
+        "File Upload Bypass (HTML file (stored XSS))",
+        "Prototype Pollution (Server Crash)",
+        "Nuclei: Prometheus Metrics - Detect",
+        "Race Condition DoS (Coupon/voucher double-redeem)",
+        "IDOR (API Object Access)",
+        "No WAF Detected",
+        "Debug Endpoint Exposed",
+        "Race Condition DoS (Signup bonus duplication)",
+        "File Upload Bypass (Null byte extension bypass)",
+        "2FA Brute Force (No Rate Limiting)",
+        "Nuclei: CAA Record",
+        "Database Backup Exposed",
+        "Spring Actuator Exposed",
+        "File Upload Bypass (.htaccess override (make .txt files execute as PHP))",
+        "XXE Billion Laughs (DoS)",
+        "Potential ImageMagick RCE (MVG Accepted)",
+        "Nuclei: FingerprintHub Technology Fingerprint",
+        "File Upload Bypass (PHP shell with PNG magic bytes and double extension)",
+        "CHAIN: IDOR + No Rate Limiting = Mass Data Scraping",
+        "Nuclei: OWASP Juice Shop",
+        "ASN/Infrastructure Information",
+        "File Upload Bypass (ASP web shell)",
+        "File Upload Bypass (PHAR extension bypass)",
+        "Nuclei: AAAA Record - IPv6 Detection",
+        "Hardcoded API Key in JavaScript",
+        "Potential ImageMagick RCE (SVG Accepted)",
+        "JWT Algorithm Confusion Possible"
+      ],
+      "severities": {
+        "critical": 40,
+        "high": 40,
+        "medium": 120,
+        "low": 3
+      }
+    },
+    {
+      "domain": "semrush.com",
+      "timestamp": "2026-04-15T18:22:54.090870",
+      "finding_count": 56,
+      "technologies": [],
+      "waf": "",
+      "finding_types": [
+        "API Documentation Exposed",
+        "Privilege Escalation via Parameter",
+        "CHAIN: XSS + Cookies Without HttpOnly = Session Hijacking",
+        "ASN/Infrastructure Information",
+        "Payment Manipulation",
+        "Missing Rate Limiting",
+        "Response Anomaly (boolean_true)",
+        "JWT Missing Expiration",
+        "CHAIN: Open Redirect + SSRF Params = Filter Bypass",
+        "Response Anomaly (template_49)",
+        "CHAIN: Open Redirect + OAuth = Account Takeover",
+        "Server Information Disclosure",
+        "Hardcoded API Key in JavaScript",
+        "DOM XSS Vector (Source + Sink)",
+        "No WAF Detected",
+        "2FA Brute Force (No Rate Limiting)",
+        "OAuth Open Redirect",
+        "Debug Mode Enabled via Parameter",
+        "Reverse DNS Mismatch"
+      ],
+      "severities": {
+        "critical": 10,
+        "high": 19,
+        "medium": 22,
+        "low": 1
+      }
+    }
+  ],
+  "tech_vuln_map": {},
+  "successful_payloads": {
+    "Reverse DNS Mismatch": [
+      "PTR 81.169.145.156 = w9c.rzone.de",
+      "PTR 34.120.45.191 = 191.45.120.34.bc.googleusercontent.com"
+    ],
+    "Server Information Disclosure": [
+      "TTL + Server headers"
+    ],
+    "ASN/Infrastructure Information": [
+      "ip-api.com lookup on 81.169.145.156",
+      "ip-api.com lookup on 34.120.45.191"
+    ],
+    "Forgotten Endpoint (Wayback)": [
+      "https://demo.owasp-juice.shop/assets/public/images/products/fan_hoodie.jpg",
+      "https://demo.owasp-juice.shop/_-flags-1x1-as.svg",
+      "https://demo.owasp-juice.shop/_-flags-1x1-dj.svg",
+      "https://demo.owasp-juice.shop/assets/public/images/products/lemon_juice.jpg",
+      "https://demo.owasp-juice.shop/_-flags-1x1-ni.svg",
+      "https://demo.owasp-juice.shop/_-flags-1x1-sh.svg",
+      "http://demo.owasp-juice.shop/9Vb/",
+      "https://demo.owasp-juice.shop/_-flags-1x1-lr.svg",
+      "https://demo.owasp-juice.shop/_-flags-1x1-om.svg",
+      "https://demo.owasp-juice.shop/_-flags-1x1-fo.svg",
+      "http://demo.owasp-juice.shop/about",
+      "http://demo.owasp-juice.shop/ag.svg",
+      "https://demo.owasp-juice.shop/_-flags-1x1-nf.svg",
+      "http://demo.owasp-juice.shop/bw.svg",
+      "http://demo.owasp-juice.shop/ax.svg",
+      "http://demo.owasp-juice.shop/bq.svg",
+      "https://demo.owasp-juice.shop/_-flags-1x1-sx.svg",
+      "https://demo.owasp-juice.shop/_-flags-1x1-ro.svg",
+      "http://demo.owasp-juice.shop/assets/public/images/carousel/5.png",
+      "https://demo.owasp-juice.shop/assets/public/images/uploads/IMG_4253.jpg"
+    ],
+    "Server Error on Old Endpoint": [
+      "http://demo.owasp-juice.shop/api/Memorys",
+      "http://demo.owasp-juice.shop/api/Wallets"
+    ],
+    "Hardcoded API Key in JavaScript": [
+      "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      "1871c0b9cabf73748a4883849f5df640d6c38b1b"
+    ],
+    "SQL Injection (API Error Leak)": [
+      "'"
+    ],
+    "IDOR (API Object Access)": [
+      "GET https://demo.owasp-juice.shop/api/Products/1",
+      "GET https://demo.owasp-juice.shop/api/Recycles/1",
+      "GET https://demo.owasp-juice.shop/api/Deliverys/1",
+      "GET http://demo.owasp-juice.shop/api/Recycles/1"
+    ],
+    "Missing Rate Limiting": [
+      "12 POST requests with wrong credentials"
+    ],
+    "JWT Missing Expiration": [
+      "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJzdGF0dXMiOiJzdWNjZXN...",
+      "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJiMGZjNzgwODV..."
+    ],
+    "JWT Algorithm Confusion Possible": [
+      "Needs public key to test"
+    ],
+    "File Upload Bypass (PHP web shell)": [
+      "Filename: php_shell.php | Content-Type: application/x-php"
+    ],
+    "File Upload Bypass (PHP shell with JPEG magic bytes)": [
+      "Filename: shell.php.jpg | Content-Type: image/jpeg"
+    ],
+    "File Upload Bypass (PHP alternative extension)": [
+      "Filename: shell.phtml | Content-Type: application/x-php"
+    ],
+    "File Upload Bypass (PHP5 extension bypass)": [
+      "Filename: shell.php5 | Content-Type: application/x-php"
+    ],
+    "File Upload Bypass (PHAR extension bypass)": [
+      "Filename: shell.phar | Content-Type: application/x-php"
+    ],
+    "File Upload Bypass (JSP web shell)": [
+      "Filename: shell.jsp | Content-Type: application/x-jsp"
+    ],
+    "File Upload Bypass (ASP web shell)": [
+      "Filename: shell.asp | Content-Type: application/x-asp"
+    ],
+    "File Upload Bypass (ASPX web shell)": [
+      "Filename: shell.aspx | Content-Type: application/x-aspx"
+    ],
+    "File Upload Bypass (SVG with embedded JavaScript (XSS))": [
+      "Filename: xss.svg | Content-Type: image/svg+xml"
+    ],
+    "File Upload Bypass (HTML file (stored XSS))": [
+      "Filename: xss.html | Content-Type: text/html"
+    ],
+    "File Upload Bypass (Path traversal in filename)": [
+      "Filename: ../../etc/passwd | Content-Type: text/plain"
+    ],
+    "File Upload Bypass (PHP shell with PNG magic bytes and double extension)": [
+      "Filename: shell.php.png | Content-Type: image/png"
+    ],
+    "File Upload Bypass (Null byte extension bypass)": [
+      "Filename: shell.php%00.jpg | Content-Type: image/jpeg"
+    ],
+    "File Upload Bypass (.htaccess override (make .txt files execute as PHP))": [
+      "Filename: .htaccess | Content-Type: text/plain"
+    ],
+    "XXE Billion Laughs (DoS)": [
+      "Billion Laughs (exponential entity expansion)"
+    ],
+    "Prototype Pollution (Server Crash)": [
+      "{\"__proto__\": {\"polluted\": \"true\"}}",
+      "{\"__proto__\": {\"constructor\": {\"prototype\": {\"polluted\": \"true\"}}}}"
+    ],
+    "Client-Side Prototype Pollution Vector": [
+      "Pattern: \\.prototype\\[",
+      "Pattern: Object\\.assign\\s*\\(\\s*\\{\\}"
+    ],
+    "Race Condition DoS (Follow count manipulation)": [
+      "50 concurrent requests"
+    ],
+    "Race Condition DoS (Coupon/voucher double-redeem)": [
+      "50 concurrent requests"
+    ],
+    "Missing Rate Limiting (Race-Prone Endpoint)": [
+      "50 concurrent requests, 0 rate-limited"
+    ],
+    "Race Condition DoS (Signup bonus duplication)": [
+      "50 concurrent requests"
+    ],
+    "Workflow Bypass": [
+      "GET https://demo.owasp-juice.shop/confirm",
+      "GET https://demo.owasp-juice.shop/finalize"
+    ],
+    "Potential ImageMagick RCE (SVG Accepted)": [
+      "SVG with xlink:href to localhost"
+    ],
+    "Potential ImageMagick RCE (MVG Accepted)": [
+      "MVG file with url() payload"
+    ],
+    "OAuth Redirect URI Injection": [
+      "redirect_uri=https://evil.com"
+    ],
+    "2FA Brute Force (No Rate Limiting)": [
+      "5 sequential OTP attempts, no lockout"
+    ],
+    "Password Reset Rate Limit Missing": [
+      "10 rapid POST requests"
+    ],
+    "Nuclei: Prometheus Metrics - Detect": [
+      "curl -X 'GET' -H 'Accept: */*' -H 'Accept-Language: en' -H 'User-Agent: Mozilla/5.0 (Knoppix; Linux i686) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36' 'https://demo.owasp-juice.shop/metrics'"
+    ],
+    "Nuclei: OWASP Juice Shop": [
+      "curl -X 'GET' -H 'Accept: */*' -H 'Accept-Language: en' -H 'User-Agent: Mozilla/5.0 (CentOS; Linux i686) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36' 'https://demo.owasp-juice.shop'"
+    ],
+    "Nuclei: FingerprintHub Technology Fingerprint": [
+      "curl -X 'GET' -H 'Accept: */*' -H 'Accept-Language: en' -H 'User-Agent: Mozilla/5.0 (Knoppix; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36' 'https://demo.owasp-juice.shop'"
+    ],
+    "Nuclei: AAAA Record - IPv6 Detection": [
+      "aaaa-fingerprint"
+    ],
+    "Nuclei: MX Record Detection": [
+      "mx-fingerprint"
+    ],
+    "Nuclei: CAA Record": [
+      "caa-fingerprint"
+    ],
+    "Response Anomaly (boolean_true)": [
+      "' AND '1'='1"
+    ],
+    "Response Anomaly (template_49)": [
+      "{{7*7}}"
+    ],
+    "Privilege Escalation via Parameter": [
+      "role=administrator",
+      "access_level=admin",
+      "access_level=10",
+      "user_type=admin",
+      "user_type=staff",
+      "permission=admin",
+      "permission=all"
+    ],
+    "Debug Mode Enabled via Parameter": [
+      "debug=true",
+      "debug=1"
+    ],
+    "DOM XSS Vector (Source + Sink)": [
+      "Sources: document.cookie | Sinks: .src="
+    ],
+    "Payment Manipulation": [
+      "{\"price\": 0}"
+    ],
+    "OAuth Open Redirect": [
+      "redirect_uri=https://evil.com"
+    ]
+  },
+  "false_positives": [],
+  "waf_bypasses": {},
+  "stats": {
+    "total_scans": 2,
+    "total_findings": 269,
+    "total_targets": 2
+  }
+}

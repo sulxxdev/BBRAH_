@@ -1,0 +1,1658 @@
+{
+  "targets": {
+    "demo.owasp-juice.shop": {
+      "scans": [
+        {
+          "timestamp": "2026-04-15T14:58:18.812371",
+          "finding_count": 213,
+          "requests": 2370,
+          "findings_map": {
+            "No WAF Detected|demo.owasp-juice.shop": {
+              "type": "No WAF Detected",
+              "severity": "info",
+              "location": "demo.owasp-juice.shop",
+              "cvss": 0
+            },
+            "Reverse DNS Mismatch|81.169.145.156": {
+              "type": "Reverse DNS Mismatch",
+              "severity": "info",
+              "location": "81.169.145.156",
+              "cvss": 0
+            },
+            "Server Information Disclosure|demo.owasp-juice.shop": {
+              "type": "Server Information Disclosure",
+              "severity": "info",
+              "location": "demo.owasp-juice.shop",
+              "cvss": 0
+            },
+            "ASN/Infrastructure Information|demo.owasp-juice.shop": {
+              "type": "ASN/Infrastructure Information",
+              "severity": "info",
+              "location": "demo.owasp-juice.shop",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/api/Quantitys": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/api/Quantitys",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/api/Feedbacks": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/api/Feedbacks",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/api/Recycles": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/api/Recycles",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/assets/public/images/uploads/my-rare-collectors-item%21-%5B%CC%B2%CC%85$%CC%B2%CC%85%28%CC%B2%CC%85-%CD%A1%C2%B0-%CD%9C%CA%96-%CD%A1%C2%B0%CC%B2%CC%85%29%CC%B2%CC%85$%CC%B2%CC%85%5D-1572603645543.jpg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/assets/public/images/uploads/my-rare-collectors-item%21-%5B%CC%B2%CC%85$%CC%B2%CC%85%28%CC%B2%CC%85-%CD%A1%C2%B0-%CD%9C%CA%96-%CD%A1%C2%B0%CC%B2%CC%85%29%CC%B2%CC%85$%CC%B2%CC%85%5D-1572603645543.jpg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/assets/public/images/uploads/%F0%9F%98%BC-": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/assets/public/images/uploads/%F0%9F%98%BC-",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/api/Challenges/?sort=name": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/api/Challenges/?sort=name",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/api/Challenges/?name=Score%20Board": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/api/Challenges/?name=Score%20Board",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/api/Challenges": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/api/Challenges",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/assets/public/images/uploads/favorite-hiking-place.png": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/assets/public/images/uploads/favorite-hiking-place.png",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/api/SecurityQuestions": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/api/SecurityQuestions",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/api/Products": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/api/Products",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/bh.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/bh.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/assets/public/images/products/coaster.jpg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/assets/public/images/products/coaster.jpg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-sj.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-sj.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-gw.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-gw.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-tz.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-tz.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-pm.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-pm.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-np.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-np.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/assets/public/images/uploads/default.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/assets/public/images/uploads/default.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-id.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-id.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-sg.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-sg.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-mw.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-mw.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/assets/public/images/carousel/6.jpg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/assets/public/images/carousel/6.jpg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/bower_components/angular-bootstrap/ui-bootstrap.min.js": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/bower_components/angular-bootstrap/ui-bootstrap.min.js",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-es-pv.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-es-pv.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-ml.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-ml.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-bi.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-bi.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/assets/public/images/JuiceShop_Logo.png": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/assets/public/images/JuiceShop_Logo.png",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-ta.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-ta.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/.well-known/dnt-policy.txt": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/.well-known/dnt-policy.txt",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/.well-known/assets/public/favicon_js.ico": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/.well-known/assets/public/favicon_js.ico",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-ai.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-ai.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-kg.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-kg.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-co.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-co.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/chunk-24EZLZ4I.js": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/chunk-24EZLZ4I.js",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/contact": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/contact",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-fi.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-fi.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-ps.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-ps.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-bn.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-bn.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-bs.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-bs.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-ma.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-ma.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/be.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/be.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/assets/public/images/products/quince.jpg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/assets/public/images/products/quince.jpg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-gs.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-gs.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/bower_components/clipboard/dist/clipboard.min.js": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/bower_components/clipboard/dist/clipboard.min.js",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/bt.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/bt.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-gb-wls.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-gb-wls.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/complain": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/complain",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-cx.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-cx.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/bower_components/angular-cookies/angular-cookies.min.js": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/bower_components/angular-cookies/angular-cookies.min.js",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/assets/public/images/carousel/2.jpg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/assets/public/images/carousel/2.jpg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-eh.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-eh.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/address/edit/": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/address/edit/",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/assets/public/images/products/artwork.jpg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/assets/public/images/products/artwork.jpg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-ee.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-ee.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/assets/public/images/products/holo_sticker.png": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/assets/public/images/products/holo_sticker.png",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-re.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-re.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/assets/public/images/padding/81px.png": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/assets/public/images/padding/81px.png",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/6": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/6",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-lv.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-lv.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/assets/public/images/products/user_day_ticket.png": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/assets/public/images/products/user_day_ticket.png",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/ad.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/ad.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-de.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-de.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-sl.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-sl.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-cr.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-cr.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/bower_components/angular-base64/angular-base64.js": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/bower_components/angular-base64/angular-base64.js",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-xx.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-xx.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/bower_components/angular/runtime-es2018.js": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/bower_components/angular/runtime-es2018.js",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/.well-known/gpc.json": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/.well-known/gpc.json",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/ai.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/ai.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/.well-known/openid-configuration": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/.well-known/openid-configuration",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/assets/public/images/products/fan_hoodie.jpg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/assets/public/images/products/fan_hoodie.jpg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-as.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-as.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-dj.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-dj.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/assets/public/images/products/lemon_juice.jpg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/assets/public/images/products/lemon_juice.jpg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-ni.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-ni.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-sh.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-sh.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/9Vb/": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/9Vb/",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-lr.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-lr.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-om.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-om.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-fo.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-fo.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/about": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/about",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/ag.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/ag.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-nf.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-nf.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/bw.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/bw.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/ax.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/ax.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/bq.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/bq.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-sx.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-sx.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/_-flags-1x1-ro.svg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/_-flags-1x1-ro.svg",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/assets/public/images/carousel/5.png": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/assets/public/images/carousel/5.png",
+              "cvss": 0
+            },
+            "Forgotten Endpoint (Wayback)|https://demo.owasp-juice.shop/assets/public/images/uploads/IMG_4253.jpg": {
+              "type": "Forgotten Endpoint (Wayback)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/assets/public/images/uploads/IMG_4253.jpg",
+              "cvss": 0
+            },
+            "Server Error on Old Endpoint|https://demo.owasp-juice.shop/api/Memorys": {
+              "type": "Server Error on Old Endpoint",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/api/Memorys",
+              "cvss": 0
+            },
+            "Server Error on Old Endpoint|https://demo.owasp-juice.shop/api/Wallets": {
+              "type": "Server Error on Old Endpoint",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/api/Wallets",
+              "cvss": 0
+            },
+            "Hardcoded API Key in JavaScript|Found in: main.js": {
+              "type": "Hardcoded API Key in JavaScript",
+              "severity": "high",
+              "location": "Found in: main.js",
+              "cvss": 0
+            },
+            "SQL Injection (API Error Leak)|https://demo.owasp-juice.shop/api/Challenges?search=%27": {
+              "type": "SQL Injection (API Error Leak)",
+              "severity": "critical",
+              "location": "https://demo.owasp-juice.shop/api/Challenges?search=%27",
+              "cvss": 0
+            },
+            "SQL Injection (API Error Leak)|https://demo.owasp-juice.shop/api/Challenges?q=%27": {
+              "type": "SQL Injection (API Error Leak)",
+              "severity": "critical",
+              "location": "https://demo.owasp-juice.shop/api/Challenges?q=%27",
+              "cvss": 0
+            },
+            "SQL Injection (API Error Leak)|https://demo.owasp-juice.shop/api/Challenges?query=%27": {
+              "type": "SQL Injection (API Error Leak)",
+              "severity": "critical",
+              "location": "https://demo.owasp-juice.shop/api/Challenges?query=%27",
+              "cvss": 0
+            },
+            "IDOR (API Object Access)|https://demo.owasp-juice.shop/api/Products/1": {
+              "type": "IDOR (API Object Access)",
+              "severity": "high",
+              "location": "https://demo.owasp-juice.shop/api/Products/1",
+              "cvss": 0
+            },
+            "IDOR (API Object Access)|https://demo.owasp-juice.shop/api/Recycles/1": {
+              "type": "IDOR (API Object Access)",
+              "severity": "high",
+              "location": "https://demo.owasp-juice.shop/api/Recycles/1",
+              "cvss": 0
+            },
+            "IDOR (API Object Access)|https://demo.owasp-juice.shop/api/Deliverys/1": {
+              "type": "IDOR (API Object Access)",
+              "severity": "high",
+              "location": "https://demo.owasp-juice.shop/api/Deliverys/1",
+              "cvss": 0
+            },
+            "SQL Injection (API Error Leak)|https://demo.owasp-juice.shop/api/Hints?q=%27": {
+              "type": "SQL Injection (API Error Leak)",
+              "severity": "critical",
+              "location": "https://demo.owasp-juice.shop/api/Hints?q=%27",
+              "cvss": 0
+            },
+            "SQL Injection (API Error Leak)|https://demo.owasp-juice.shop/api/Hints?search=%27": {
+              "type": "SQL Injection (API Error Leak)",
+              "severity": "critical",
+              "location": "https://demo.owasp-juice.shop/api/Hints?search=%27",
+              "cvss": 0
+            },
+            "SQL Injection (API Error Leak)|https://demo.owasp-juice.shop/api/Hints?query=%27": {
+              "type": "SQL Injection (API Error Leak)",
+              "severity": "critical",
+              "location": "https://demo.owasp-juice.shop/api/Hints?query=%27",
+              "cvss": 0
+            },
+            "SQL Injection (API Error Leak)|https://demo.owasp-juice.shop/api/Hints?name=%27": {
+              "type": "SQL Injection (API Error Leak)",
+              "severity": "critical",
+              "location": "https://demo.owasp-juice.shop/api/Hints?name=%27",
+              "cvss": 0
+            },
+            "IDOR (API Object Access)|http://demo.owasp-juice.shop/api/Recycles/1": {
+              "type": "IDOR (API Object Access)",
+              "severity": "high",
+              "location": "http://demo.owasp-juice.shop/api/Recycles/1",
+              "cvss": 0
+            },
+            "Database Backup Exposed|https://demo.owasp-juice.shop/dump.sql": {
+              "type": "Database Backup Exposed",
+              "severity": "critical",
+              "location": "https://demo.owasp-juice.shop/dump.sql",
+              "cvss": 0
+            },
+            "Exposed Git Repository|https://demo.owasp-juice.shop/.git/HEAD": {
+              "type": "Exposed Git Repository",
+              "severity": "high",
+              "location": "https://demo.owasp-juice.shop/.git/HEAD",
+              "cvss": 0
+            },
+            "Database Backup Exposed|https://demo.owasp-juice.shop/backup.sql": {
+              "type": "Database Backup Exposed",
+              "severity": "critical",
+              "location": "https://demo.owasp-juice.shop/backup.sql",
+              "cvss": 0
+            },
+            "API Documentation Exposed|https://demo.owasp-juice.shop/graphql": {
+              "type": "API Documentation Exposed",
+              "severity": "low",
+              "location": "https://demo.owasp-juice.shop/graphql",
+              "cvss": 0
+            },
+            "Spring Actuator Exposed|https://demo.owasp-juice.shop/actuator": {
+              "type": "Spring Actuator Exposed",
+              "severity": "high",
+              "location": "https://demo.owasp-juice.shop/actuator",
+              "cvss": 0
+            },
+            "Debug Endpoint Exposed|https://demo.owasp-juice.shop/debug": {
+              "type": "Debug Endpoint Exposed",
+              "severity": "high",
+              "location": "https://demo.owasp-juice.shop/debug",
+              "cvss": 0
+            },
+            "Database Backup Exposed|https://demo.owasp-juice.shop/database.sql": {
+              "type": "Database Backup Exposed",
+              "severity": "critical",
+              "location": "https://demo.owasp-juice.shop/database.sql",
+              "cvss": 0
+            },
+            "API Documentation Exposed|https://demo.owasp-juice.shop/graphiql": {
+              "type": "API Documentation Exposed",
+              "severity": "low",
+              "location": "https://demo.owasp-juice.shop/graphiql",
+              "cvss": 0
+            },
+            "Debug Endpoint Exposed|https://demo.owasp-juice.shop/debug/pprof": {
+              "type": "Debug Endpoint Exposed",
+              "severity": "high",
+              "location": "https://demo.owasp-juice.shop/debug/pprof",
+              "cvss": 0
+            },
+            "Spring Actuator Exposed|https://demo.owasp-juice.shop/actuator/health": {
+              "type": "Spring Actuator Exposed",
+              "severity": "high",
+              "location": "https://demo.owasp-juice.shop/actuator/health",
+              "cvss": 0
+            },
+            "Spring Actuator Exposed|https://demo.owasp-juice.shop/actuator/env": {
+              "type": "Spring Actuator Exposed",
+              "severity": "high",
+              "location": "https://demo.owasp-juice.shop/actuator/env",
+              "cvss": 0
+            },
+            "Debug Endpoint Exposed|https://demo.owasp-juice.shop/debug/vars": {
+              "type": "Debug Endpoint Exposed",
+              "severity": "high",
+              "location": "https://demo.owasp-juice.shop/debug/vars",
+              "cvss": 0
+            },
+            "Debug Endpoint Exposed|https://demo.owasp-juice.shop/__debug__": {
+              "type": "Debug Endpoint Exposed",
+              "severity": "high",
+              "location": "https://demo.owasp-juice.shop/__debug__",
+              "cvss": 0
+            },
+            "Debug Endpoint Exposed|https://demo.owasp-juice.shop/_debug": {
+              "type": "Debug Endpoint Exposed",
+              "severity": "high",
+              "location": "https://demo.owasp-juice.shop/_debug",
+              "cvss": 0
+            },
+            "API Documentation Exposed|https://demo.owasp-juice.shop/swagger-ui.html": {
+              "type": "API Documentation Exposed",
+              "severity": "low",
+              "location": "https://demo.owasp-juice.shop/swagger-ui.html",
+              "cvss": 0
+            },
+            "Missing Rate Limiting|https://demo.owasp-juice.shop/login": {
+              "type": "Missing Rate Limiting",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/login",
+              "cvss": 0
+            },
+            "Missing Rate Limiting|https://demo.owasp-juice.shop/api/login": {
+              "type": "Missing Rate Limiting",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/api/login",
+              "cvss": 0
+            },
+            "Missing Rate Limiting|https://demo.owasp-juice.shop/signin": {
+              "type": "Missing Rate Limiting",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/signin",
+              "cvss": 0
+            },
+            "JWT Missing Expiration|body:POST https://demo.owasp-juice.shop/rest/user/login": {
+              "type": "JWT Missing Expiration",
+              "severity": "medium",
+              "location": "body:POST https://demo.owasp-juice.shop/rest/user/login",
+              "cvss": 0
+            },
+            "JWT Algorithm Confusion Possible|body:POST https://demo.owasp-juice.shop/rest/user/login": {
+              "type": "JWT Algorithm Confusion Possible",
+              "severity": "info",
+              "location": "body:POST https://demo.owasp-juice.shop/rest/user/login",
+              "cvss": 0
+            },
+            "File Upload Bypass (PHP web shell)|POST https://demo.owasp-juice.shop/upload": {
+              "type": "File Upload Bypass (PHP web shell)",
+              "severity": "critical",
+              "location": "POST https://demo.owasp-juice.shop/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (PHP shell with JPEG magic bytes)|POST https://demo.owasp-juice.shop/upload": {
+              "type": "File Upload Bypass (PHP shell with JPEG magic bytes)",
+              "severity": "critical",
+              "location": "POST https://demo.owasp-juice.shop/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (PHP alternative extension)|POST https://demo.owasp-juice.shop/upload": {
+              "type": "File Upload Bypass (PHP alternative extension)",
+              "severity": "high",
+              "location": "POST https://demo.owasp-juice.shop/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (PHP5 extension bypass)|POST https://demo.owasp-juice.shop/upload": {
+              "type": "File Upload Bypass (PHP5 extension bypass)",
+              "severity": "critical",
+              "location": "POST https://demo.owasp-juice.shop/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (PHAR extension bypass)|POST https://demo.owasp-juice.shop/upload": {
+              "type": "File Upload Bypass (PHAR extension bypass)",
+              "severity": "medium",
+              "location": "POST https://demo.owasp-juice.shop/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (JSP web shell)|POST https://demo.owasp-juice.shop/upload": {
+              "type": "File Upload Bypass (JSP web shell)",
+              "severity": "critical",
+              "location": "POST https://demo.owasp-juice.shop/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (ASP web shell)|POST https://demo.owasp-juice.shop/upload": {
+              "type": "File Upload Bypass (ASP web shell)",
+              "severity": "critical",
+              "location": "POST https://demo.owasp-juice.shop/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (ASPX web shell)|POST https://demo.owasp-juice.shop/upload": {
+              "type": "File Upload Bypass (ASPX web shell)",
+              "severity": "critical",
+              "location": "POST https://demo.owasp-juice.shop/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (SVG with embedded JavaScript (XSS))|POST https://demo.owasp-juice.shop/upload": {
+              "type": "File Upload Bypass (SVG with embedded JavaScript (XSS))",
+              "severity": "high",
+              "location": "POST https://demo.owasp-juice.shop/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (HTML file (stored XSS))|POST https://demo.owasp-juice.shop/upload": {
+              "type": "File Upload Bypass (HTML file (stored XSS))",
+              "severity": "high",
+              "location": "POST https://demo.owasp-juice.shop/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (Path traversal in filename)|POST https://demo.owasp-juice.shop/upload": {
+              "type": "File Upload Bypass (Path traversal in filename)",
+              "severity": "medium",
+              "location": "POST https://demo.owasp-juice.shop/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (PHP shell with PNG magic bytes and double extension)|POST https://demo.owasp-juice.shop/upload": {
+              "type": "File Upload Bypass (PHP shell with PNG magic bytes and double extension)",
+              "severity": "critical",
+              "location": "POST https://demo.owasp-juice.shop/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (Null byte extension bypass)|POST https://demo.owasp-juice.shop/upload": {
+              "type": "File Upload Bypass (Null byte extension bypass)",
+              "severity": "critical",
+              "location": "POST https://demo.owasp-juice.shop/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (.htaccess override (make .txt files execute as PHP))|POST https://demo.owasp-juice.shop/upload": {
+              "type": "File Upload Bypass (.htaccess override (make .txt files execute as PHP))",
+              "severity": "medium",
+              "location": "POST https://demo.owasp-juice.shop/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (PHP web shell)|POST https://demo.owasp-juice.shop/file/upload": {
+              "type": "File Upload Bypass (PHP web shell)",
+              "severity": "critical",
+              "location": "POST https://demo.owasp-juice.shop/file/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (PHP shell with JPEG magic bytes)|POST https://demo.owasp-juice.shop/file/upload": {
+              "type": "File Upload Bypass (PHP shell with JPEG magic bytes)",
+              "severity": "critical",
+              "location": "POST https://demo.owasp-juice.shop/file/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (PHP alternative extension)|POST https://demo.owasp-juice.shop/file/upload": {
+              "type": "File Upload Bypass (PHP alternative extension)",
+              "severity": "high",
+              "location": "POST https://demo.owasp-juice.shop/file/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (PHP5 extension bypass)|POST https://demo.owasp-juice.shop/file/upload": {
+              "type": "File Upload Bypass (PHP5 extension bypass)",
+              "severity": "critical",
+              "location": "POST https://demo.owasp-juice.shop/file/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (PHAR extension bypass)|POST https://demo.owasp-juice.shop/file/upload": {
+              "type": "File Upload Bypass (PHAR extension bypass)",
+              "severity": "medium",
+              "location": "POST https://demo.owasp-juice.shop/file/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (JSP web shell)|POST https://demo.owasp-juice.shop/file/upload": {
+              "type": "File Upload Bypass (JSP web shell)",
+              "severity": "critical",
+              "location": "POST https://demo.owasp-juice.shop/file/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (ASP web shell)|POST https://demo.owasp-juice.shop/file/upload": {
+              "type": "File Upload Bypass (ASP web shell)",
+              "severity": "critical",
+              "location": "POST https://demo.owasp-juice.shop/file/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (ASPX web shell)|POST https://demo.owasp-juice.shop/file/upload": {
+              "type": "File Upload Bypass (ASPX web shell)",
+              "severity": "critical",
+              "location": "POST https://demo.owasp-juice.shop/file/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (SVG with embedded JavaScript (XSS))|POST https://demo.owasp-juice.shop/file/upload": {
+              "type": "File Upload Bypass (SVG with embedded JavaScript (XSS))",
+              "severity": "high",
+              "location": "POST https://demo.owasp-juice.shop/file/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (HTML file (stored XSS))|POST https://demo.owasp-juice.shop/file/upload": {
+              "type": "File Upload Bypass (HTML file (stored XSS))",
+              "severity": "high",
+              "location": "POST https://demo.owasp-juice.shop/file/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (Path traversal in filename)|POST https://demo.owasp-juice.shop/file/upload": {
+              "type": "File Upload Bypass (Path traversal in filename)",
+              "severity": "medium",
+              "location": "POST https://demo.owasp-juice.shop/file/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (PHP shell with PNG magic bytes and double extension)|POST https://demo.owasp-juice.shop/file/upload": {
+              "type": "File Upload Bypass (PHP shell with PNG magic bytes and double extension)",
+              "severity": "critical",
+              "location": "POST https://demo.owasp-juice.shop/file/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (Null byte extension bypass)|POST https://demo.owasp-juice.shop/file/upload": {
+              "type": "File Upload Bypass (Null byte extension bypass)",
+              "severity": "critical",
+              "location": "POST https://demo.owasp-juice.shop/file/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (.htaccess override (make .txt files execute as PHP))|POST https://demo.owasp-juice.shop/file/upload": {
+              "type": "File Upload Bypass (.htaccess override (make .txt files execute as PHP))",
+              "severity": "medium",
+              "location": "POST https://demo.owasp-juice.shop/file/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (PHP web shell)|POST https://demo.owasp-juice.shop/image/upload": {
+              "type": "File Upload Bypass (PHP web shell)",
+              "severity": "critical",
+              "location": "POST https://demo.owasp-juice.shop/image/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (PHP shell with JPEG magic bytes)|POST https://demo.owasp-juice.shop/image/upload": {
+              "type": "File Upload Bypass (PHP shell with JPEG magic bytes)",
+              "severity": "critical",
+              "location": "POST https://demo.owasp-juice.shop/image/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (PHP alternative extension)|POST https://demo.owasp-juice.shop/image/upload": {
+              "type": "File Upload Bypass (PHP alternative extension)",
+              "severity": "high",
+              "location": "POST https://demo.owasp-juice.shop/image/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (PHP5 extension bypass)|POST https://demo.owasp-juice.shop/image/upload": {
+              "type": "File Upload Bypass (PHP5 extension bypass)",
+              "severity": "critical",
+              "location": "POST https://demo.owasp-juice.shop/image/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (PHAR extension bypass)|POST https://demo.owasp-juice.shop/image/upload": {
+              "type": "File Upload Bypass (PHAR extension bypass)",
+              "severity": "medium",
+              "location": "POST https://demo.owasp-juice.shop/image/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (JSP web shell)|POST https://demo.owasp-juice.shop/image/upload": {
+              "type": "File Upload Bypass (JSP web shell)",
+              "severity": "critical",
+              "location": "POST https://demo.owasp-juice.shop/image/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (ASP web shell)|POST https://demo.owasp-juice.shop/image/upload": {
+              "type": "File Upload Bypass (ASP web shell)",
+              "severity": "critical",
+              "location": "POST https://demo.owasp-juice.shop/image/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (ASPX web shell)|POST https://demo.owasp-juice.shop/image/upload": {
+              "type": "File Upload Bypass (ASPX web shell)",
+              "severity": "critical",
+              "location": "POST https://demo.owasp-juice.shop/image/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (SVG with embedded JavaScript (XSS))|POST https://demo.owasp-juice.shop/image/upload": {
+              "type": "File Upload Bypass (SVG with embedded JavaScript (XSS))",
+              "severity": "high",
+              "location": "POST https://demo.owasp-juice.shop/image/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (HTML file (stored XSS))|POST https://demo.owasp-juice.shop/image/upload": {
+              "type": "File Upload Bypass (HTML file (stored XSS))",
+              "severity": "high",
+              "location": "POST https://demo.owasp-juice.shop/image/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (Path traversal in filename)|POST https://demo.owasp-juice.shop/image/upload": {
+              "type": "File Upload Bypass (Path traversal in filename)",
+              "severity": "medium",
+              "location": "POST https://demo.owasp-juice.shop/image/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (PHP shell with PNG magic bytes and double extension)|POST https://demo.owasp-juice.shop/image/upload": {
+              "type": "File Upload Bypass (PHP shell with PNG magic bytes and double extension)",
+              "severity": "critical",
+              "location": "POST https://demo.owasp-juice.shop/image/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (Null byte extension bypass)|POST https://demo.owasp-juice.shop/image/upload": {
+              "type": "File Upload Bypass (Null byte extension bypass)",
+              "severity": "critical",
+              "location": "POST https://demo.owasp-juice.shop/image/upload",
+              "cvss": 0
+            },
+            "File Upload Bypass (.htaccess override (make .txt files execute as PHP))|POST https://demo.owasp-juice.shop/image/upload": {
+              "type": "File Upload Bypass (.htaccess override (make .txt files execute as PHP))",
+              "severity": "medium",
+              "location": "POST https://demo.owasp-juice.shop/image/upload",
+              "cvss": 0
+            },
+            "XXE Billion Laughs (DoS)|https://demo.owasp-juice.shop/api/xml": {
+              "type": "XXE Billion Laughs (DoS)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/api/xml",
+              "cvss": 0
+            },
+            "Prototype Pollution (Server Crash)|https://demo.owasp-juice.shop/api/users/me": {
+              "type": "Prototype Pollution (Server Crash)",
+              "severity": "high",
+              "location": "https://demo.owasp-juice.shop/api/users/me",
+              "cvss": 0
+            },
+            "Client-Side Prototype Pollution Vector|https://demo.owasp-juice.shop/polyfills.js": {
+              "type": "Client-Side Prototype Pollution Vector",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/polyfills.js",
+              "cvss": 0
+            },
+            "Prototype Pollution (Server Crash)|https://demo.owasp-juice.shop/profile": {
+              "type": "Prototype Pollution (Server Crash)",
+              "severity": "high",
+              "location": "https://demo.owasp-juice.shop/profile",
+              "cvss": 0
+            },
+            "Client-Side Prototype Pollution Vector|https://demo.owasp-juice.shop/main.js": {
+              "type": "Client-Side Prototype Pollution Vector",
+              "severity": "high",
+              "location": "https://demo.owasp-juice.shop/main.js",
+              "cvss": 0
+            },
+            "Client-Side Prototype Pollution Vector|https://demo.owasp-juice.shop/chunk-4MIYPPGW.js": {
+              "type": "Client-Side Prototype Pollution Vector",
+              "severity": "high",
+              "location": "https://demo.owasp-juice.shop/chunk-4MIYPPGW.js",
+              "cvss": 0
+            },
+            "Client-Side Prototype Pollution Vector|https://demo.owasp-juice.shop/chunk-LHKS7QUN.js": {
+              "type": "Client-Side Prototype Pollution Vector",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/chunk-LHKS7QUN.js",
+              "cvss": 0
+            },
+            "Race Condition DoS (Follow count manipulation)|https://demo.owasp-juice.shop/api/connect": {
+              "type": "Race Condition DoS (Follow count manipulation)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/api/connect",
+              "cvss": 0
+            },
+            "Race Condition DoS (Follow count manipulation)|https://demo.owasp-juice.shop/api/subscribe": {
+              "type": "Race Condition DoS (Follow count manipulation)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/api/subscribe",
+              "cvss": 0
+            },
+            "Race Condition DoS (Coupon/voucher double-redeem)|https://demo.owasp-juice.shop/api/coupon": {
+              "type": "Race Condition DoS (Coupon/voucher double-redeem)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/api/coupon",
+              "cvss": 0
+            },
+            "Missing Rate Limiting (Race-Prone Endpoint)|https://demo.owasp-juice.shop/apply-coupon": {
+              "type": "Missing Rate Limiting (Race-Prone Endpoint)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/apply-coupon",
+              "cvss": 0
+            },
+            "Race Condition DoS (Signup bonus duplication)|https://demo.owasp-juice.shop/api/v1/register": {
+              "type": "Race Condition DoS (Signup bonus duplication)",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/api/v1/register",
+              "cvss": 0
+            },
+            "Workflow Bypass|https://demo.owasp-juice.shop/confirm": {
+              "type": "Workflow Bypass",
+              "severity": "high",
+              "location": "https://demo.owasp-juice.shop/confirm",
+              "cvss": 0
+            },
+            "Workflow Bypass|https://demo.owasp-juice.shop/finalize": {
+              "type": "Workflow Bypass",
+              "severity": "high",
+              "location": "https://demo.owasp-juice.shop/finalize",
+              "cvss": 0
+            },
+            "Potential ImageMagick RCE (SVG Accepted)|https://demo.owasp-juice.shop/upload": {
+              "type": "Potential ImageMagick RCE (SVG Accepted)",
+              "severity": "high",
+              "location": "https://demo.owasp-juice.shop/upload",
+              "cvss": 0
+            },
+            "Potential ImageMagick RCE (MVG Accepted)|https://demo.owasp-juice.shop/upload": {
+              "type": "Potential ImageMagick RCE (MVG Accepted)",
+              "severity": "critical",
+              "location": "https://demo.owasp-juice.shop/upload",
+              "cvss": 0
+            },
+            "Potential ImageMagick RCE (SVG Accepted)|https://demo.owasp-juice.shop/image/upload": {
+              "type": "Potential ImageMagick RCE (SVG Accepted)",
+              "severity": "high",
+              "location": "https://demo.owasp-juice.shop/image/upload",
+              "cvss": 0
+            },
+            "Potential ImageMagick RCE (MVG Accepted)|https://demo.owasp-juice.shop/image/upload": {
+              "type": "Potential ImageMagick RCE (MVG Accepted)",
+              "severity": "critical",
+              "location": "https://demo.owasp-juice.shop/image/upload",
+              "cvss": 0
+            },
+            "Potential ImageMagick RCE (SVG Accepted)|https://demo.owasp-juice.shop/avatar": {
+              "type": "Potential ImageMagick RCE (SVG Accepted)",
+              "severity": "high",
+              "location": "https://demo.owasp-juice.shop/avatar",
+              "cvss": 0
+            },
+            "Potential ImageMagick RCE (MVG Accepted)|https://demo.owasp-juice.shop/avatar": {
+              "type": "Potential ImageMagick RCE (MVG Accepted)",
+              "severity": "critical",
+              "location": "https://demo.owasp-juice.shop/avatar",
+              "cvss": 0
+            },
+            "OAuth Redirect URI Injection|https://demo.owasp-juice.shop/api/v1/oauth/authorize": {
+              "type": "OAuth Redirect URI Injection",
+              "severity": "high",
+              "location": "https://demo.owasp-juice.shop/api/v1/oauth/authorize",
+              "cvss": 0
+            },
+            "OAuth Redirect URI Injection|https://demo.owasp-juice.shop/api/oauth": {
+              "type": "OAuth Redirect URI Injection",
+              "severity": "high",
+              "location": "https://demo.owasp-juice.shop/api/oauth",
+              "cvss": 0
+            },
+            "OAuth Redirect URI Injection|https://demo.owasp-juice.shop/api/v1/oauth/token": {
+              "type": "OAuth Redirect URI Injection",
+              "severity": "high",
+              "location": "https://demo.owasp-juice.shop/api/v1/oauth/token",
+              "cvss": 0
+            },
+            "2FA Brute Force (No Rate Limiting)|https://demo.owasp-juice.shop/auth/2fa": {
+              "type": "2FA Brute Force (No Rate Limiting)",
+              "severity": "high",
+              "location": "https://demo.owasp-juice.shop/auth/2fa",
+              "cvss": 0
+            },
+            "2FA Brute Force (No Rate Limiting)|https://demo.owasp-juice.shop/verify-otp": {
+              "type": "2FA Brute Force (No Rate Limiting)",
+              "severity": "high",
+              "location": "https://demo.owasp-juice.shop/verify-otp",
+              "cvss": 0
+            },
+            "2FA Brute Force (No Rate Limiting)|https://demo.owasp-juice.shop/mfa/verify": {
+              "type": "2FA Brute Force (No Rate Limiting)",
+              "severity": "high",
+              "location": "https://demo.owasp-juice.shop/mfa/verify",
+              "cvss": 0
+            },
+            "2FA Brute Force (No Rate Limiting)|https://demo.owasp-juice.shop/login/2fa": {
+              "type": "2FA Brute Force (No Rate Limiting)",
+              "severity": "high",
+              "location": "https://demo.owasp-juice.shop/login/2fa",
+              "cvss": 0
+            },
+            "Password Reset Rate Limit Missing|https://demo.owasp-juice.shop/forgot-password": {
+              "type": "Password Reset Rate Limit Missing",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/forgot-password",
+              "cvss": 0
+            },
+            "Password Reset Rate Limit Missing|https://demo.owasp-juice.shop/reset-password": {
+              "type": "Password Reset Rate Limit Missing",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/reset-password",
+              "cvss": 0
+            },
+            "Password Reset Rate Limit Missing|https://demo.owasp-juice.shop/account/recover": {
+              "type": "Password Reset Rate Limit Missing",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/account/recover",
+              "cvss": 0
+            },
+            "Password Reset Rate Limit Missing|https://demo.owasp-juice.shop/auth/forgot": {
+              "type": "Password Reset Rate Limit Missing",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/auth/forgot",
+              "cvss": 0
+            },
+            "Password Reset Rate Limit Missing|https://demo.owasp-juice.shop/password/reset": {
+              "type": "Password Reset Rate Limit Missing",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/password/reset",
+              "cvss": 0
+            },
+            "CHAIN: XSS + Cookies Without HttpOnly = Session Hijacking|Multiple endpoints (see chain details)": {
+              "type": "CHAIN: XSS + Cookies Without HttpOnly = Session Hijacking",
+              "severity": "critical",
+              "location": "Multiple endpoints (see chain details)",
+              "cvss": 0
+            },
+            "CHAIN: IDOR + No Rate Limiting = Mass Data Scraping|Multiple endpoints (see chain details)": {
+              "type": "CHAIN: IDOR + No Rate Limiting = Mass Data Scraping",
+              "severity": "high",
+              "location": "Multiple endpoints (see chain details)",
+              "cvss": 0
+            },
+            "CHAIN: SQL Injection + Sensitive Data = Full Breach|Multiple endpoints (see chain details)": {
+              "type": "CHAIN: SQL Injection + Sensitive Data = Full Breach",
+              "severity": "critical",
+              "location": "Multiple endpoints (see chain details)",
+              "cvss": 0
+            },
+            "CHAIN: Exposed Git + Secrets in Code = Full Compromise|Multiple endpoints (see chain details)": {
+              "type": "CHAIN: Exposed Git + Secrets in Code = Full Compromise",
+              "severity": "critical",
+              "location": "Multiple endpoints (see chain details)",
+              "cvss": 0
+            },
+            "Nuclei: Prometheus Metrics - Detect|https://demo.owasp-juice.shop/metrics": {
+              "type": "Nuclei: Prometheus Metrics - Detect",
+              "severity": "medium",
+              "location": "https://demo.owasp-juice.shop/metrics",
+              "cvss": 0
+            },
+            "Nuclei: OWASP Juice Shop|https://demo.owasp-juice.shop": {
+              "type": "Nuclei: OWASP Juice Shop",
+              "severity": "info",
+              "location": "https://demo.owasp-juice.shop",
+              "cvss": 0
+            },
+            "Nuclei: FingerprintHub Technology Fingerprint|https://demo.owasp-juice.shop": {
+              "type": "Nuclei: FingerprintHub Technology Fingerprint",
+              "severity": "info",
+              "location": "https://demo.owasp-juice.shop",
+              "cvss": 0
+            },
+            "Nuclei: AAAA Record - IPv6 Detection|demo.owasp-juice.shop": {
+              "type": "Nuclei: AAAA Record - IPv6 Detection",
+              "severity": "info",
+              "location": "demo.owasp-juice.shop",
+              "cvss": 0
+            },
+            "Nuclei: MX Record Detection|demo.owasp-juice.shop": {
+              "type": "Nuclei: MX Record Detection",
+              "severity": "info",
+              "location": "demo.owasp-juice.shop",
+              "cvss": 0
+            },
+            "Nuclei: CAA Record|demo.owasp-juice.shop": {
+              "type": "Nuclei: CAA Record",
+              "severity": "info",
+              "location": "demo.owasp-juice.shop",
+              "cvss": 0
+            }
+          },
+          "severities": {
+            "critical": 40,
+            "high": 40,
+            "medium": 120,
+            "low": 3
+          }
+        }
+      ],
+      "first_scan": "2026-04-15T14:58:18.812162",
+      "last_scan": "2026-04-15T14:58:18.812424",
+      "total_scans": 1
+    },
+    "semrush.com": {
+      "scans": [
+        {
+          "timestamp": "2026-04-15T18:22:54.115807",
+          "finding_count": 56,
+          "requests": 1683,
+          "findings_map": {
+            "No WAF Detected|semrush.com": {
+              "type": "No WAF Detected",
+              "severity": "info",
+              "location": "semrush.com",
+              "cvss": 0
+            },
+            "Reverse DNS Mismatch|34.120.45.191": {
+              "type": "Reverse DNS Mismatch",
+              "severity": "info",
+              "location": "34.120.45.191",
+              "cvss": 0
+            },
+            "Server Information Disclosure|semrush.com": {
+              "type": "Server Information Disclosure",
+              "severity": "info",
+              "location": "semrush.com",
+              "cvss": 0
+            },
+            "ASN/Infrastructure Information|semrush.com": {
+              "type": "ASN/Infrastructure Information",
+              "severity": "info",
+              "location": "semrush.com",
+              "cvss": 0
+            },
+            "Hardcoded API Key in JavaScript|Found in: ajst.js": {
+              "type": "Hardcoded API Key in JavaScript",
+              "severity": "high",
+              "location": "Found in: ajst.js",
+              "cvss": 0
+            },
+            "Response Anomaly (boolean_true)|https://semrush.com?id=' AND '1'='1": {
+              "type": "Response Anomaly (boolean_true)",
+              "severity": "medium",
+              "location": "https://semrush.com?id=' AND '1'='1",
+              "cvss": 0
+            },
+            "Response Anomaly (template_49)|https://semrush.com?id={{7*7}}": {
+              "type": "Response Anomaly (template_49)",
+              "severity": "medium",
+              "location": "https://semrush.com?id={{7*7}}",
+              "cvss": 0
+            },
+            "Response Anomaly (boolean_true)|https://semrush.com?page=' AND '1'='1": {
+              "type": "Response Anomaly (boolean_true)",
+              "severity": "medium",
+              "location": "https://semrush.com?page=' AND '1'='1",
+              "cvss": 0
+            },
+            "Response Anomaly (template_49)|https://semrush.com?page={{7*7}}": {
+              "type": "Response Anomaly (template_49)",
+              "severity": "medium",
+              "location": "https://semrush.com?page={{7*7}}",
+              "cvss": 0
+            },
+            "Response Anomaly (boolean_true)|https://semrush.com?q=' AND '1'='1": {
+              "type": "Response Anomaly (boolean_true)",
+              "severity": "medium",
+              "location": "https://semrush.com?q=' AND '1'='1",
+              "cvss": 0
+            },
+            "Response Anomaly (template_49)|https://semrush.com?q={{7*7}}": {
+              "type": "Response Anomaly (template_49)",
+              "severity": "medium",
+              "location": "https://semrush.com?q={{7*7}}",
+              "cvss": 0
+            },
+            "Response Anomaly (boolean_true)|https://semrush.com?search=' AND '1'='1": {
+              "type": "Response Anomaly (boolean_true)",
+              "severity": "medium",
+              "location": "https://semrush.com?search=' AND '1'='1",
+              "cvss": 0
+            },
+            "Response Anomaly (template_49)|https://semrush.com?search={{7*7}}": {
+              "type": "Response Anomaly (template_49)",
+              "severity": "medium",
+              "location": "https://semrush.com?search={{7*7}}",
+              "cvss": 0
+            },
+            "Response Anomaly (boolean_true)|https://semrush.com?user=' AND '1'='1": {
+              "type": "Response Anomaly (boolean_true)",
+              "severity": "medium",
+              "location": "https://semrush.com?user=' AND '1'='1",
+              "cvss": 0
+            },
+            "Response Anomaly (template_49)|https://semrush.com?user={{7*7}}": {
+              "type": "Response Anomaly (template_49)",
+              "severity": "medium",
+              "location": "https://semrush.com?user={{7*7}}",
+              "cvss": 0
+            },
+            "Response Anomaly (boolean_true)|https://semrush.com?file=' AND '1'='1": {
+              "type": "Response Anomaly (boolean_true)",
+              "severity": "medium",
+              "location": "https://semrush.com?file=' AND '1'='1",
+              "cvss": 0
+            },
+            "Response Anomaly (template_49)|https://semrush.com?file={{7*7}}": {
+              "type": "Response Anomaly (template_49)",
+              "severity": "medium",
+              "location": "https://semrush.com?file={{7*7}}",
+              "cvss": 0
+            },
+            "Response Anomaly (boolean_true)|https://semrush.com?path=' AND '1'='1": {
+              "type": "Response Anomaly (boolean_true)",
+              "severity": "medium",
+              "location": "https://semrush.com?path=' AND '1'='1",
+              "cvss": 0
+            },
+            "Response Anomaly (template_49)|https://semrush.com?path={{7*7}}": {
+              "type": "Response Anomaly (template_49)",
+              "severity": "medium",
+              "location": "https://semrush.com?path={{7*7}}",
+              "cvss": 0
+            },
+            "Response Anomaly (template_49)|https://semrush.com?url={{7*7}}": {
+              "type": "Response Anomaly (template_49)",
+              "severity": "medium",
+              "location": "https://semrush.com?url={{7*7}}",
+              "cvss": 0
+            },
+            "Response Anomaly (boolean_true)|https://semrush.com?cat=' AND '1'='1": {
+              "type": "Response Anomaly (boolean_true)",
+              "severity": "medium",
+              "location": "https://semrush.com?cat=' AND '1'='1",
+              "cvss": 0
+            },
+            "Response Anomaly (template_49)|https://semrush.com?cat={{7*7}}": {
+              "type": "Response Anomaly (template_49)",
+              "severity": "medium",
+              "location": "https://semrush.com?cat={{7*7}}",
+              "cvss": 0
+            },
+            "Response Anomaly (boolean_true)|https://semrush.com?action=' AND '1'='1": {
+              "type": "Response Anomaly (boolean_true)",
+              "severity": "medium",
+              "location": "https://semrush.com?action=' AND '1'='1",
+              "cvss": 0
+            },
+            "Response Anomaly (template_49)|https://semrush.com?action={{7*7}}": {
+              "type": "Response Anomaly (template_49)",
+              "severity": "medium",
+              "location": "https://semrush.com?action={{7*7}}",
+              "cvss": 0
+            },
+            "API Documentation Exposed|https://semrush.com/swagger-ui.html": {
+              "type": "API Documentation Exposed",
+              "severity": "low",
+              "location": "https://semrush.com/swagger-ui.html",
+              "cvss": 0
+            },
+            "Missing Rate Limiting|https://semrush.com/login": {
+              "type": "Missing Rate Limiting",
+              "severity": "medium",
+              "location": "https://semrush.com/login",
+              "cvss": 0
+            },
+            "Missing Rate Limiting|https://semrush.com/api/login": {
+              "type": "Missing Rate Limiting",
+              "severity": "medium",
+              "location": "https://semrush.com/api/login",
+              "cvss": 0
+            },
+            "Privilege Escalation via Parameter|https://semrush.com?role=administrator": {
+              "type": "Privilege Escalation via Parameter",
+              "severity": "critical",
+              "location": "https://semrush.com?role=administrator",
+              "cvss": 0
+            },
+            "Privilege Escalation via Parameter|https://semrush.com?access_level=admin": {
+              "type": "Privilege Escalation via Parameter",
+              "severity": "critical",
+              "location": "https://semrush.com?access_level=admin",
+              "cvss": 0
+            },
+            "Privilege Escalation via Parameter|https://semrush.com?access_level=10": {
+              "type": "Privilege Escalation via Parameter",
+              "severity": "critical",
+              "location": "https://semrush.com?access_level=10",
+              "cvss": 0
+            },
+            "Privilege Escalation via Parameter|https://semrush.com?user_type=admin": {
+              "type": "Privilege Escalation via Parameter",
+              "severity": "critical",
+              "location": "https://semrush.com?user_type=admin",
+              "cvss": 0
+            },
+            "Privilege Escalation via Parameter|https://semrush.com?user_type=staff": {
+              "type": "Privilege Escalation via Parameter",
+              "severity": "critical",
+              "location": "https://semrush.com?user_type=staff",
+              "cvss": 0
+            },
+            "Privilege Escalation via Parameter|https://semrush.com?permission=admin": {
+              "type": "Privilege Escalation via Parameter",
+              "severity": "critical",
+              "location": "https://semrush.com?permission=admin",
+              "cvss": 0
+            },
+            "Privilege Escalation via Parameter|https://semrush.com?permission=all": {
+              "type": "Privilege Escalation via Parameter",
+              "severity": "critical",
+              "location": "https://semrush.com?permission=all",
+              "cvss": 0
+            },
+            "Debug Mode Enabled via Parameter|https://semrush.com?debug=true": {
+              "type": "Debug Mode Enabled via Parameter",
+              "severity": "high",
+              "location": "https://semrush.com?debug=true",
+              "cvss": 0
+            },
+            "Debug Mode Enabled via Parameter|https://semrush.com?debug=1": {
+              "type": "Debug Mode Enabled via Parameter",
+              "severity": "high",
+              "location": "https://semrush.com?debug=1",
+              "cvss": 0
+            },
+            "JWT Missing Expiration|cookie:https://semrush.com": {
+              "type": "JWT Missing Expiration",
+              "severity": "medium",
+              "location": "cookie:https://semrush.com",
+              "cvss": 0
+            },
+            "DOM XSS Vector (Source + Sink)|https://semrush.com": {
+              "type": "DOM XSS Vector (Source + Sink)",
+              "severity": "high",
+              "location": "https://semrush.com",
+              "cvss": 0
+            },
+            "Payment Manipulation|https://semrush.com/refund": {
+              "type": "Payment Manipulation",
+              "severity": "critical",
+              "location": "https://semrush.com/refund",
+              "cvss": 0
+            },
+            "OAuth Open Redirect|https://semrush.com/oauth/token": {
+              "type": "OAuth Open Redirect",
+              "severity": "high",
+              "location": "https://semrush.com/oauth/token",
+              "cvss": 0
+            },
+            "OAuth Open Redirect|https://semrush.com/api/v1/oauth/authorize": {
+              "type": "OAuth Open Redirect",
+              "severity": "high",
+              "location": "https://semrush.com/api/v1/oauth/authorize",
+              "cvss": 0
+            },
+            "OAuth Open Redirect|https://semrush.com/.well-known/openid-configuration": {
+              "type": "OAuth Open Redirect",
+              "severity": "high",
+              "location": "https://semrush.com/.well-known/openid-configuration",
+              "cvss": 0
+            },
+            "OAuth Open Redirect|https://semrush.com/api/v1/oauth/token": {
+              "type": "OAuth Open Redirect",
+              "severity": "high",
+              "location": "https://semrush.com/api/v1/oauth/token",
+              "cvss": 0
+            },
+            "OAuth Open Redirect|https://semrush.com/connect/authorize": {
+              "type": "OAuth Open Redirect",
+              "severity": "high",
+              "location": "https://semrush.com/connect/authorize",
+              "cvss": 0
+            },
+            "OAuth Open Redirect|https://semrush.com/api/oauth": {
+              "type": "OAuth Open Redirect",
+              "severity": "high",
+              "location": "https://semrush.com/api/oauth",
+              "cvss": 0
+            },
+            "OAuth Open Redirect|https://semrush.com/oauth2/token": {
+              "type": "OAuth Open Redirect",
+              "severity": "high",
+              "location": "https://semrush.com/oauth2/token",
+              "cvss": 0
+            },
+            "OAuth Open Redirect|https://semrush.com/auth/authorize": {
+              "type": "OAuth Open Redirect",
+              "severity": "high",
+              "location": "https://semrush.com/auth/authorize",
+              "cvss": 0
+            },
+            "OAuth Open Redirect|https://semrush.com/login/oauth": {
+              "type": "OAuth Open Redirect",
+              "severity": "high",
+              "location": "https://semrush.com/login/oauth",
+              "cvss": 0
+            },
+            "OAuth Open Redirect|https://semrush.com/connect/token": {
+              "type": "OAuth Open Redirect",
+              "severity": "high",
+              "location": "https://semrush.com/connect/token",
+              "cvss": 0
+            },
+            "OAuth Open Redirect|https://semrush.com/auth/token": {
+              "type": "OAuth Open Redirect",
+              "severity": "high",
+              "location": "https://semrush.com/auth/token",
+              "cvss": 0
+            },
+            "OAuth Open Redirect|https://semrush.com/oauth2/authorize": {
+              "type": "OAuth Open Redirect",
+              "severity": "high",
+              "location": "https://semrush.com/oauth2/authorize",
+              "cvss": 0
+            },
+            "OAuth Open Redirect|https://semrush.com/oauth/authorize": {
+              "type": "OAuth Open Redirect",
+              "severity": "high",
+              "location": "https://semrush.com/oauth/authorize",
+              "cvss": 0
+            },
+            "2FA Brute Force (No Rate Limiting)|https://semrush.com/login/2fa": {
+              "type": "2FA Brute Force (No Rate Limiting)",
+              "severity": "high",
+              "location": "https://semrush.com/login/2fa",
+              "cvss": 0
+            },
+            "CHAIN: XSS + Cookies Without HttpOnly = Session Hijacking|Multiple endpoints (see chain details)": {
+              "type": "CHAIN: XSS + Cookies Without HttpOnly = Session Hijacking",
+              "severity": "critical",
+              "location": "Multiple endpoints (see chain details)",
+              "cvss": 0
+            },
+            "CHAIN: Open Redirect + OAuth = Account Takeover|Multiple endpoints (see chain details)": {
+              "type": "CHAIN: Open Redirect + OAuth = Account Takeover",
+              "severity": "critical",
+              "location": "Multiple endpoints (see chain details)",
+              "cvss": 0
+            },
+            "CHAIN: Open Redirect + SSRF Params = Filter Bypass|Multiple endpoints (see chain details)": {
+              "type": "CHAIN: Open Redirect + SSRF Params = Filter Bypass",
+              "severity": "high",
+              "location": "Multiple endpoints (see chain details)",
+              "cvss": 0
+            }
+          },
+          "severities": {
+            "critical": 10,
+            "high": 19,
+            "medium": 22,
+            "low": 1
+          }
+        }
+      ],
+      "first_scan": "2026-04-15T18:22:54.115745",
+      "last_scan": "2026-04-15T18:22:54.115827",
+      "total_scans": 1
+    }
+  }
+}

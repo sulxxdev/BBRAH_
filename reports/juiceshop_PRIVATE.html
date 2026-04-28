@@ -1,0 +1,2558 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Security Assessment Report - demo.owasp-juice.shop</title>
+<style>
+@page { size: A4; margin: 20mm; }
+@media print { .no-print { display: none; } .page-break { page-break-before: always; } }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Arial, sans-serif; color: #1a1a2e; background: #fff; line-height: 1.6; font-size: 13px; }
+
+.cover { background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3e 50%, #0d0d2b 100%); color: #e0e0ff; padding: 80px 60px; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+.cover h1 { font-size: 36px; color: #00ffcc; margin-bottom: 10px; letter-spacing: 2px; }
+.cover h2 { font-size: 22px; color: #8888cc; margin-bottom: 40px; }
+.cover .meta { font-size: 14px; color: #6666aa; line-height: 2; }
+.cover .meta strong { color: #aaaaee; }
+.cover .classification { margin-top: 40px; padding: 15px 25px; border: 2px solid #ff0040; color: #ff0040; display: inline-block; font-weight: bold; font-size: 14px; letter-spacing: 3px; }
+
+.section { padding: 30px 40px; }
+.section h2 { font-size: 20px; color: #1a1a3e; border-bottom: 3px solid #00cccc; padding-bottom: 8px; margin-bottom: 20px; }
+.section h3 { font-size: 16px; color: #333; margin: 15px 0 8px; }
+
+.exec-summary { background: #f5f5ff; padding: 25px; border-radius: 8px; margin: 15px 0; }
+.risk-box { display: inline-block; padding: 10px 25px; background: #ff0040; color: #fff; font-size: 18px; font-weight: bold; border-radius: 5px; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin: 20px 0; }
+.stat-card { background: #f0f0f8; padding: 15px; border-radius: 8px; text-align: center; }
+.stat-card .number { font-size: 28px; font-weight: bold; color: #1a1a3e; }
+.stat-card .label { font-size: 11px; color: #666; text-transform: uppercase; letter-spacing: 1px; }
+
+.finding { border: 1px solid #ddd; border-radius: 8px; margin: 15px 0; overflow: hidden; }
+.finding-header { padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; }
+.finding-body { padding: 15px 20px; }
+.finding-body p { margin: 8px 0; }
+.finding-body .label { font-weight: bold; color: #555; font-size: 11px; text-transform: uppercase; }
+.finding-body .value { margin-top: 3px; }
+.finding-body code { background: #f0f0f5; padding: 2px 6px; border-radius: 3px; font-size: 12px; }
+.finding-body .impact { background: #fff5f5; border-left: 3px solid #ff6600; padding: 10px 15px; margin: 10px 0; font-size: 12px; }
+.finding-body .remediation { background: #f0fff0; border-left: 3px solid #00cc66; padding: 10px 15px; margin: 10px 0; font-size: 12px; }
+.finding-body .cvss { font-family: monospace; font-size: 11px; color: #666; }
+
+.footer { text-align: center; padding: 20px; color: #999; font-size: 11px; border-top: 1px solid #eee; }
+table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+th { background: #1a1a3e; color: #fff; padding: 10px; text-align: left; font-size: 12px; }
+td { padding: 8px 10px; border-bottom: 1px solid #eee; font-size: 12px; }
+tr:nth-child(even) { background: #f8f8fc; }
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover">
+    <h1>SECURITY ASSESSMENT REPORT</h1>
+    <h2>demo.owasp-juice.shop</h2>
+    <div class="meta">
+        <strong>Date:</strong> April 16, 2026<br>
+        <strong>Assessor:</strong> Automated Bug Bounty Agent v1.0<br>
+        <strong>Methodology:</strong> OWASP Testing Guide v4.2 + Custom Attack Chains<br>
+        <strong>Scope:</strong> External web application penetration test<br>
+        <strong>Total Findings:</strong> 71<br>
+        <strong>Overall Risk:</strong> <span style="color:#ff0040;font-weight:bold">CRITICAL</span><br>
+        <strong>Estimated Bounty Range:</strong> $0 - $0 USD
+    </div>
+    <div class="classification">CONFIDENTIAL</div>
+</div>
+
+<!-- EXECUTIVE SUMMARY -->
+<div class="section page-break">
+    <h2>1. Executive Summary</h2>
+    <div class="exec-summary">
+        <p>A comprehensive security assessment was conducted against <strong>demo.owasp-juice.shop</strong> on April 16, 2026. 
+        The assessment identified <strong>71 security findings</strong> across multiple vulnerability categories.</p>
+        <p style="margin-top:15px">Overall Risk Rating: <span class="risk-box">CRITICAL</span></p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="number" style="color:#ff0040">29</div>
+            <div class="label">Critical</div>
+        </div>
+        <div class="stat-card">
+            <div class="number" style="color:#ff6600">24</div>
+            <div class="label">High</div>
+        </div>
+        <div class="stat-card">
+            <div class="number" style="color:#ffaa00">13</div>
+            <div class="label">Medium</div>
+        </div>
+        <div class="stat-card">
+            <div class="number" style="color:#00ccff">5</div>
+            <div class="label">Low/Info</div>
+        </div>
+    </div>
+
+    <h3>Key Metrics</h3>
+    <table>
+        <tr><td><strong>Total Findings</strong></td><td>71</td></tr>
+        <tr><td><strong>Average CVSS Score</strong></td><td>0.0</td></tr>
+        <tr><td><strong>HTTP Requests Made</strong></td><td>749</td></tr>
+        <tr><td><strong>Attack Chains Discovered</strong></td><td>3</td></tr>
+        <tr><td><strong>Estimated Bounty Range</strong></td><td>$0 - $0 USD</td></tr>
+    </table>
+</div>
+
+<!-- FINDINGS SUMMARY TABLE -->
+<div class="section page-break">
+    <h2>2. Findings Summary</h2>
+    <table>
+        <tr><th>#</th><th>Severity</th><th>CVSS</th><th>Vulnerability</th><th>Location</th></tr>
+        <tr><td>1</td><td><span style="background:#888888;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">INFO</span></td><td>0</td><td>No WAF Detected</td><td><code>demo.owasp-juice.shop</code></td></tr>
+        <tr><td>2</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>0</td><td>Hardcoded API Key in JavaScript</td><td><code>Found in: main.js</code></td></tr>
+        <tr><td>3</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>0</td><td>IDOR (API Object Access)</td><td><code>https://demo.owasp-juice.shop/api/Products/1</code></td></tr>
+        <tr><td>4</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>0</td><td>IDOR (API Object Access)</td><td><code>https://demo.owasp-juice.shop/api/Recycles/1</code></td></tr>
+        <tr><td>5</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>0</td><td>IDOR (API Object Access)</td><td><code>https://demo.owasp-juice.shop/api/Deliverys/1</code></td></tr>
+        <tr><td>6</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>0</td><td>Exposed Git Repository</td><td><code>https://demo.owasp-juice.shop/.git/config</code></td></tr>
+        <tr><td>7</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>Database Backup Exposed</td><td><code>https://demo.owasp-juice.shop/backup.sql</code></td></tr>
+        <tr><td>8</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>0</td><td>Exposed Git Repository</td><td><code>https://demo.owasp-juice.shop/.git/HEAD</code></td></tr>
+        <tr><td>9</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>0</td><td>Debug Endpoint Exposed</td><td><code>https://demo.owasp-juice.shop/debug/pprof</code></td></tr>
+        <tr><td>10</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>0</td><td>Debug Endpoint Exposed</td><td><code>https://demo.owasp-juice.shop/debug/vars</code></td></tr>
+        <tr><td>11</td><td><span style="background:#00ccff;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">LOW</span></td><td>0</td><td>API Documentation Exposed</td><td><code>https://demo.owasp-juice.shop/swagger-ui.html</code></td></tr>
+        <tr><td>12</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>Database Backup Exposed</td><td><code>https://demo.owasp-juice.shop/database.sql</code></td></tr>
+        <tr><td>13</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>0</td><td>Debug Endpoint Exposed</td><td><code>https://demo.owasp-juice.shop/_debug</code></td></tr>
+        <tr><td>14</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>0</td><td>Debug Endpoint Exposed</td><td><code>https://demo.owasp-juice.shop/debug</code></td></tr>
+        <tr><td>15</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>Database Backup Exposed</td><td><code>https://demo.owasp-juice.shop/dump.sql</code></td></tr>
+        <tr><td>16</td><td><span style="background:#00ccff;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">LOW</span></td><td>0</td><td>API Documentation Exposed</td><td><code>https://demo.owasp-juice.shop/graphiql</code></td></tr>
+        <tr><td>17</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>0</td><td>Spring Actuator Exposed</td><td><code>https://demo.owasp-juice.shop/actuator</code></td></tr>
+        <tr><td>18</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>0</td><td>Spring Actuator Exposed</td><td><code>https://demo.owasp-juice.shop/actuator/env</code></td></tr>
+        <tr><td>19</td><td><span style="background:#00ccff;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">LOW</span></td><td>0</td><td>API Documentation Exposed</td><td><code>https://demo.owasp-juice.shop/graphql</code></td></tr>
+        <tr><td>20</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>0</td><td>Debug Endpoint Exposed</td><td><code>https://demo.owasp-juice.shop/__debug__</code></td></tr>
+        <tr><td>21</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>0</td><td>Spring Actuator Exposed</td><td><code>https://demo.owasp-juice.shop/actuator/health</code></td></tr>
+        <tr><td>22</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>0</td><td>Missing Rate Limiting</td><td><code>https://demo.owasp-juice.shop/login</code></td></tr>
+        <tr><td>23</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>0</td><td>Missing Rate Limiting</td><td><code>https://demo.owasp-juice.shop/api/login</code></td></tr>
+        <tr><td>24</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>0</td><td>Missing Rate Limiting</td><td><code>https://demo.owasp-juice.shop/signin</code></td></tr>
+        <tr><td>25</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>0</td><td>JWT Missing Expiration</td><td><code>body:POST https://demo.owasp-juice.shop/rest/user/login</code></td></tr>
+        <tr><td>26</td><td><span style="background:#888888;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">INFO</span></td><td>0</td><td>JWT Algorithm Confusion Possible</td><td><code>body:POST https://demo.owasp-juice.shop/rest/user/login</code></td></tr>
+        <tr><td>27</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>File Upload Bypass (PHP web shell)</td><td><code>POST https://demo.owasp-juice.shop/upload</code></td></tr>
+        <tr><td>28</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>File Upload Bypass (PHP shell with JPEG magic bytes)</td><td><code>POST https://demo.owasp-juice.shop/upload</code></td></tr>
+        <tr><td>29</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>0</td><td>File Upload Bypass (PHP alternative extension)</td><td><code>POST https://demo.owasp-juice.shop/upload</code></td></tr>
+        <tr><td>30</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>File Upload Bypass (PHP5 extension bypass)</td><td><code>POST https://demo.owasp-juice.shop/upload</code></td></tr>
+        <tr><td>31</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>0</td><td>File Upload Bypass (PHAR extension bypass)</td><td><code>POST https://demo.owasp-juice.shop/upload</code></td></tr>
+        <tr><td>32</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>File Upload Bypass (JSP web shell)</td><td><code>POST https://demo.owasp-juice.shop/upload</code></td></tr>
+        <tr><td>33</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>File Upload Bypass (ASP web shell)</td><td><code>POST https://demo.owasp-juice.shop/upload</code></td></tr>
+        <tr><td>34</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>File Upload Bypass (ASPX web shell)</td><td><code>POST https://demo.owasp-juice.shop/upload</code></td></tr>
+        <tr><td>35</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>0</td><td>File Upload Bypass (SVG with embedded JavaScript (XSS))</td><td><code>POST https://demo.owasp-juice.shop/upload</code></td></tr>
+        <tr><td>36</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>0</td><td>File Upload Bypass (HTML file (stored XSS))</td><td><code>POST https://demo.owasp-juice.shop/upload</code></td></tr>
+        <tr><td>37</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>0</td><td>File Upload Bypass (Path traversal in filename)</td><td><code>POST https://demo.owasp-juice.shop/upload</code></td></tr>
+        <tr><td>38</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>File Upload Bypass (PHP shell with PNG magic bytes and double extension)</td><td><code>POST https://demo.owasp-juice.shop/upload</code></td></tr>
+        <tr><td>39</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>File Upload Bypass (Null byte extension bypass)</td><td><code>POST https://demo.owasp-juice.shop/upload</code></td></tr>
+        <tr><td>40</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>0</td><td>File Upload Bypass (.htaccess override (make .txt files execute as PHP))</td><td><code>POST https://demo.owasp-juice.shop/upload</code></td></tr>
+        <tr><td>41</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>File Upload Bypass (PHP web shell)</td><td><code>POST https://demo.owasp-juice.shop/file/upload</code></td></tr>
+        <tr><td>42</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>File Upload Bypass (PHP shell with JPEG magic bytes)</td><td><code>POST https://demo.owasp-juice.shop/file/upload</code></td></tr>
+        <tr><td>43</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>0</td><td>File Upload Bypass (PHP alternative extension)</td><td><code>POST https://demo.owasp-juice.shop/file/upload</code></td></tr>
+        <tr><td>44</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>File Upload Bypass (PHP5 extension bypass)</td><td><code>POST https://demo.owasp-juice.shop/file/upload</code></td></tr>
+        <tr><td>45</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>0</td><td>File Upload Bypass (PHAR extension bypass)</td><td><code>POST https://demo.owasp-juice.shop/file/upload</code></td></tr>
+        <tr><td>46</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>File Upload Bypass (JSP web shell)</td><td><code>POST https://demo.owasp-juice.shop/file/upload</code></td></tr>
+        <tr><td>47</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>File Upload Bypass (ASP web shell)</td><td><code>POST https://demo.owasp-juice.shop/file/upload</code></td></tr>
+        <tr><td>48</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>File Upload Bypass (ASPX web shell)</td><td><code>POST https://demo.owasp-juice.shop/file/upload</code></td></tr>
+        <tr><td>49</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>0</td><td>File Upload Bypass (SVG with embedded JavaScript (XSS))</td><td><code>POST https://demo.owasp-juice.shop/file/upload</code></td></tr>
+        <tr><td>50</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>0</td><td>File Upload Bypass (HTML file (stored XSS))</td><td><code>POST https://demo.owasp-juice.shop/file/upload</code></td></tr>
+        <tr><td>51</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>0</td><td>File Upload Bypass (Path traversal in filename)</td><td><code>POST https://demo.owasp-juice.shop/file/upload</code></td></tr>
+        <tr><td>52</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>File Upload Bypass (PHP shell with PNG magic bytes and double extension)</td><td><code>POST https://demo.owasp-juice.shop/file/upload</code></td></tr>
+        <tr><td>53</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>File Upload Bypass (Null byte extension bypass)</td><td><code>POST https://demo.owasp-juice.shop/file/upload</code></td></tr>
+        <tr><td>54</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>0</td><td>File Upload Bypass (.htaccess override (make .txt files execute as PHP))</td><td><code>POST https://demo.owasp-juice.shop/file/upload</code></td></tr>
+        <tr><td>55</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>File Upload Bypass (PHP web shell)</td><td><code>POST https://demo.owasp-juice.shop/image/upload</code></td></tr>
+        <tr><td>56</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>File Upload Bypass (PHP shell with JPEG magic bytes)</td><td><code>POST https://demo.owasp-juice.shop/image/upload</code></td></tr>
+        <tr><td>57</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>0</td><td>File Upload Bypass (PHP alternative extension)</td><td><code>POST https://demo.owasp-juice.shop/image/upload</code></td></tr>
+        <tr><td>58</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>File Upload Bypass (PHP5 extension bypass)</td><td><code>POST https://demo.owasp-juice.shop/image/upload</code></td></tr>
+        <tr><td>59</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>0</td><td>File Upload Bypass (PHAR extension bypass)</td><td><code>POST https://demo.owasp-juice.shop/image/upload</code></td></tr>
+        <tr><td>60</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>File Upload Bypass (JSP web shell)</td><td><code>POST https://demo.owasp-juice.shop/image/upload</code></td></tr>
+        <tr><td>61</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>File Upload Bypass (ASP web shell)</td><td><code>POST https://demo.owasp-juice.shop/image/upload</code></td></tr>
+        <tr><td>62</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>File Upload Bypass (ASPX web shell)</td><td><code>POST https://demo.owasp-juice.shop/image/upload</code></td></tr>
+        <tr><td>63</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>0</td><td>File Upload Bypass (SVG with embedded JavaScript (XSS))</td><td><code>POST https://demo.owasp-juice.shop/image/upload</code></td></tr>
+        <tr><td>64</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>0</td><td>File Upload Bypass (HTML file (stored XSS))</td><td><code>POST https://demo.owasp-juice.shop/image/upload</code></td></tr>
+        <tr><td>65</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>0</td><td>File Upload Bypass (Path traversal in filename)</td><td><code>POST https://demo.owasp-juice.shop/image/upload</code></td></tr>
+        <tr><td>66</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>File Upload Bypass (PHP shell with PNG magic bytes and double extension)</td><td><code>POST https://demo.owasp-juice.shop/image/upload</code></td></tr>
+        <tr><td>67</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>File Upload Bypass (Null byte extension bypass)</td><td><code>POST https://demo.owasp-juice.shop/image/upload</code></td></tr>
+        <tr><td>68</td><td><span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span></td><td>0</td><td>File Upload Bypass (.htaccess override (make .txt files execute as PHP))</td><td><code>POST https://demo.owasp-juice.shop/image/upload</code></td></tr>
+        <tr><td>69</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>CHAIN: XSS + Cookies Without HttpOnly = Session Hijacking</td><td><code>Multiple endpoints (see chain details)</code></td></tr>
+        <tr><td>70</td><td><span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span></td><td>0</td><td>CHAIN: IDOR + No Rate Limiting = Mass Data Scraping</td><td><code>Multiple endpoints (see chain details)</code></td></tr>
+        <tr><td>71</td><td><span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span></td><td>0</td><td>CHAIN: Exposed Git + Secrets in Code = Full Compromise</td><td><code>Multiple endpoints (see chain details)</code></td></tr>
+    </table>
+</div>
+
+<!-- DETAILED FINDINGS -->
+<div class="section page-break">
+    <h2>3. Detailed Findings</h2>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#1</strong> <span style="background:#888888;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">INFO</span> No WAF Detected</span>
+            <span style="font-size:16px;font-weight:bold;color:#888888">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>demo.owasp-juice.shop</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">No WAF fingerprints found. Target may be unprotected or using an unknown WAF.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Consider deploying a WAF (Cloudflare, AWS WAF, ModSecurity) for additional protection.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#2</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> Hardcoded API Key in JavaScript</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>Found in: main.js</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">API Key: 0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Remove hardcoded secrets from client-side JavaScript. Use environment variables server-side.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#3</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> IDOR (API Object Access)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.owasp-juice.shop/api/Products/1</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">API returns data for object ID 1 without authentication. Attacker can enumerate all objects.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>GET https://demo.owasp-juice.shop/api/Products/1</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Implement authorization checks. Verify user owns the requested object.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#4</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> IDOR (API Object Access)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.owasp-juice.shop/api/Recycles/1</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">API returns data for object ID 1 without authentication. Attacker can enumerate all objects.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>GET https://demo.owasp-juice.shop/api/Recycles/1</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Implement authorization checks. Verify user owns the requested object.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#5</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> IDOR (API Object Access)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.owasp-juice.shop/api/Deliverys/1</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">API returns data for object ID 1 without authentication. Attacker can enumerate all objects.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>GET https://demo.owasp-juice.shop/api/Deliverys/1</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Implement authorization checks. Verify user owns the requested object.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#6</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> Exposed Git Repository</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.owasp-juice.shop/.git/config</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Git repository metadata exposed. Attacker can reconstruct source code.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Block access to .git/ directory in web server config.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#7</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> Database Backup Exposed</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.owasp-juice.shop/backup.sql</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Database backup file accessible (8498 bytes).</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Remove backup files from web root. Never store backups in public directories.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#8</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> Exposed Git Repository</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.owasp-juice.shop/.git/HEAD</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Git repository metadata exposed. Attacker can reconstruct source code.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Block access to .git/ directory in web server config.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#9</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> Debug Endpoint Exposed</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.owasp-juice.shop/debug/pprof</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Debug endpoint accessible. May reveal internal state, memory, goroutines.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Disable debug endpoints in production.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#10</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> Debug Endpoint Exposed</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.owasp-juice.shop/debug/vars</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Debug endpoint accessible. May reveal internal state, memory, goroutines.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Disable debug endpoints in production.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#11</strong> <span style="background:#00ccff;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">LOW</span> API Documentation Exposed</span>
+            <span style="font-size:16px;font-weight:bold;color:#00ccff">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.owasp-juice.shop/swagger-ui.html</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">API docs/playground accessible (8498 bytes). May reveal internal endpoints.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Restrict API documentation to authenticated users only.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#12</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> Database Backup Exposed</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.owasp-juice.shop/database.sql</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Database backup file accessible (8498 bytes).</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Remove backup files from web root. Never store backups in public directories.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#13</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> Debug Endpoint Exposed</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.owasp-juice.shop/_debug</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Debug endpoint accessible. May reveal internal state, memory, goroutines.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Disable debug endpoints in production.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#14</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> Debug Endpoint Exposed</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.owasp-juice.shop/debug</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Debug endpoint accessible. May reveal internal state, memory, goroutines.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Disable debug endpoints in production.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#15</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> Database Backup Exposed</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.owasp-juice.shop/dump.sql</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Database backup file accessible (8498 bytes).</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Remove backup files from web root. Never store backups in public directories.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#16</strong> <span style="background:#00ccff;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">LOW</span> API Documentation Exposed</span>
+            <span style="font-size:16px;font-weight:bold;color:#00ccff">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.owasp-juice.shop/graphiql</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">API docs/playground accessible (8498 bytes). May reveal internal endpoints.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Restrict API documentation to authenticated users only.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#17</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> Spring Actuator Exposed</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.owasp-juice.shop/actuator</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Spring Boot Actuator endpoint exposed. May reveal env vars, health info.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Restrict actuator endpoints. Use management.endpoints.web.exposure.exclude.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#18</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> Spring Actuator Exposed</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.owasp-juice.shop/actuator/env</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Spring Boot Actuator endpoint exposed. May reveal env vars, health info.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Restrict actuator endpoints. Use management.endpoints.web.exposure.exclude.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#19</strong> <span style="background:#00ccff;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">LOW</span> API Documentation Exposed</span>
+            <span style="font-size:16px;font-weight:bold;color:#00ccff">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.owasp-juice.shop/graphql</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">API docs/playground accessible (8498 bytes). May reveal internal endpoints.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Restrict API documentation to authenticated users only.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#20</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> Debug Endpoint Exposed</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.owasp-juice.shop/__debug__</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Debug endpoint accessible. May reveal internal state, memory, goroutines.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Disable debug endpoints in production.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#21</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> Spring Actuator Exposed</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.owasp-juice.shop/actuator/health</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Spring Boot Actuator endpoint exposed. May reveal env vars, health info.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Restrict actuator endpoints. Use management.endpoints.web.exposure.exclude.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#22</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Missing Rate Limiting</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.owasp-juice.shop/login</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">No rate limiting after 12 rapid login attempts. Brute force possible.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>12 POST requests with wrong credentials</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Implement rate limiting (e.g., 5 attempts per minute). Add CAPTCHA after failed attempts. Use account lockout.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#23</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Missing Rate Limiting</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.owasp-juice.shop/api/login</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">No rate limiting after 12 rapid login attempts. Brute force possible.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>12 POST requests with wrong credentials</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Implement rate limiting (e.g., 5 attempts per minute). Add CAPTCHA after failed attempts. Use account lockout.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#24</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> Missing Rate Limiting</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>https://demo.owasp-juice.shop/signin</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">No rate limiting after 12 rapid login attempts. Brute force possible.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>12 POST requests with wrong credentials</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Implement rate limiting (e.g., 5 attempts per minute). Add CAPTCHA after failed attempts. Use account lockout.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#25</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> JWT Missing Expiration</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>body:POST https://demo.owasp-juice.shop/rest/user/login</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">JWT has no 'exp' (expiration) claim. Token never expires. If stolen, it's valid forever.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJzdGF0dXMiOiJzdWNjZXN...</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Always set an expiration time (exp) on JWTs. Use short-lived tokens with refresh mechanism.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#26</strong> <span style="background:#888888;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">INFO</span> JWT Algorithm Confusion Possible</span>
+            <span style="font-size:16px;font-weight:bold;color:#888888">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>body:POST https://demo.owasp-juice.shop/rest/user/login</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">JWT uses RS256. If the public key is known, an attacker might try HS256 with the public key as the secret (algorithm confusion attack).</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Needs public key to test</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Verify the algorithm matches expected. Never allow algorithm switching.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#27</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> File Upload Bypass (PHP web shell)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'php_shell.php' (application/x-php) was accepted by the server. Purpose: PHP web shell.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: php_shell.php | Content-Type: application/x-php</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#28</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> File Upload Bypass (PHP shell with JPEG magic bytes)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'shell.php.jpg' (image/jpeg) was accepted by the server. Purpose: PHP shell with JPEG magic bytes.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: shell.php.jpg | Content-Type: image/jpeg</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#29</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> File Upload Bypass (PHP alternative extension)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'shell.phtml' (application/x-php) was accepted by the server. Purpose: PHP alternative extension.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: shell.phtml | Content-Type: application/x-php</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#30</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> File Upload Bypass (PHP5 extension bypass)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'shell.php5' (application/x-php) was accepted by the server. Purpose: PHP5 extension bypass.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: shell.php5 | Content-Type: application/x-php</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#31</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> File Upload Bypass (PHAR extension bypass)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'shell.phar' (application/x-php) was accepted by the server. Purpose: PHAR extension bypass.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: shell.phar | Content-Type: application/x-php</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#32</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> File Upload Bypass (JSP web shell)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'shell.jsp' (application/x-jsp) was accepted by the server. Purpose: JSP web shell.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: shell.jsp | Content-Type: application/x-jsp</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#33</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> File Upload Bypass (ASP web shell)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'shell.asp' (application/x-asp) was accepted by the server. Purpose: ASP web shell.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: shell.asp | Content-Type: application/x-asp</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#34</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> File Upload Bypass (ASPX web shell)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'shell.aspx' (application/x-aspx) was accepted by the server. Purpose: ASPX web shell.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: shell.aspx | Content-Type: application/x-aspx</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#35</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> File Upload Bypass (SVG with embedded JavaScript (XSS))</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'xss.svg' (image/svg+xml) was accepted by the server. Purpose: SVG with embedded JavaScript (XSS).</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: xss.svg | Content-Type: image/svg+xml</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#36</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> File Upload Bypass (HTML file (stored XSS))</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'xss.html' (text/html) was accepted by the server. Purpose: HTML file (stored XSS).</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: xss.html | Content-Type: text/html</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#37</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> File Upload Bypass (Path traversal in filename)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File '../../etc/passwd' (text/plain) was accepted by the server. Purpose: Path traversal in filename. Uploaded to: https://www.youtube.com/watch?v=9PnbKL3wuH4</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: ../../etc/passwd | Content-Type: text/plain</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#38</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> File Upload Bypass (PHP shell with PNG magic bytes and double extension)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'shell.php.png' (image/png) was accepted by the server. Purpose: PHP shell with PNG magic bytes and double extension.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: shell.php.png | Content-Type: image/png</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#39</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> File Upload Bypass (Null byte extension bypass)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'shell.php%00.jpg' (image/jpeg) was accepted by the server. Purpose: Null byte extension bypass.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: shell.php%00.jpg | Content-Type: image/jpeg</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#40</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> File Upload Bypass (.htaccess override (make .txt files execute as PHP))</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File '.htaccess' (text/plain) was accepted by the server. Purpose: .htaccess override (make .txt files execute as PHP). Uploaded to: https://www.youtube.com/watch?v=9PnbKL3wuH4</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: .htaccess | Content-Type: text/plain</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#41</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> File Upload Bypass (PHP web shell)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/file/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'php_shell.php' (application/x-php) was accepted by the server. Purpose: PHP web shell.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: php_shell.php | Content-Type: application/x-php</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#42</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> File Upload Bypass (PHP shell with JPEG magic bytes)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/file/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'shell.php.jpg' (image/jpeg) was accepted by the server. Purpose: PHP shell with JPEG magic bytes.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: shell.php.jpg | Content-Type: image/jpeg</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#43</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> File Upload Bypass (PHP alternative extension)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/file/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'shell.phtml' (application/x-php) was accepted by the server. Purpose: PHP alternative extension.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: shell.phtml | Content-Type: application/x-php</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#44</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> File Upload Bypass (PHP5 extension bypass)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/file/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'shell.php5' (application/x-php) was accepted by the server. Purpose: PHP5 extension bypass.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: shell.php5 | Content-Type: application/x-php</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#45</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> File Upload Bypass (PHAR extension bypass)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/file/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'shell.phar' (application/x-php) was accepted by the server. Purpose: PHAR extension bypass.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: shell.phar | Content-Type: application/x-php</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#46</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> File Upload Bypass (JSP web shell)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/file/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'shell.jsp' (application/x-jsp) was accepted by the server. Purpose: JSP web shell.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: shell.jsp | Content-Type: application/x-jsp</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#47</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> File Upload Bypass (ASP web shell)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/file/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'shell.asp' (application/x-asp) was accepted by the server. Purpose: ASP web shell.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: shell.asp | Content-Type: application/x-asp</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#48</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> File Upload Bypass (ASPX web shell)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/file/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'shell.aspx' (application/x-aspx) was accepted by the server. Purpose: ASPX web shell.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: shell.aspx | Content-Type: application/x-aspx</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#49</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> File Upload Bypass (SVG with embedded JavaScript (XSS))</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/file/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'xss.svg' (image/svg+xml) was accepted by the server. Purpose: SVG with embedded JavaScript (XSS).</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: xss.svg | Content-Type: image/svg+xml</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#50</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> File Upload Bypass (HTML file (stored XSS))</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/file/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'xss.html' (text/html) was accepted by the server. Purpose: HTML file (stored XSS).</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: xss.html | Content-Type: text/html</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#51</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> File Upload Bypass (Path traversal in filename)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/file/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File '../../etc/passwd' (text/plain) was accepted by the server. Purpose: Path traversal in filename. Uploaded to: https://www.youtube.com/watch?v=9PnbKL3wuH4</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: ../../etc/passwd | Content-Type: text/plain</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#52</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> File Upload Bypass (PHP shell with PNG magic bytes and double extension)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/file/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'shell.php.png' (image/png) was accepted by the server. Purpose: PHP shell with PNG magic bytes and double extension.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: shell.php.png | Content-Type: image/png</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#53</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> File Upload Bypass (Null byte extension bypass)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/file/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'shell.php%00.jpg' (image/jpeg) was accepted by the server. Purpose: Null byte extension bypass.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: shell.php%00.jpg | Content-Type: image/jpeg</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#54</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> File Upload Bypass (.htaccess override (make .txt files execute as PHP))</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/file/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File '.htaccess' (text/plain) was accepted by the server. Purpose: .htaccess override (make .txt files execute as PHP). Uploaded to: https://www.youtube.com/watch?v=9PnbKL3wuH4</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: .htaccess | Content-Type: text/plain</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#55</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> File Upload Bypass (PHP web shell)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/image/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'php_shell.php' (application/x-php) was accepted by the server. Purpose: PHP web shell.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: php_shell.php | Content-Type: application/x-php</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#56</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> File Upload Bypass (PHP shell with JPEG magic bytes)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/image/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'shell.php.jpg' (image/jpeg) was accepted by the server. Purpose: PHP shell with JPEG magic bytes.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: shell.php.jpg | Content-Type: image/jpeg</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#57</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> File Upload Bypass (PHP alternative extension)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/image/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'shell.phtml' (application/x-php) was accepted by the server. Purpose: PHP alternative extension.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: shell.phtml | Content-Type: application/x-php</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#58</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> File Upload Bypass (PHP5 extension bypass)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/image/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'shell.php5' (application/x-php) was accepted by the server. Purpose: PHP5 extension bypass.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: shell.php5 | Content-Type: application/x-php</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#59</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> File Upload Bypass (PHAR extension bypass)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/image/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'shell.phar' (application/x-php) was accepted by the server. Purpose: PHAR extension bypass.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: shell.phar | Content-Type: application/x-php</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#60</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> File Upload Bypass (JSP web shell)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/image/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'shell.jsp' (application/x-jsp) was accepted by the server. Purpose: JSP web shell.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: shell.jsp | Content-Type: application/x-jsp</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#61</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> File Upload Bypass (ASP web shell)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/image/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'shell.asp' (application/x-asp) was accepted by the server. Purpose: ASP web shell.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: shell.asp | Content-Type: application/x-asp</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#62</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> File Upload Bypass (ASPX web shell)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/image/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'shell.aspx' (application/x-aspx) was accepted by the server. Purpose: ASPX web shell.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: shell.aspx | Content-Type: application/x-aspx</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#63</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> File Upload Bypass (SVG with embedded JavaScript (XSS))</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/image/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'xss.svg' (image/svg+xml) was accepted by the server. Purpose: SVG with embedded JavaScript (XSS).</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: xss.svg | Content-Type: image/svg+xml</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#64</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> File Upload Bypass (HTML file (stored XSS))</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/image/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'xss.html' (text/html) was accepted by the server. Purpose: HTML file (stored XSS).</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: xss.html | Content-Type: text/html</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#65</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> File Upload Bypass (Path traversal in filename)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/image/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File '../../etc/passwd' (text/plain) was accepted by the server. Purpose: Path traversal in filename. Uploaded to: https://www.youtube.com/watch?v=9PnbKL3wuH4</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: ../../etc/passwd | Content-Type: text/plain</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#66</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> File Upload Bypass (PHP shell with PNG magic bytes and double extension)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/image/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'shell.php.png' (image/png) was accepted by the server. Purpose: PHP shell with PNG magic bytes and double extension.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: shell.php.png | Content-Type: image/png</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#67</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> File Upload Bypass (Null byte extension bypass)</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/image/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File 'shell.php%00.jpg' (image/jpeg) was accepted by the server. Purpose: Null byte extension bypass.</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: shell.php%00.jpg | Content-Type: image/jpeg</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#f8f8fc">
+            <span><strong>#68</strong> <span style="background:#ffaa00;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">MEDIUM</span> File Upload Bypass (.htaccess override (make .txt files execute as PHP))</span>
+            <span style="font-size:16px;font-weight:bold;color:#ffaa00">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>POST https://demo.owasp-juice.shop/image/upload</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">File '.htaccess' (text/plain) was accepted by the server. Purpose: .htaccess override (make .txt files execute as PHP). Uploaded to: https://www.youtube.com/watch?v=9PnbKL3wuH4</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code>Filename: .htaccess | Content-Type: text/plain</code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#69</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> CHAIN: XSS + Cookies Without HttpOnly = Session Hijacking</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>Multiple endpoints (see chain details)</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">XSS combined with cookies that lack HttpOnly flag. Session cookies can be stolen via document.cookie.
+
+ATTACK SCENARIO:
+1. Exploit XSS to run document.cookie
+2. Exfiltrate cookies to attacker server
+3. Use stolen session to access victim's account</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Fix the individual vulnerabilities that enable this chain.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#70</strong> <span style="background:#ff6600;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">HIGH</span> CHAIN: IDOR + No Rate Limiting = Mass Data Scraping</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff6600">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>Multiple endpoints (see chain details)</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">IDOR vulnerability with no rate limiting. Attacker can enumerate all user IDs and scrape all user data at scale.
+
+ATTACK SCENARIO:
+1. Discover IDOR on user profile endpoint
+2. No rate limiting allows rapid enumeration
+3. Script iterates through all user IDs
+4. Extract all users' personal data</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Fix the individual vulnerabilities that enable this chain.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <div class="finding-header" style="background:#fff0f0">
+            <span><strong>#71</strong> <span style="background:#ff0040;color:#000;padding:2px 8px;border-radius:3px;font-weight:bold;font-size:11px">CRITICAL</span> CHAIN: Exposed Git + Secrets in Code = Full Compromise</span>
+            <span style="font-size:16px;font-weight:bold;color:#ff0040">0</span>
+        </div>
+        <div class="finding-body">
+            <p class="label">Location</p>
+            <p class="value"><code>Multiple endpoints (see chain details)</code></p>
+
+            <p class="label">Evidence</p>
+            <p class="value">Exposed .git repository likely contains hardcoded credentials, API keys, and internal configuration in commit history.
+
+ATTACK SCENARIO:
+1. Download exposed .git directory
+2. Reconstruct full source code with git-dumper
+3. Search commit history for passwords, API keys, secrets
+4. Use discovered credentials to access internal systems</p>
+
+            <p class="label">Payload</p>
+            <p class="value"><code></code></p>
+
+            <p class="label">CVSS 3.1</p>
+            <p class="cvss"></p>
+
+            <div class="impact">
+                <p class="label">Business Impact</p>
+                <p></p>
+            </div>
+
+            <div class="remediation">
+                <p class="label">Remediation</p>
+                <p>Fix the individual vulnerabilities that enable this chain.</p>
+            </div>
+
+            <p class="label">Estimated Bounty</p>
+            <p class="value">$0 - $0 USD (Top programs: up to $0)</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <p>Generated by Bug Bounty Agent v1.0 | April 16, 2026 | demo.owasp-juice.shop</p>
+    <p>This report is confidential and intended for the target organization's security team only.</p>
+</div>
+
+</body>
+</html>

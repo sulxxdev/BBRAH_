@@ -1,0 +1,79 @@
+{
+  "profile": "default",
+  "speed": {
+    "max_concurrent": 10,
+    "request_delay_ms": 100,
+    "timeout_seconds": 10,
+    "retries": 2,
+    "retry_delay_ms": 1000
+  },
+  "scope": {
+    "include": [],
+    "exclude": [],
+    "respect_robots_txt": false,
+    "max_crawl_depth": 3,
+    "max_pages": 50
+  },
+  "scanning": {
+    "xss": true,
+    "sqli": true,
+    "ssrf": true,
+    "cors": true,
+    "open_redirect": true,
+    "crlf": true,
+    "host_header": true,
+    "info_disclosure": true,
+    "rate_limit_check": true,
+    "js_analysis": true,
+    "dir_bruteforce": false,
+    "fuzzing": false,
+    "templates": true,
+    "auth_scan": false
+  },
+  "auth": {
+    "username": "",
+    "password": "",
+    "token": "",
+    "cookie": ""
+  },
+  "stealth": {
+    "rotate_user_agents": true,
+    "random_delays": true,
+    "min_delay_ms": 50,
+    "max_delay_ms": 300
+  },
+  "output": {
+    "html_report": true,
+    "json_report": true,
+    "poc_files": true,
+    "submission_reports": true,
+    "request_log": true,
+    "log_file": "output/request_log.jsonl"
+  },
+  "profiles": {
+    "stealth": {
+      "speed.max_concurrent": 3,
+      "speed.request_delay_ms": 500,
+      "stealth.min_delay_ms": 300,
+      "stealth.max_delay_ms": 1000,
+      "scope.max_pages": 30
+    },
+    "aggressive": {
+      "speed.max_concurrent": 20,
+      "speed.request_delay_ms": 0,
+      "stealth.rotate_user_agents": false,
+      "stealth.random_delays": false,
+      "scope.max_pages": 100,
+      "scanning.dir_bruteforce": true,
+      "scanning.fuzzing": true
+    },
+    "quick": {
+      "speed.max_concurrent": 15,
+      "scope.max_pages": 20,
+      "scope.max_crawl_depth": 2,
+      "scanning.dir_bruteforce": false,
+      "scanning.fuzzing": false,
+      "scanning.rate_limit_check": false
+    }
+  }
+}

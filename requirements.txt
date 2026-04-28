@@ -1,0 +1,99 @@
+# BBRAH Framework - Requirements
+# Generated: 2026-04-28 (v2.0 Advanced Engines)
+# All dependencies for modules, CLI, AI features, and advanced automation
+
+# Core HTTP & Async
+requests>=2.31.0
+httpx[http2]>=0.27.0
+curl-cffi>=0.6.0
+aiohttp>=3.9.0
+urllib3>=2.0.0
+
+# CLI & UI
+typer>=0.9.0
+rich>=13.7.0
+prompt-toolkit>=3.0.0
+
+# HTML/XML Parsing
+beautifulsoup4>=4.12.0
+lxml>=5.0.0
+
+# Data & Serialization
+pyyaml>=6.0.0
+jsonschema>=4.20.0
+
+# Templates & Reporting
+jinja2>=3.1.0
+reportlab>=4.0.0
+markdown>=3.5.0
+
+# Cryptography & Security
+cryptography>=41.0.0
+pycryptodome>=3.19.0
+PyJWT>=2.8.0
+passlib>=1.7.4
+
+# Network & Port Scanning
+python-nmap>=0.7.1
+scapy>=2.5.0
+dnspython>=2.4.0
+ipaddress>=1.0.0
+
+# Machine Learning & AI
+scikit-learn>=1.3.0
+numpy>=1.24.0
+pandas>=2.0.0
+
+# LLM Providers (for PoC Generation & Analysis)
+google-generativeai>=0.3.0
+openai>=1.10.0
+anthropic>=0.8.0
+
+# Docker SDK (for PoC Validation Sandbox)
+docker>=7.0.0
+
+# Graph & Chain Orchestration
+networkx>=3.2.0
+
+# Evolutionary Algorithms (Genetic Payload Generation)
+deap>=1.4.0
+
+# Rate Limiting & Throttling
+pyrate-limiter>=3.0.0
+throttled-py>=1.0.0
+
+# WebSockets
+websockets>=12.0
+websocket-client>=1.6.0
+
+# Proxy & Tor
+stem>=1.8.0
+requests[socks]>=2.31.0
+
+# Fuzzing & Testing
+fuzzingbook>=2023.0
+hypothesis>=6.90.0
+
+# Utilities
+python-dateutil>=2.8.0
+tqdm>=4.66.0
+colorama>=0.4.6
+faker>=21.0.0
+psutil>=5.9.0
+
+# Database & Storage
+aiosqlite>=0.19.0
+
+# Development & Testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+black>=23.0.0
+flake8>=7.0.0
+mypy>=1.8.0
+
+# Optional: Advanced Features (Uncomment if needed)
+# selenium>=4.15.0          # Browser automation
+# playwright>=1.40.0        # Modern browser automation
+# mitmproxy>=10.0.0         # MITM proxy
+# sqlmap                    # SQL injection tool (install binary separately)
+# nuclei                    # Vulnerability scanner (install binary separately)

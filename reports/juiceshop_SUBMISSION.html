@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Security Report - demo.owasp-juice.shop</title>
+<style>
+@page { size: A4; margin: 20mm; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, sans-serif; color: #111; background: #fff; line-height: 1.7; font-size: 13px; }
+h1 { font-size: 24px; margin-bottom: 5px; }
+h2 { font-size: 16px; margin: 25px 0 10px; border-bottom: 2px solid #111; padding-bottom: 5px; }
+h3 { font-size: 14px; margin: 15px 0 5px; }
+.header { padding: 30px 40px; border-bottom: 3px solid #111; }
+.header p { color: #555; margin-top: 5px; }
+.section { padding: 20px 40px; }
+.finding { border: 1px solid #ccc; border-radius: 5px; margin: 20px 0; padding: 20px; page-break-inside: avoid; }
+.finding h3 { margin-top: 0; }
+.sev { display: inline-block; padding: 2px 10px; border-radius: 3px; font-weight: bold; font-size: 12px; color: #fff; margin-bottom: 12px; }
+.sev-critical { background: #cc0000; }
+.sev-high { background: #e65c00; }
+.sev-medium { background: #cc8800; }
+.label { font-weight: bold; font-size: 11px; color: #555; text-transform: uppercase; margin-top: 12px; }
+.value { margin-top: 3px; }
+code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-size: 12px; font-family: monospace; }
+pre { background: #f4f4f4; padding: 12px; border-radius: 5px; font-size: 11px; overflow-x: auto; margin-top: 5px; white-space: pre-wrap; }
+.impact { background: #fff8f0; border-left: 3px solid #e65c00; padding: 10px 15px; margin: 10px 0; }
+.fix { background: #f0fff0; border-left: 3px solid #007700; padding: 10px 15px; margin: 10px 0; }
+table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+th { background: #111; color: #fff; padding: 8px 10px; text-align: left; font-size: 12px; }
+td { padding: 7px 10px; border-bottom: 1px solid #ddd; font-size: 12px; }
+.footer { text-align: center; padding: 20px; color: #999; font-size: 11px; border-top: 1px solid #ddd; margin-top: 30px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Security Vulnerability Report</h1>
+    <p><strong>Target:</strong> demo.owasp-juice.shop</p>
+    <p><strong>Date:</strong> April 16, 2026</p>
+    <p><strong>Researcher:</strong> Yoosuf (yxosuf@gmail.com)</p>
+    <p><strong>Total Findings:</strong> 66 (29 Critical, 24 High, 13 Medium)</p>
+</div>
+
+<div class="section">
+    <h2>Summary</h2>
+    <table>
+        <tr><th>Severity</th><th>Count</th></tr>
+        <tr><td>Critical</td><td>29</td></tr>
+        <tr><td>High</td><td>24</td></tr>
+        <tr><td>Medium</td><td>13</td></tr>
+    </table>
+</div>
+
+<div class="section">
+    <h2>Findings</h2>
+
+    <div class="finding">
+        <h3>#1 — Database Backup Exposed</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.owasp-juice.shop/backup.sql</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Database backup file accessible (8498 bytes).</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.owasp-juice.shop/backup.sql
+3. Observe: Database backup file accessible (8498 bytes).
+4. Confirm the Database Backup Exposed vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Sensitive database contents are publicly exposed, including potentially user credentials and private records.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Remove backup files from web root. Never store backups in public directories.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#2 — Database Backup Exposed</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.owasp-juice.shop/database.sql</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Database backup file accessible (8498 bytes).</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.owasp-juice.shop/database.sql
+3. Observe: Database backup file accessible (8498 bytes).
+4. Confirm the Database Backup Exposed vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Sensitive database contents are publicly exposed, including potentially user credentials and private records.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Remove backup files from web root. Never store backups in public directories.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#3 — Database Backup Exposed</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.owasp-juice.shop/dump.sql</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Database backup file accessible (8498 bytes).</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.owasp-juice.shop/dump.sql
+3. Observe: Database backup file accessible (8498 bytes).
+4. Confirm the Database Backup Exposed vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Sensitive database contents are publicly exposed, including potentially user credentials and private records.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Remove backup files from web root. Never store backups in public directories.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#4 — File Upload Bypass (PHP web shell)</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'php_shell.php' (application/x-php) was accepted by the server. Purpose: PHP web shell.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/upload
+2. Use payload: Filename: php_shell.php | Content-Type: application/x-php
+3. Observe: File 'php_shell.php' (application/x-php) was accepted by the server. Purpose: PHP web shell.
+4. Confirm the File Upload Bypass (PHP web shell) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#5 — File Upload Bypass (PHP shell with JPEG magic bytes)</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'shell.php.jpg' (image/jpeg) was accepted by the server. Purpose: PHP shell with JPEG magic bytes.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/upload
+2. Use payload: Filename: shell.php.jpg | Content-Type: image/jpeg
+3. Observe: File 'shell.php.jpg' (image/jpeg) was accepted by the server. Purpose: PHP shell with JPEG magic bytes.
+4. Confirm the File Upload Bypass (PHP shell with JPEG magic bytes) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#6 — File Upload Bypass (PHP5 extension bypass)</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'shell.php5' (application/x-php) was accepted by the server. Purpose: PHP5 extension bypass.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/upload
+2. Use payload: Filename: shell.php5 | Content-Type: application/x-php
+3. Observe: File 'shell.php5' (application/x-php) was accepted by the server. Purpose: PHP5 extension bypass.
+4. Confirm the File Upload Bypass (PHP5 extension bypass) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#7 — File Upload Bypass (JSP web shell)</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'shell.jsp' (application/x-jsp) was accepted by the server. Purpose: JSP web shell.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/upload
+2. Use payload: Filename: shell.jsp | Content-Type: application/x-jsp
+3. Observe: File 'shell.jsp' (application/x-jsp) was accepted by the server. Purpose: JSP web shell.
+4. Confirm the File Upload Bypass (JSP web shell) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#8 — File Upload Bypass (ASP web shell)</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'shell.asp' (application/x-asp) was accepted by the server. Purpose: ASP web shell.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/upload
+2. Use payload: Filename: shell.asp | Content-Type: application/x-asp
+3. Observe: File 'shell.asp' (application/x-asp) was accepted by the server. Purpose: ASP web shell.
+4. Confirm the File Upload Bypass (ASP web shell) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#9 — File Upload Bypass (ASPX web shell)</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'shell.aspx' (application/x-aspx) was accepted by the server. Purpose: ASPX web shell.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/upload
+2. Use payload: Filename: shell.aspx | Content-Type: application/x-aspx
+3. Observe: File 'shell.aspx' (application/x-aspx) was accepted by the server. Purpose: ASPX web shell.
+4. Confirm the File Upload Bypass (ASPX web shell) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#10 — File Upload Bypass (PHP shell with PNG magic bytes and double extension)</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'shell.php.png' (image/png) was accepted by the server. Purpose: PHP shell with PNG magic bytes and double extension.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/upload
+2. Use payload: Filename: shell.php.png | Content-Type: image/png
+3. Observe: File 'shell.php.png' (image/png) was accepted by the server. Purpose: PHP shell with PNG magic bytes and double extension.
+4. Confirm the File Upload Bypass (PHP shell with PNG magic bytes and double extension) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#11 — File Upload Bypass (Null byte extension bypass)</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'shell.php%00.jpg' (image/jpeg) was accepted by the server. Purpose: Null byte extension bypass.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/upload
+2. Use payload: Filename: shell.php%00.jpg | Content-Type: image/jpeg
+3. Observe: File 'shell.php%00.jpg' (image/jpeg) was accepted by the server. Purpose: Null byte extension bypass.
+4. Confirm the File Upload Bypass (Null byte extension bypass) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#12 — File Upload Bypass (PHP web shell)</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/file/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'php_shell.php' (application/x-php) was accepted by the server. Purpose: PHP web shell.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/file/upload
+2. Use payload: Filename: php_shell.php | Content-Type: application/x-php
+3. Observe: File 'php_shell.php' (application/x-php) was accepted by the server. Purpose: PHP web shell.
+4. Confirm the File Upload Bypass (PHP web shell) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#13 — File Upload Bypass (PHP shell with JPEG magic bytes)</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/file/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'shell.php.jpg' (image/jpeg) was accepted by the server. Purpose: PHP shell with JPEG magic bytes.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/file/upload
+2. Use payload: Filename: shell.php.jpg | Content-Type: image/jpeg
+3. Observe: File 'shell.php.jpg' (image/jpeg) was accepted by the server. Purpose: PHP shell with JPEG magic bytes.
+4. Confirm the File Upload Bypass (PHP shell with JPEG magic bytes) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#14 — File Upload Bypass (PHP5 extension bypass)</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/file/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'shell.php5' (application/x-php) was accepted by the server. Purpose: PHP5 extension bypass.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/file/upload
+2. Use payload: Filename: shell.php5 | Content-Type: application/x-php
+3. Observe: File 'shell.php5' (application/x-php) was accepted by the server. Purpose: PHP5 extension bypass.
+4. Confirm the File Upload Bypass (PHP5 extension bypass) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#15 — File Upload Bypass (JSP web shell)</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/file/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'shell.jsp' (application/x-jsp) was accepted by the server. Purpose: JSP web shell.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/file/upload
+2. Use payload: Filename: shell.jsp | Content-Type: application/x-jsp
+3. Observe: File 'shell.jsp' (application/x-jsp) was accepted by the server. Purpose: JSP web shell.
+4. Confirm the File Upload Bypass (JSP web shell) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#16 — File Upload Bypass (ASP web shell)</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/file/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'shell.asp' (application/x-asp) was accepted by the server. Purpose: ASP web shell.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/file/upload
+2. Use payload: Filename: shell.asp | Content-Type: application/x-asp
+3. Observe: File 'shell.asp' (application/x-asp) was accepted by the server. Purpose: ASP web shell.
+4. Confirm the File Upload Bypass (ASP web shell) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#17 — File Upload Bypass (ASPX web shell)</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/file/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'shell.aspx' (application/x-aspx) was accepted by the server. Purpose: ASPX web shell.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/file/upload
+2. Use payload: Filename: shell.aspx | Content-Type: application/x-aspx
+3. Observe: File 'shell.aspx' (application/x-aspx) was accepted by the server. Purpose: ASPX web shell.
+4. Confirm the File Upload Bypass (ASPX web shell) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#18 — File Upload Bypass (PHP shell with PNG magic bytes and double extension)</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/file/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'shell.php.png' (image/png) was accepted by the server. Purpose: PHP shell with PNG magic bytes and double extension.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/file/upload
+2. Use payload: Filename: shell.php.png | Content-Type: image/png
+3. Observe: File 'shell.php.png' (image/png) was accepted by the server. Purpose: PHP shell with PNG magic bytes and double extension.
+4. Confirm the File Upload Bypass (PHP shell with PNG magic bytes and double extension) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#19 — File Upload Bypass (Null byte extension bypass)</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/file/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'shell.php%00.jpg' (image/jpeg) was accepted by the server. Purpose: Null byte extension bypass.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/file/upload
+2. Use payload: Filename: shell.php%00.jpg | Content-Type: image/jpeg
+3. Observe: File 'shell.php%00.jpg' (image/jpeg) was accepted by the server. Purpose: Null byte extension bypass.
+4. Confirm the File Upload Bypass (Null byte extension bypass) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#20 — File Upload Bypass (PHP web shell)</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/image/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'php_shell.php' (application/x-php) was accepted by the server. Purpose: PHP web shell.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/image/upload
+2. Use payload: Filename: php_shell.php | Content-Type: application/x-php
+3. Observe: File 'php_shell.php' (application/x-php) was accepted by the server. Purpose: PHP web shell.
+4. Confirm the File Upload Bypass (PHP web shell) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#21 — File Upload Bypass (PHP shell with JPEG magic bytes)</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/image/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'shell.php.jpg' (image/jpeg) was accepted by the server. Purpose: PHP shell with JPEG magic bytes.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/image/upload
+2. Use payload: Filename: shell.php.jpg | Content-Type: image/jpeg
+3. Observe: File 'shell.php.jpg' (image/jpeg) was accepted by the server. Purpose: PHP shell with JPEG magic bytes.
+4. Confirm the File Upload Bypass (PHP shell with JPEG magic bytes) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#22 — File Upload Bypass (PHP5 extension bypass)</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/image/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'shell.php5' (application/x-php) was accepted by the server. Purpose: PHP5 extension bypass.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/image/upload
+2. Use payload: Filename: shell.php5 | Content-Type: application/x-php
+3. Observe: File 'shell.php5' (application/x-php) was accepted by the server. Purpose: PHP5 extension bypass.
+4. Confirm the File Upload Bypass (PHP5 extension bypass) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#23 — File Upload Bypass (JSP web shell)</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/image/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'shell.jsp' (application/x-jsp) was accepted by the server. Purpose: JSP web shell.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/image/upload
+2. Use payload: Filename: shell.jsp | Content-Type: application/x-jsp
+3. Observe: File 'shell.jsp' (application/x-jsp) was accepted by the server. Purpose: JSP web shell.
+4. Confirm the File Upload Bypass (JSP web shell) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#24 — File Upload Bypass (ASP web shell)</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/image/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'shell.asp' (application/x-asp) was accepted by the server. Purpose: ASP web shell.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/image/upload
+2. Use payload: Filename: shell.asp | Content-Type: application/x-asp
+3. Observe: File 'shell.asp' (application/x-asp) was accepted by the server. Purpose: ASP web shell.
+4. Confirm the File Upload Bypass (ASP web shell) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#25 — File Upload Bypass (ASPX web shell)</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/image/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'shell.aspx' (application/x-aspx) was accepted by the server. Purpose: ASPX web shell.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/image/upload
+2. Use payload: Filename: shell.aspx | Content-Type: application/x-aspx
+3. Observe: File 'shell.aspx' (application/x-aspx) was accepted by the server. Purpose: ASPX web shell.
+4. Confirm the File Upload Bypass (ASPX web shell) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#26 — File Upload Bypass (PHP shell with PNG magic bytes and double extension)</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/image/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'shell.php.png' (image/png) was accepted by the server. Purpose: PHP shell with PNG magic bytes and double extension.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/image/upload
+2. Use payload: Filename: shell.php.png | Content-Type: image/png
+3. Observe: File 'shell.php.png' (image/png) was accepted by the server. Purpose: PHP shell with PNG magic bytes and double extension.
+4. Confirm the File Upload Bypass (PHP shell with PNG magic bytes and double extension) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#27 — File Upload Bypass (Null byte extension bypass)</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/image/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'shell.php%00.jpg' (image/jpeg) was accepted by the server. Purpose: Null byte extension bypass.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/image/upload
+2. Use payload: Filename: shell.php%00.jpg | Content-Type: image/jpeg
+3. Observe: File 'shell.php%00.jpg' (image/jpeg) was accepted by the server. Purpose: Null byte extension bypass.
+4. Confirm the File Upload Bypass (Null byte extension bypass) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#28 — CHAIN: XSS + Cookies Without HttpOnly = Session Hijacking</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>Multiple endpoints (see chain details)</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">XSS combined with cookies that lack HttpOnly flag. Session cookies can be stolen via document.cookie.
+
+ATTACK SCENARIO:
+1. Exploit XSS to run document.cookie
+2. Exfiltrate cookies to attacker server
+3. Use stolen session to access victim's account</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: Multiple endpoints (see chain details)
+3. Observe: XSS combined with cookies that lack HttpOnly flag. Session cookies can be stolen via document.cookie.
+
+ATTACK SCENARIO:
+1. Exploit XSS to run document.cookie
+2. Exfiltrate cookies to attacker server
+3
+4. Confirm the CHAIN: XSS + Cookies Without HttpOnly = Session Hijacking vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could execute malicious scripts in users' browsers, steal session tokens, and perform actions on behalf of victims.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Fix the individual vulnerabilities that enable this chain.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#29 — CHAIN: Exposed Git + Secrets in Code = Full Compromise</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>Multiple endpoints (see chain details)</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Exposed .git repository likely contains hardcoded credentials, API keys, and internal configuration in commit history.
+
+ATTACK SCENARIO:
+1. Download exposed .git directory
+2. Reconstruct full source code with git-dumper
+3. Search commit history for passwords, API keys, secrets
+4. Use discovered credentials to access internal systems</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: Multiple endpoints (see chain details)
+3. Observe: Exposed .git repository likely contains hardcoded credentials, API keys, and internal configuration in commit history.
+
+ATTACK SCENARIO:
+1. Download exposed .git directory
+2. Reconstruct full source c
+4. Confirm the CHAIN: Exposed Git + Secrets in Code = Full Compromise vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Fix the individual vulnerabilities that enable this chain.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Fix the individual vulnerabilities that enable this chain.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#30 — Hardcoded API Key in JavaScript</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>Found in: main.js</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">API Key: 0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: Found in: main.js
+2. Use payload: 0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+3. Observe: API Key: 0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+4. Confirm the Hardcoded API Key in JavaScript vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Remove hardcoded secrets from client-side JavaScript. Use environment variables server-side.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Remove hardcoded secrets from client-side JavaScript. Use environment variables server-side.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#31 — IDOR (API Object Access)</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.owasp-juice.shop/api/Products/1</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">API returns data for object ID 1 without authentication. Attacker can enumerate all objects.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.owasp-juice.shop/api/Products/1
+2. Use payload: GET https://demo.owasp-juice.shop/api/Products/1
+3. Observe: API returns data for object ID 1 without authentication. Attacker can enumerate all objects.
+4. Confirm the IDOR (API Object Access) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could access or modify other users' data by manipulating object references.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Implement authorization checks. Verify user owns the requested object.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#32 — IDOR (API Object Access)</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.owasp-juice.shop/api/Recycles/1</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">API returns data for object ID 1 without authentication. Attacker can enumerate all objects.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.owasp-juice.shop/api/Recycles/1
+2. Use payload: GET https://demo.owasp-juice.shop/api/Recycles/1
+3. Observe: API returns data for object ID 1 without authentication. Attacker can enumerate all objects.
+4. Confirm the IDOR (API Object Access) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could access or modify other users' data by manipulating object references.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Implement authorization checks. Verify user owns the requested object.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#33 — IDOR (API Object Access)</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.owasp-juice.shop/api/Deliverys/1</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">API returns data for object ID 1 without authentication. Attacker can enumerate all objects.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.owasp-juice.shop/api/Deliverys/1
+2. Use payload: GET https://demo.owasp-juice.shop/api/Deliverys/1
+3. Observe: API returns data for object ID 1 without authentication. Attacker can enumerate all objects.
+4. Confirm the IDOR (API Object Access) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could access or modify other users' data by manipulating object references.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Implement authorization checks. Verify user owns the requested object.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#34 — Exposed Git Repository</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.owasp-juice.shop/.git/config</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Git repository metadata exposed. Attacker can reconstruct source code.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.owasp-juice.shop/.git/config
+3. Observe: Git repository metadata exposed. Attacker can reconstruct source code.
+4. Confirm the Exposed Git Repository vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Block access to .git/ directory in web server config.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Block access to .git/ directory in web server config.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#35 — Exposed Git Repository</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.owasp-juice.shop/.git/HEAD</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Git repository metadata exposed. Attacker can reconstruct source code.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.owasp-juice.shop/.git/HEAD
+3. Observe: Git repository metadata exposed. Attacker can reconstruct source code.
+4. Confirm the Exposed Git Repository vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Block access to .git/ directory in web server config.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Block access to .git/ directory in web server config.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#36 — Debug Endpoint Exposed</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.owasp-juice.shop/debug/pprof</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Debug endpoint accessible. May reveal internal state, memory, goroutines.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.owasp-juice.shop/debug/pprof
+3. Observe: Debug endpoint accessible. May reveal internal state, memory, goroutines.
+4. Confirm the Debug Endpoint Exposed vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Disable debug endpoints in production.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Disable debug endpoints in production.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#37 — Debug Endpoint Exposed</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.owasp-juice.shop/debug/vars</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Debug endpoint accessible. May reveal internal state, memory, goroutines.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.owasp-juice.shop/debug/vars
+3. Observe: Debug endpoint accessible. May reveal internal state, memory, goroutines.
+4. Confirm the Debug Endpoint Exposed vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Disable debug endpoints in production.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Disable debug endpoints in production.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#38 — Debug Endpoint Exposed</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.owasp-juice.shop/_debug</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Debug endpoint accessible. May reveal internal state, memory, goroutines.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.owasp-juice.shop/_debug
+3. Observe: Debug endpoint accessible. May reveal internal state, memory, goroutines.
+4. Confirm the Debug Endpoint Exposed vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Disable debug endpoints in production.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Disable debug endpoints in production.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#39 — Debug Endpoint Exposed</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.owasp-juice.shop/debug</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Debug endpoint accessible. May reveal internal state, memory, goroutines.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.owasp-juice.shop/debug
+3. Observe: Debug endpoint accessible. May reveal internal state, memory, goroutines.
+4. Confirm the Debug Endpoint Exposed vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Disable debug endpoints in production.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Disable debug endpoints in production.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#40 — Spring Actuator Exposed</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.owasp-juice.shop/actuator</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Spring Boot Actuator endpoint exposed. May reveal env vars, health info.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.owasp-juice.shop/actuator
+3. Observe: Spring Boot Actuator endpoint exposed. May reveal env vars, health info.
+4. Confirm the Spring Actuator Exposed vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Restrict actuator endpoints. Use management.endpoints.web.exposure.exclude.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Restrict actuator endpoints. Use management.endpoints.web.exposure.exclude.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#41 — Spring Actuator Exposed</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.owasp-juice.shop/actuator/env</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Spring Boot Actuator endpoint exposed. May reveal env vars, health info.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.owasp-juice.shop/actuator/env
+3. Observe: Spring Boot Actuator endpoint exposed. May reveal env vars, health info.
+4. Confirm the Spring Actuator Exposed vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Restrict actuator endpoints. Use management.endpoints.web.exposure.exclude.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Restrict actuator endpoints. Use management.endpoints.web.exposure.exclude.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#42 — Debug Endpoint Exposed</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.owasp-juice.shop/__debug__</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Debug endpoint accessible. May reveal internal state, memory, goroutines.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.owasp-juice.shop/__debug__
+3. Observe: Debug endpoint accessible. May reveal internal state, memory, goroutines.
+4. Confirm the Debug Endpoint Exposed vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Disable debug endpoints in production.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Disable debug endpoints in production.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#43 — Spring Actuator Exposed</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.owasp-juice.shop/actuator/health</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Spring Boot Actuator endpoint exposed. May reveal env vars, health info.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.owasp-juice.shop/actuator/health
+3. Observe: Spring Boot Actuator endpoint exposed. May reveal env vars, health info.
+4. Confirm the Spring Actuator Exposed vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Restrict actuator endpoints. Use management.endpoints.web.exposure.exclude.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Restrict actuator endpoints. Use management.endpoints.web.exposure.exclude.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#44 — File Upload Bypass (PHP alternative extension)</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'shell.phtml' (application/x-php) was accepted by the server. Purpose: PHP alternative extension.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/upload
+2. Use payload: Filename: shell.phtml | Content-Type: application/x-php
+3. Observe: File 'shell.phtml' (application/x-php) was accepted by the server. Purpose: PHP alternative extension.
+4. Confirm the File Upload Bypass (PHP alternative extension) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#45 — File Upload Bypass (SVG with embedded JavaScript (XSS))</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'xss.svg' (image/svg+xml) was accepted by the server. Purpose: SVG with embedded JavaScript (XSS).</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/upload
+2. Use payload: Filename: xss.svg | Content-Type: image/svg+xml
+3. Observe: File 'xss.svg' (image/svg+xml) was accepted by the server. Purpose: SVG with embedded JavaScript (XSS).
+4. Confirm the File Upload Bypass (SVG with embedded JavaScript (XSS)) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could execute malicious scripts in users' browsers, steal session tokens, and perform actions on behalf of victims.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#46 — File Upload Bypass (HTML file (stored XSS))</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'xss.html' (text/html) was accepted by the server. Purpose: HTML file (stored XSS).</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/upload
+2. Use payload: Filename: xss.html | Content-Type: text/html
+3. Observe: File 'xss.html' (text/html) was accepted by the server. Purpose: HTML file (stored XSS).
+4. Confirm the File Upload Bypass (HTML file (stored XSS)) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could execute malicious scripts in users' browsers, steal session tokens, and perform actions on behalf of victims.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#47 — File Upload Bypass (PHP alternative extension)</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/file/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'shell.phtml' (application/x-php) was accepted by the server. Purpose: PHP alternative extension.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/file/upload
+2. Use payload: Filename: shell.phtml | Content-Type: application/x-php
+3. Observe: File 'shell.phtml' (application/x-php) was accepted by the server. Purpose: PHP alternative extension.
+4. Confirm the File Upload Bypass (PHP alternative extension) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#48 — File Upload Bypass (SVG with embedded JavaScript (XSS))</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/file/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'xss.svg' (image/svg+xml) was accepted by the server. Purpose: SVG with embedded JavaScript (XSS).</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/file/upload
+2. Use payload: Filename: xss.svg | Content-Type: image/svg+xml
+3. Observe: File 'xss.svg' (image/svg+xml) was accepted by the server. Purpose: SVG with embedded JavaScript (XSS).
+4. Confirm the File Upload Bypass (SVG with embedded JavaScript (XSS)) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could execute malicious scripts in users' browsers, steal session tokens, and perform actions on behalf of victims.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#49 — File Upload Bypass (HTML file (stored XSS))</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/file/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'xss.html' (text/html) was accepted by the server. Purpose: HTML file (stored XSS).</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/file/upload
+2. Use payload: Filename: xss.html | Content-Type: text/html
+3. Observe: File 'xss.html' (text/html) was accepted by the server. Purpose: HTML file (stored XSS).
+4. Confirm the File Upload Bypass (HTML file (stored XSS)) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could execute malicious scripts in users' browsers, steal session tokens, and perform actions on behalf of victims.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#50 — File Upload Bypass (PHP alternative extension)</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/image/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'shell.phtml' (application/x-php) was accepted by the server. Purpose: PHP alternative extension.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/image/upload
+2. Use payload: Filename: shell.phtml | Content-Type: application/x-php
+3. Observe: File 'shell.phtml' (application/x-php) was accepted by the server. Purpose: PHP alternative extension.
+4. Confirm the File Upload Bypass (PHP alternative extension) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#51 — File Upload Bypass (SVG with embedded JavaScript (XSS))</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/image/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'xss.svg' (image/svg+xml) was accepted by the server. Purpose: SVG with embedded JavaScript (XSS).</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/image/upload
+2. Use payload: Filename: xss.svg | Content-Type: image/svg+xml
+3. Observe: File 'xss.svg' (image/svg+xml) was accepted by the server. Purpose: SVG with embedded JavaScript (XSS).
+4. Confirm the File Upload Bypass (SVG with embedded JavaScript (XSS)) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could execute malicious scripts in users' browsers, steal session tokens, and perform actions on behalf of victims.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#52 — File Upload Bypass (HTML file (stored XSS))</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/image/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'xss.html' (text/html) was accepted by the server. Purpose: HTML file (stored XSS).</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/image/upload
+2. Use payload: Filename: xss.html | Content-Type: text/html
+3. Observe: File 'xss.html' (text/html) was accepted by the server. Purpose: HTML file (stored XSS).
+4. Confirm the File Upload Bypass (HTML file (stored XSS)) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could execute malicious scripts in users' browsers, steal session tokens, and perform actions on behalf of victims.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#53 — CHAIN: IDOR + No Rate Limiting = Mass Data Scraping</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>Multiple endpoints (see chain details)</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">IDOR vulnerability with no rate limiting. Attacker can enumerate all user IDs and scrape all user data at scale.
+
+ATTACK SCENARIO:
+1. Discover IDOR on user profile endpoint
+2. No rate limiting allows rapid enumeration
+3. Script iterates through all user IDs
+4. Extract all users' personal data</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: Multiple endpoints (see chain details)
+3. Observe: IDOR vulnerability with no rate limiting. Attacker can enumerate all user IDs and scrape all user data at scale.
+
+ATTACK SCENARIO:
+1. Discover IDOR on user profile endpoint
+2. No rate limiting allows 
+4. Confirm the CHAIN: IDOR + No Rate Limiting = Mass Data Scraping vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could access or modify other users' data by manipulating object references.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Fix the individual vulnerabilities that enable this chain.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#54 — Missing Rate Limiting</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.owasp-juice.shop/login</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">No rate limiting after 12 rapid login attempts. Brute force possible.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.owasp-juice.shop/login
+2. Use payload: 12 POST requests with wrong credentials
+3. Observe: No rate limiting after 12 rapid login attempts. Brute force possible.
+4. Confirm the Missing Rate Limiting vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Implement rate limiting (e.g., 5 attempts per minute). Add CAPTCHA after failed attempts. Use account lockout.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Implement rate limiting (e.g., 5 attempts per minute). Add CAPTCHA after failed attempts. Use account lockout.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#55 — Missing Rate Limiting</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.owasp-juice.shop/api/login</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">No rate limiting after 12 rapid login attempts. Brute force possible.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.owasp-juice.shop/api/login
+2. Use payload: 12 POST requests with wrong credentials
+3. Observe: No rate limiting after 12 rapid login attempts. Brute force possible.
+4. Confirm the Missing Rate Limiting vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Implement rate limiting (e.g., 5 attempts per minute). Add CAPTCHA after failed attempts. Use account lockout.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Implement rate limiting (e.g., 5 attempts per minute). Add CAPTCHA after failed attempts. Use account lockout.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#56 — Missing Rate Limiting</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.owasp-juice.shop/signin</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">No rate limiting after 12 rapid login attempts. Brute force possible.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.owasp-juice.shop/signin
+2. Use payload: 12 POST requests with wrong credentials
+3. Observe: No rate limiting after 12 rapid login attempts. Brute force possible.
+4. Confirm the Missing Rate Limiting vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Implement rate limiting (e.g., 5 attempts per minute). Add CAPTCHA after failed attempts. Use account lockout.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Implement rate limiting (e.g., 5 attempts per minute). Add CAPTCHA after failed attempts. Use account lockout.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#57 — JWT Missing Expiration</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>body:POST https://demo.owasp-juice.shop/rest/user/login</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">JWT has no 'exp' (expiration) claim. Token never expires. If stolen, it's valid forever.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: body:https://demo.owasp-juice.shop/rest/user/login
+2. Use payload: eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJzdGF0dXMiOiJzdWNjZXN...
+3. Observe: JWT has no 'exp' (expiration) claim. Token never expires. If stolen, it's valid forever.
+4. Confirm the JWT Missing Expiration vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could forge authentication tokens and gain unauthorized access to user accounts.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Always set an expiration time (exp) on JWTs. Use short-lived tokens with refresh mechanism.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#58 — File Upload Bypass (PHAR extension bypass)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'shell.phar' (application/x-php) was accepted by the server. Purpose: PHAR extension bypass.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/upload
+2. Use payload: Filename: shell.phar | Content-Type: application/x-php
+3. Observe: File 'shell.phar' (application/x-php) was accepted by the server. Purpose: PHAR extension bypass.
+4. Confirm the File Upload Bypass (PHAR extension bypass) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#59 — File Upload Bypass (Path traversal in filename)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File '../../etc/passwd' (text/plain) was accepted by the server. Purpose: Path traversal in filename. Uploaded to: https://www.youtube.com/watch?v=9PnbKL3wuH4</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/upload
+2. Use payload: Filename: ../../etc/passwd | Content-Type: text/plain
+3. Observe: File '../../etc/passwd' (text/plain) was accepted by the server. Purpose: Path traversal in filename. Uploaded to: https://www.youtube.com/watch?v=9PnbKL3wuH4
+4. Confirm the File Upload Bypass (Path traversal in filename) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#60 — File Upload Bypass (.htaccess override (make .txt files execute as PHP))</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File '.htaccess' (text/plain) was accepted by the server. Purpose: .htaccess override (make .txt files execute as PHP). Uploaded to: https://www.youtube.com/watch?v=9PnbKL3wuH4</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/upload
+2. Use payload: Filename: .htaccess | Content-Type: text/plain
+3. Observe: File '.htaccess' (text/plain) was accepted by the server. Purpose: .htaccess override (make .txt files execute as PHP). Uploaded to: https://www.youtube.com/watch?v=9PnbKL3wuH4
+4. Confirm the File Upload Bypass (.htaccess override (make .txt files execute as PHP)) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#61 — File Upload Bypass (PHAR extension bypass)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/file/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'shell.phar' (application/x-php) was accepted by the server. Purpose: PHAR extension bypass.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/file/upload
+2. Use payload: Filename: shell.phar | Content-Type: application/x-php
+3. Observe: File 'shell.phar' (application/x-php) was accepted by the server. Purpose: PHAR extension bypass.
+4. Confirm the File Upload Bypass (PHAR extension bypass) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#62 — File Upload Bypass (Path traversal in filename)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/file/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File '../../etc/passwd' (text/plain) was accepted by the server. Purpose: Path traversal in filename. Uploaded to: https://www.youtube.com/watch?v=9PnbKL3wuH4</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/file/upload
+2. Use payload: Filename: ../../etc/passwd | Content-Type: text/plain
+3. Observe: File '../../etc/passwd' (text/plain) was accepted by the server. Purpose: Path traversal in filename. Uploaded to: https://www.youtube.com/watch?v=9PnbKL3wuH4
+4. Confirm the File Upload Bypass (Path traversal in filename) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#63 — File Upload Bypass (.htaccess override (make .txt files execute as PHP))</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/file/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File '.htaccess' (text/plain) was accepted by the server. Purpose: .htaccess override (make .txt files execute as PHP). Uploaded to: https://www.youtube.com/watch?v=9PnbKL3wuH4</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/file/upload
+2. Use payload: Filename: .htaccess | Content-Type: text/plain
+3. Observe: File '.htaccess' (text/plain) was accepted by the server. Purpose: .htaccess override (make .txt files execute as PHP). Uploaded to: https://www.youtube.com/watch?v=9PnbKL3wuH4
+4. Confirm the File Upload Bypass (.htaccess override (make .txt files execute as PHP)) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#64 — File Upload Bypass (PHAR extension bypass)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/image/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File 'shell.phar' (application/x-php) was accepted by the server. Purpose: PHAR extension bypass.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/image/upload
+2. Use payload: Filename: shell.phar | Content-Type: application/x-php
+3. Observe: File 'shell.phar' (application/x-php) was accepted by the server. Purpose: PHAR extension bypass.
+4. Confirm the File Upload Bypass (PHAR extension bypass) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#65 — File Upload Bypass (Path traversal in filename)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/image/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File '../../etc/passwd' (text/plain) was accepted by the server. Purpose: Path traversal in filename. Uploaded to: https://www.youtube.com/watch?v=9PnbKL3wuH4</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/image/upload
+2. Use payload: Filename: ../../etc/passwd | Content-Type: text/plain
+3. Observe: File '../../etc/passwd' (text/plain) was accepted by the server. Purpose: Path traversal in filename. Uploaded to: https://www.youtube.com/watch?v=9PnbKL3wuH4
+4. Confirm the File Upload Bypass (Path traversal in filename) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#66 — File Upload Bypass (.htaccess override (make .txt files execute as PHP))</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.owasp-juice.shop/image/upload</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">File '.htaccess' (text/plain) was accepted by the server. Purpose: .htaccess override (make .txt files execute as PHP). Uploaded to: https://www.youtube.com/watch?v=9PnbKL3wuH4</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.owasp-juice.shop/image/upload
+2. Use payload: Filename: .htaccess | Content-Type: text/plain
+3. Observe: File '.htaccess' (text/plain) was accepted by the server. Purpose: .htaccess override (make .txt files execute as PHP). Uploaded to: https://www.youtube.com/watch?v=9PnbKL3wuH4
+4. Confirm the File Upload Bypass (.htaccess override (make .txt files execute as PHP)) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could upload malicious files and achieve remote code execution on the server.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Whitelist allowed extensions. Validate file content (magic bytes). Store uploads outside webroot. Rename uploaded files. Strip metadata.</p>
+        </div>
+    </div>
+
+</div>
+
+<div class="footer">
+    <p>Security Report | demo.owasp-juice.shop | April 16, 2026</p>
+</div>
+
+</body>
+</html>

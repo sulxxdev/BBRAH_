@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Security Report - oauth.semrush.com</title>
+<style>
+@page { size: A4; margin: 20mm; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, sans-serif; color: #111; background: #fff; line-height: 1.7; font-size: 13px; }
+h1 { font-size: 24px; margin-bottom: 5px; }
+h2 { font-size: 16px; margin: 25px 0 10px; border-bottom: 2px solid #111; padding-bottom: 5px; }
+h3 { font-size: 14px; margin: 15px 0 5px; }
+.header { padding: 30px 40px; border-bottom: 3px solid #111; }
+.header p { color: #555; margin-top: 5px; }
+.section { padding: 20px 40px; }
+.finding { border: 1px solid #ccc; border-radius: 5px; margin: 20px 0; padding: 20px; page-break-inside: avoid; }
+.finding h3 { margin-top: 0; }
+.sev { display: inline-block; padding: 2px 10px; border-radius: 3px; font-weight: bold; font-size: 12px; color: #fff; margin-bottom: 12px; }
+.sev-critical { background: #cc0000; }
+.sev-high { background: #e65c00; }
+.sev-medium { background: #cc8800; }
+.label { font-weight: bold; font-size: 11px; color: #555; text-transform: uppercase; margin-top: 12px; }
+.value { margin-top: 3px; }
+code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-size: 12px; font-family: monospace; }
+pre { background: #f4f4f4; padding: 12px; border-radius: 5px; font-size: 11px; overflow-x: auto; margin-top: 5px; white-space: pre-wrap; }
+.impact { background: #fff8f0; border-left: 3px solid #e65c00; padding: 10px 15px; margin: 10px 0; }
+.fix { background: #f0fff0; border-left: 3px solid #007700; padding: 10px 15px; margin: 10px 0; }
+table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+th { background: #111; color: #fff; padding: 8px 10px; text-align: left; font-size: 12px; }
+td { padding: 7px 10px; border-bottom: 1px solid #ddd; font-size: 12px; }
+.footer { text-align: center; padding: 20px; color: #999; font-size: 11px; border-top: 1px solid #ddd; margin-top: 30px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Security Vulnerability Report</h1>
+    <p><strong>Target:</strong> oauth.semrush.com</p>
+    <p><strong>Date:</strong> April 15, 2026</p>
+    <p><strong>Researcher:</strong> Yoosuf (yxosuf@gmail.com)</p>
+    <p><strong>Total Findings:</strong> 24 (20 Critical, 2 High, 2 Medium)</p>
+</div>
+
+<div class="section">
+    <h2>Summary</h2>
+    <table>
+        <tr><th>Severity</th><th>Count</th></tr>
+        <tr><td>Critical</td><td>20</td></tr>
+        <tr><td>High</td><td>2</td></tr>
+        <tr><td>Medium</td><td>2</td></tr>
+    </table>
+</div>
+
+<div class="section">
+    <h2>Findings</h2>
+
+    <div class="finding">
+        <h3>#1 — Server-Side Template Injection</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://oauth.semrush.com/signup/?trial=</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Template expression '${7*7}' evaluated to '49'. Possible engines: Freemarker, Mako, EL. RCE likely possible.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://oauth.semrush.com/signup/?trial=
+2. Use payload: ${7*7}
+3. Observe: Template expression '${7*7}' evaluated to '49'. Possible engines: Freemarker, Mako, EL. RCE likely possible.
+4. Confirm the Server-Side Template Injection vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'trial'.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'trial'.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#2 — Server-Side Template Injection</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://oauth.semrush.com/signup/?custom=</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Template expression '{7*7}' evaluated to '49'. Possible engines: Smarty. RCE likely possible.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://oauth.semrush.com/signup/?custom=
+3. Observe: Template expression '{7*7}' evaluated to '49'. Possible engines: Smarty. RCE likely possible.
+4. Confirm the Server-Side Template Injection vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'custom'.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'custom'.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#3 — Server-Side Template Injection</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://oauth.semrush.com/signup/?redirect_to=</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Template expression '{{7*7}}' evaluated to '49'. Possible engines: Jinja2, Twig, Pebble, Handlebars. RCE likely possible.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://oauth.semrush.com/signup/?redirect_to=
+2. Use payload: {{7*7}}
+3. Observe: Template expression '{{7*7}}' evaluated to '49'. Possible engines: Jinja2, Twig, Pebble, Handlebars. RCE likely possible.
+4. Confirm the Server-Side Template Injection vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'redirect_to'.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'redirect_to'.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#4 — Server-Side Template Injection</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://oauth.semrush.com/signup/?src=</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Template expression '<%= 7*7 %>' evaluated to '49'. Possible engines: ERB, JSP. RCE likely possible.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://oauth.semrush.com/signup/?src=
+2. Use payload: <%= 7*7 %>
+3. Observe: Template expression '<%= 7*7 %>' evaluated to '49'. Possible engines: ERB, JSP. RCE likely possible.
+4. Confirm the Server-Side Template Injection vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'src'.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'src'.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#5 — Server-Side Template Injection</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://oauth.semrush.com/login/?src=</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Template expression '#{7*7}' evaluated to '49'. Possible engines: Ruby ERB, Thymeleaf. RCE likely possible.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://oauth.semrush.com/login/?src=
+2. Use payload: #{7*7}
+3. Observe: Template expression '#{7*7}' evaluated to '49'. Possible engines: Ruby ERB, Thymeleaf. RCE likely possible.
+4. Confirm the Server-Side Template Injection vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'src'.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'src'.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#6 — Server-Side Template Injection</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://oauth.semrush.com/one/?utm_source=</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Template expression '<%= 7*7 %>' evaluated to '49'. Possible engines: ERB, JSP. RCE likely possible.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://oauth.semrush.com/one/?utm_source=
+2. Use payload: <%= 7*7 %>
+3. Observe: Template expression '<%= 7*7 %>' evaluated to '49'. Possible engines: ERB, JSP. RCE likely possible.
+4. Confirm the Server-Side Template Injection vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'utm_source'.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'utm_source'.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#7 — Server-Side Template Injection</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://oauth.semrush.com/one/?utm_medium=</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Template expression '{{7*7}}' evaluated to '49'. Possible engines: Jinja2, Twig, Pebble, Handlebars. RCE likely possible.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://oauth.semrush.com/one/?utm_medium=
+2. Use payload: {{7*7}}
+3. Observe: Template expression '{{7*7}}' evaluated to '49'. Possible engines: Jinja2, Twig, Pebble, Handlebars. RCE likely possible.
+4. Confirm the Server-Side Template Injection vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'utm_medium'.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'utm_medium'.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#8 — Server-Side Template Injection</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://oauth.semrush.com/enterprise/seo/?utm_source=</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Template expression '{{7*7}}' evaluated to '49'. Possible engines: Jinja2, Twig, Pebble, Handlebars. RCE likely possible.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://oauth.semrush.com/enterprise/seo/?utm_source=
+2. Use payload: {{7*7}}
+3. Observe: Template expression '{{7*7}}' evaluated to '49'. Possible engines: Jinja2, Twig, Pebble, Handlebars. RCE likely possible.
+4. Confirm the Server-Side Template Injection vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'utm_source'.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'utm_source'.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#9 — Server-Side Template Injection</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://oauth.semrush.com/signup/?amp;custom=</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Template expression '{{7*7}}' evaluated to '49'. Possible engines: Jinja2, Twig, Pebble, Handlebars. RCE likely possible.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://oauth.semrush.com/signup/?amp;custom=
+2. Use payload: {{7*7}}
+3. Observe: Template expression '{{7*7}}' evaluated to '49'. Possible engines: Jinja2, Twig, Pebble, Handlebars. RCE likely possible.
+4. Confirm the Server-Side Template Injection vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'amp;custom'.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'amp;custom'.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#10 — Server-Side Template Injection</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://oauth.semrush.com/enterprise/seo/?utm_medium=</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Template expression '${7*7}' evaluated to '49'. Possible engines: Freemarker, Mako, EL. RCE likely possible.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://oauth.semrush.com/enterprise/seo/?utm_medium=
+2. Use payload: ${7*7}
+3. Observe: Template expression '${7*7}' evaluated to '49'. Possible engines: Freemarker, Mako, EL. RCE likely possible.
+4. Confirm the Server-Side Template Injection vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'utm_medium'.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'utm_medium'.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#11 — Server-Side Template Injection</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://oauth.semrush.com/signup/?amp;trial=</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Template expression '${7*7}' evaluated to '49'. Possible engines: Freemarker, Mako, EL. RCE likely possible.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://oauth.semrush.com/signup/?amp;trial=
+2. Use payload: ${7*7}
+3. Observe: Template expression '${7*7}' evaluated to '49'. Possible engines: Freemarker, Mako, EL. RCE likely possible.
+4. Confirm the Server-Side Template Injection vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'amp;trial'.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'amp;trial'.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#12 — Server-Side Template Injection</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://oauth.semrush.com/signup/?amp;redirect_to=</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Template expression '{7*7}' evaluated to '49'. Possible engines: Smarty. RCE likely possible.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://oauth.semrush.com/signup/?amp;redirect_to=
+3. Observe: Template expression '{7*7}' evaluated to '49'. Possible engines: Smarty. RCE likely possible.
+4. Confirm the Server-Side Template Injection vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'amp;redirect_to'.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'amp;redirect_to'.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#13 — Server-Side Template Injection</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://oauth.semrush.com/signup/?amp;toolkit=</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Template expression '<%= 7*7 %>' evaluated to '49'. Possible engines: ERB, JSP. RCE likely possible.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://oauth.semrush.com/signup/?amp;toolkit=
+2. Use payload: <%= 7*7 %>
+3. Observe: Template expression '<%= 7*7 %>' evaluated to '49'. Possible engines: ERB, JSP. RCE likely possible.
+4. Confirm the Server-Side Template Injection vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'amp;toolkit'.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'amp;toolkit'.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#14 — Server-Side Template Injection</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://oauth.semrush.com/signup/?amp;tk=</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Template expression '{7*7}' evaluated to '49'. Possible engines: Smarty. RCE likely possible.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://oauth.semrush.com/signup/?amp;tk=
+3. Observe: Template expression '{7*7}' evaluated to '49'. Possible engines: Smarty. RCE likely possible.
+4. Confirm the Server-Side Template Injection vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'amp;tk'.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'amp;tk'.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#15 — Server-Side Template Injection</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://oauth.semrush.com/lp/affiliate-program/en/?utm_source=</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Template expression '${7*7}' evaluated to '49'. Possible engines: Freemarker, Mako, EL. RCE likely possible.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://oauth.semrush.com/lp/affiliate-program/en/?utm_source=
+2. Use payload: ${7*7}
+3. Observe: Template expression '${7*7}' evaluated to '49'. Possible engines: Freemarker, Mako, EL. RCE likely possible.
+4. Confirm the Server-Side Template Injection vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'utm_source'.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'utm_source'.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#16 — Server-Side Template Injection</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://oauth.semrush.com/lp/affiliate-program/en/?amp;utm_medium=</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Template expression '{{7*7}}' evaluated to '49'. Possible engines: Jinja2, Twig, Pebble, Handlebars. RCE likely possible.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://oauth.semrush.com/lp/affiliate-program/en/?amp;utm_medium=
+2. Use payload: {{7*7}}
+3. Observe: Template expression '{{7*7}}' evaluated to '49'. Possible engines: Jinja2, Twig, Pebble, Handlebars. RCE likely possible.
+4. Confirm the Server-Side Template Injection vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'amp;utm_medium'.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'amp;utm_medium'.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#17 — Server-Side Template Injection</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://oauth.semrush.com/lp/insights/en/?utm_source=</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Template expression '{{7*7}}' evaluated to '49'. Possible engines: Jinja2, Twig, Pebble, Handlebars. RCE likely possible.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://oauth.semrush.com/lp/insights/en/?utm_source=
+2. Use payload: {{7*7}}
+3. Observe: Template expression '{{7*7}}' evaluated to '49'. Possible engines: Jinja2, Twig, Pebble, Handlebars. RCE likely possible.
+4. Confirm the Server-Side Template Injection vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'utm_source'.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'utm_source'.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#18 — Server-Side Template Injection</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://oauth.semrush.com/lp/insights/en/?amp;utm_medium=</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Template expression '{{7*7}}' evaluated to '49'. Possible engines: Jinja2, Twig, Pebble, Handlebars. RCE likely possible.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://oauth.semrush.com/lp/insights/en/?amp;utm_medium=
+2. Use payload: {{7*7}}
+3. Observe: Template expression '{{7*7}}' evaluated to '49'. Possible engines: Jinja2, Twig, Pebble, Handlebars. RCE likely possible.
+4. Confirm the Server-Side Template Injection vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'amp;utm_medium'.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'amp;utm_medium'.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#19 — Server-Side Template Injection</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://oauth.semrush.com/lp/mfour/en/?utm_source=</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Template expression '{{7*7}}' evaluated to '49'. Possible engines: Jinja2, Twig, Pebble, Handlebars. RCE likely possible.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://oauth.semrush.com/lp/mfour/en/?utm_source=
+2. Use payload: {{7*7}}
+3. Observe: Template expression '{{7*7}}' evaluated to '49'. Possible engines: Jinja2, Twig, Pebble, Handlebars. RCE likely possible.
+4. Confirm the Server-Side Template Injection vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'utm_source'.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'utm_source'.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#20 — Server-Side Template Injection</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://oauth.semrush.com/lp/mfour/en/?amp;utm_medium=</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Template expression '${7*7}' evaluated to '49'. Possible engines: Freemarker, Mako, EL. RCE likely possible.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://oauth.semrush.com/lp/mfour/en/?amp;utm_medium=
+2. Use payload: ${7*7}
+3. Observe: Template expression '${7*7}' evaluated to '49'. Possible engines: Freemarker, Mako, EL. RCE likely possible.
+4. Confirm the Server-Side Template Injection vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'amp;utm_medium'.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Never pass user input into template engines. Use sandboxed/logic-less templates. Param: 'amp;utm_medium'.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#21 — Hardcoded API Key in JS</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>ajst.js</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">API Key: 1871c0b9cabf73748a4883849f5df640d6c38b1b</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: ajst.js
+2. Use payload: 1871c0b9cabf73748a4883849f5df640d6c38b1b
+3. Observe: API Key: 1871c0b9cabf73748a4883849f5df640d6c38b1b
+4. Confirm the Hardcoded API Key in JS vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Remove hardcoded secrets from JS</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Remove hardcoded secrets from JS</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#22 — OAuth Open Redirect</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://oauth.semrush.com/oauth2/authorize</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">OAuth endpoint redirects to attacker-controlled URL. Location header: https://oauth.semrush.com/auth/login?client_id=test&redirect_uri=https%3A%2F%2Fevil.com&response_type=code</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://oauth.semrush.com/oauth2/authorize
+2. Use payload: redirect_uri=https://evil.com
+3. Observe: OAuth endpoint redirects to attacker-controlled URL. Location header: https://oauth.semrush.com/auth/login?client_id=test&redirect_uri=https%3A%2F%2Fevil.com&response_type=code
+4. Confirm the OAuth Open Redirect vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Strictly validate redirect_uri against registered values. Use exact string matching.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Strictly validate redirect_uri against registered values. Use exact string matching.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#23 — JWT Missing Expiration</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>cookie:https://oauth.semrush.com</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">JWT has no 'exp' (expiration) claim. Token never expires. If stolen, it's valid forever.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: cookie:https://oauth.semrush.com
+2. Use payload: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJiYTFmYmU1ZWF...
+3. Observe: JWT has no 'exp' (expiration) claim. Token never expires. If stolen, it's valid forever.
+4. Confirm the JWT Missing Expiration vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker could forge authentication tokens and gain unauthorized access to user accounts.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Always set an expiration time (exp) on JWTs. Use short-lived tokens with refresh mechanism.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#24 — Client-Side Prototype Pollution Vector</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://oauth.semrush.com/static/js/lib/jquery-3.7.1.min.js</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">JavaScript uses vulnerable pattern: lodash _.set() with user input. May allow prototype pollution via URL params or JSON input.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://oauth.semrush.com/static/js/lib/jquery-3.7.1.min.js
+2. Use payload: Pattern: _\.set\s*\(
+3. Observe: JavaScript uses vulnerable pattern: lodash _.set() with user input. May allow prototype pollution via URL params or JSON input.
+4. Confirm the Client-Side Prototype Pollution Vector vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>Replace lodash _.set() with user input with safe alternatives. Use Object.create(null) for data objects.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Replace lodash _.set() with user input with safe alternatives. Use Object.create(null) for data objects.</p>
+        </div>
+    </div>
+
+</div>
+
+<div class="footer">
+    <p>Security Report | oauth.semrush.com | April 15, 2026</p>
+</div>
+
+</body>
+</html>

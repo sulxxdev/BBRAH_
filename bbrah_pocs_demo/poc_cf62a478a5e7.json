@@ -1,0 +1,11 @@
+{
+  "poc_id": "poc_cf62a478a5e7",
+  "title": "SQL Injection in Login Form",
+  "severity": "high",
+  "cve_id": null,
+  "cwe_id": "CWE-89",
+  "vulnerability_class": "sqli",
+  "target_url": "https://example.com/login",
+  "validated": false,
+  "validation_status": "pending"
+}

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bug Hunt Report -- {{ domain }}</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0a0f;
+    color: #c0c0c0;
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Scanline overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 255, 65, 0.015) 2px,
+      rgba(0, 255, 65, 0.015) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 30px 20px; }
+
+  /* Header */
+  .header {
+    border: 1px solid #ff0040;
+    background: linear-gradient(135deg, #0d0d15 0%, #1a0a10 100%);
+    padding: 30px;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #ff0040, #ff4060, #ff0040);
+    animation: pulse-line 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-line {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  .header h1 {
+    font-family: 'JetBrains Mono', monospace;
+    color: #ff0040;
+    font-size: 1.8em;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .header .subtitle {
+    color: #666;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85em;
+    margin-top: 5px;
+  }
+
+  .header .target {
+    color: #00ff41;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.3em;
+    margin-top: 15px;
+  }
+
+  /* Stats grid */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+  }
+
+  .stat-card {
+    background: #111118;
+    border: 1px solid #222;
+    padding: 20px;
+    text-align: center;
+    transition: border-color 0.3s;
+  }
+
+  .stat-card:hover { border-color: #ff0040; }
+
+  .stat-card .number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 2em;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .stat-card .label {
+    color: #666;
+    font-size: 0.8em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 5px;
+  }
+
+  .stat-card.critical .number { color: #ff0040; }
+  .stat-card.high .number { color: #ff4444; }
+  .stat-card.medium .number { color: #ffaa00; }
+  .stat-card.low .number { color: #888; }
+  .stat-card.info .number { color: #00ff41; }
+
+  /* Severity badges */
+  .severity {
+    display: inline-block;
+    padding: 3px 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75em;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .severity.critical { background: #ff0040; color: #fff; }
+  .severity.high { background: #ff4444; color: #fff; }
+  .severity.medium { background: #ffaa00; color: #000; }
+  .severity.low { background: #333; color: #aaa; }
+
+  /* Section */
+  .section {
+    margin-bottom: 30px;
+  }
+
+  .section h2 {
+    font-family: 'JetBrains Mono', monospace;
+    color: #ff0040;
+    font-size: 1.1em;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #222;
+    margin-bottom: 15px;
+  }
+
+  /* Finding card */
+  .finding {
+    background: #111118;
+    border: 1px solid #222;
+    margin-bottom: 15px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .finding:hover { border-color: #ff0040; }
+
+  .finding.critical-border { border-left: 4px solid #ff0040; }
+  .finding.high-border { border-left: 4px solid #ff4444; }
+  .finding.medium-border { border-left: 4px solid #ffaa00; }
+  .finding.low-border { border-left: 4px solid #444; }
+
+  .finding-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: rgba(255, 0, 64, 0.03);
+    border-bottom: 1px solid #1a1a22;
+  }
+
+  .finding-title {
+    font-family: 'JetBrains Mono', monospace;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1em;
+  }
+
+  .finding-body { padding: 20px; }
+
+  .finding-field {
+    margin-bottom: 12px;
+  }
+
+  .finding-field .field-label {
+    color: #ff0040;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .finding-field .field-value {
+    color: #ddd;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9em;
+    word-break: break-all;
+  }
+
+  .finding-field .field-value.code {
+    background: #0a0a10;
+    padding: 8px 12px;
+    border: 1px solid #222;
+    color: #00ff41;
+    overflow-x: auto;
+  }
+
+  .finding-field .field-value.fix {
+    color: #00ff41;
+    border-left: 3px solid #00ff41;
+    padding-left: 12px;
+  }
+
+  /* Insights */
+  .insight {
+    background: #111118;
+    border-left: 3px solid #ffaa00;
+    padding: 10px 15px;
+    margin-bottom: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85em;
+    color: #ffaa00;
+  }
+
+  /* Recon table */
+  .recon-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85em;
+  }
+
+  .recon-table th {
+    text-align: left;
+    color: #ff0040;
+    padding: 8px 12px;
+    border-bottom: 1px solid #333;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.8em;
+  }
+
+  .recon-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #1a1a22;
+    color: #aaa;
+  }
+
+  .recon-table tr:hover td { background: rgba(255, 0, 64, 0.03); }
+
+  /* WAF badge */
+  .waf-badge {
+    display: inline-block;
+    background: #ff004020;
+    border: 1px solid #ff0040;
+    color: #ff4060;
+    padding: 5px 15px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85em;
+    margin-top: 10px;
+  }
+
+  .waf-badge.none {
+    background: #00ff4110;
+    border-color: #00ff41;
+    color: #00ff41;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    color: #333;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75em;
+    padding: 30px 0;
+    border-top: 1px solid #111;
+    margin-top: 40px;
+  }
+
+  .footer span { color: #ff0040; }
+
+  /* Chain badge */
+  .chain-badge {
+    display: inline-block;
+    background: #ff004020;
+    color: #ff4060;
+    padding: 2px 8px;
+    font-size: 0.7em;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 1px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.2em; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>// BUG HUNT REPORT</h1>
+    <div class="subtitle">Intelligent Vulnerability Scanner v1.0</div>
+    <div class="target">TARGET: {{ domain }}</div>
+    <div style="color: #444; font-family: 'JetBrains Mono', monospace; font-size: 0.8em; margin-top: 10px;">
+      {{ timestamp }} | {{ total_requests }} requests | {{ scan_time }}
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat-card critical">
+      <div class="number">{{ critical_count }}</div>
+      <div class="label">Critical</div>
+    </div>
+    <div class="stat-card high">
+      <div class="number">{{ high_count }}</div>
+      <div class="label">High</div>
+    </div>
+    <div class="stat-card medium">
+      <div class="number">{{ medium_count }}</div>
+      <div class="label">Medium</div>
+    </div>
+    <div class="stat-card low">
+      <div class="number">{{ low_count }}</div>
+      <div class="label">Low</div>
+    </div>
+    <div class="stat-card info">
+      <div class="number">{{ endpoints_count }}</div>
+      <div class="label">Endpoints</div>
+    </div>
+    <div class="stat-card info">
+      <div class="number">{{ params_count }}</div>
+      <div class="label">Parameters</div>
+    </div>
+  </div>
+
+  <!-- WAF Detection -->
+  <div class="section">
+    <h2>// Reconnaissance</h2>
+    <table class="recon-table">
+      <tr><th>Metric</th><th>Value</th></tr>
+      <tr><td>Endpoints Discovered</td><td>{{ endpoints_count }}</td></tr>
+      <tr><td>Parameters Found</td><td>{{ params_count }}</td></tr>
+      <tr><td>JS Files Analyzed</td><td>{{ js_count }}</td></tr>
+      <tr><td>API Endpoints</td><td>{{ api_count }}</td></tr>
+      <tr><td>Reflected Parameters</td><td>{{ reflected_count }}</td></tr>
+      <tr><td>Total Requests</td><td>{{ total_requests }}</td></tr>
+    </table>
+    {% if waf and waf != "None detected" %}
+    <div class="waf-badge">WAF DETECTED: {{ waf }}</div>
+    {% else %}
+    <div class="waf-badge none">NO WAF DETECTED</div>
+    {% endif %}
+
+    {% if headers %}
+    <div style="margin-top: 15px;">
+      <table class="recon-table">
+        <tr><th>Header</th><th>Value</th></tr>
+        {% for h, v in headers.items() %}
+        <tr><td>{{ h }}</td><td>{{ v }}</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Agent Insights -->
+  {% if insights %}
+  <div class="section">
+    <h2>// Agent Insights</h2>
+    {% for insight in insights %}
+    <div class="insight">{{ insight }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- Findings -->
+  {% if findings %}
+  <div class="section">
+    <h2>// Vulnerability Findings ({{ findings|length }})</h2>
+
+    {% for f in findings %}
+    <div class="finding {{ f.severity }}-border">
+      <div class="finding-header">
+        <div class="finding-title">
+          #{{ loop.index }} {{ f.type }}
+          {% if "CHAIN" in f.evidence %}<span class="chain-badge">CHAINED</span>{% endif %}
+        </div>
+        <span class="severity {{ f.severity }}">{{ f.severity }}</span>
+      </div>
+      <div class="finding-body">
+        <div class="finding-field">
+          <div class="field-label">Location</div>
+          <div class="field-value code">{{ f.location }}</div>
+        </div>
+        <div class="finding-field">
+          <div class="field-label">Evidence</div>
+          <div class="field-value">{{ f.evidence }}</div>
+        </div>
+        {% if f.payload %}
+        <div class="finding-field">
+          <div class="field-label">Payload</div>
+          <div class="field-value code">{{ f.payload }}</div>
+        </div>
+        {% endif %}
+        {% if f.remediation %}
+        <div class="finding-field">
+          <div class="field-label">Remediation</div>
+          <div class="field-value fix">{{ f.remediation }}</div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="section">
+    <h2>// Findings</h2>
+    <div class="insight" style="border-color: #00ff41; color: #00ff41;">No vulnerabilities found. Target appears well-hardened.</div>
+  </div>
+  {% endif %}
+
+  <!-- WAF Bypasses -->
+  {% if waf_bypasses %}
+  <div class="section">
+    <h2>// WAF Bypasses</h2>
+    {% for bypass in waf_bypasses %}
+    <div class="insight" style="border-color: #ff0040; color: #ff4060;">{{ bypass }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="footer">
+    Generated by <span>BUG HUNT AGENT</span> // Intelligent Vulnerability Scanner<br>
+    For authorized security testing only.
+  </div>
+
+</div>
+</body>
+</html>

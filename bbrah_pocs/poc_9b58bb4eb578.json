@@ -1,0 +1,11 @@
+{
+  "poc_id": "poc_9b58bb4eb578",
+  "title": "SQL Injection Test",
+  "severity": "high",
+  "cve_id": null,
+  "cwe_id": "CWE-89",
+  "vulnerability_class": "sqli",
+  "target_url": "https://example.com/login",
+  "validated": true,
+  "validation_status": "validated"
+}

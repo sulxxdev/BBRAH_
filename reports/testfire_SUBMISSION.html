@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Security Report - demo.testfire.net</title>
+<style>
+@page { size: A4; margin: 20mm; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, sans-serif; color: #111; background: #fff; line-height: 1.7; font-size: 13px; }
+h1 { font-size: 24px; margin-bottom: 5px; }
+h2 { font-size: 16px; margin: 25px 0 10px; border-bottom: 2px solid #111; padding-bottom: 5px; }
+h3 { font-size: 14px; margin: 15px 0 5px; }
+.header { padding: 30px 40px; border-bottom: 3px solid #111; }
+.header p { color: #555; margin-top: 5px; }
+.section { padding: 20px 40px; }
+.finding { border: 1px solid #ccc; border-radius: 5px; margin: 20px 0; padding: 20px; page-break-inside: avoid; }
+.finding h3 { margin-top: 0; }
+.sev { display: inline-block; padding: 2px 10px; border-radius: 3px; font-weight: bold; font-size: 12px; color: #fff; margin-bottom: 12px; }
+.sev-critical { background: #cc0000; }
+.sev-high { background: #e65c00; }
+.sev-medium { background: #cc8800; }
+.label { font-weight: bold; font-size: 11px; color: #555; text-transform: uppercase; margin-top: 12px; }
+.value { margin-top: 3px; }
+code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-size: 12px; font-family: monospace; }
+pre { background: #f4f4f4; padding: 12px; border-radius: 5px; font-size: 11px; overflow-x: auto; margin-top: 5px; white-space: pre-wrap; }
+.impact { background: #fff8f0; border-left: 3px solid #e65c00; padding: 10px 15px; margin: 10px 0; }
+.fix { background: #f0fff0; border-left: 3px solid #007700; padding: 10px 15px; margin: 10px 0; }
+table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+th { background: #111; color: #fff; padding: 8px 10px; text-align: left; font-size: 12px; }
+td { padding: 7px 10px; border-bottom: 1px solid #ddd; font-size: 12px; }
+.footer { text-align: center; padding: 20px; color: #999; font-size: 11px; border-top: 1px solid #ddd; margin-top: 30px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Security Vulnerability Report</h1>
+    <p><strong>Target:</strong> demo.testfire.net</p>
+    <p><strong>Date:</strong> April 16, 2026</p>
+    <p><strong>Researcher:</strong> Yoosuf (yxosuf@gmail.com)</p>
+    <p><strong>Total Findings:</strong> 60 (8 Critical, 16 High, 36 Medium)</p>
+</div>
+
+<div class="section">
+    <h2>Summary</h2>
+    <table>
+        <tr><th>Severity</th><th>Count</th></tr>
+        <tr><td>Critical</td><td>8</td></tr>
+        <tr><td>High</td><td>16</td></tr>
+        <tr><td>Medium</td><td>36</td></tr>
+    </table>
+</div>
+
+<div class="section">
+    <h2>Findings</h2>
+
+    <div class="finding">
+        <h3>#1 — SQL Injection (Boolean-based POST)</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.testfire.net/doLogin [field: passw]</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">TRUE vs FALSE response diff: 2455 bytes. TRUE=6199B, FALSE=8654B, Baseline=8654B</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.testfire.net/doLogin [field: passw]
+2. Use payload: TRUE: ' OR '1'='1 | FALSE: ' OR '1'='2
+3. Observe: TRUE vs FALSE response diff: 2455 bytes. TRUE=6199B, FALSE=8654B, Baseline=8654B
+4. Confirm the SQL Injection (Boolean-based POST) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker can extract the entire database including customer credentials, PII (names, addresses, emails, phone numbers), financial records, and internal business data. This can lead to mass data breaches, regulatory fines (GDPR/CCPA), and complete loss of customer trust.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Use parameterized queries on 'passw'. Never concatenate user input into SQL.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#2 — Local File Inclusion (PHP filter)</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/index.jsp?content=</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">php://filter wrapper works. Can read source code via base64 encoding.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/index.jsp?content=
+2. Use payload: php://filter/convert.base64-encode/resource=index
+3. Observe: php://filter wrapper works. Can read source code via base64 encoding.
+4. Confirm the Local File Inclusion (PHP filter) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This critical-severity vulnerability (Local File Inclusion (PHP filter)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Disable PHP wrappers. Don't use include() with user input.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#3 — Local File Inclusion (PHP filter)</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/default.jsp?content=</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">php://filter wrapper works. Can read source code via base64 encoding.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/default.jsp?content=
+2. Use payload: php://filter/convert.base64-encode/resource=index
+3. Observe: php://filter wrapper works. Can read source code via base64 encoding.
+4. Confirm the Local File Inclusion (PHP filter) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This critical-severity vulnerability (Local File Inclusion (PHP filter)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Disable PHP wrappers. Don't use include() with user input.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#4 — Local File Inclusion (PHP filter)</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/Privacypolicy.jsp?template=</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">php://filter wrapper works. Can read source code via base64 encoding.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/Privacypolicy.jsp?template=
+2. Use payload: php://filter/convert.base64-encode/resource=index
+3. Observe: php://filter wrapper works. Can read source code via base64 encoding.
+4. Confirm the Local File Inclusion (PHP filter) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This critical-severity vulnerability (Local File Inclusion (PHP filter)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Disable PHP wrappers. Don't use include() with user input.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#5 — SSRF to DIGITALOCEAN Cloud Metadata</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/disclaimer.htm?url=</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Server fetched DIGITALOCEAN metadata endpoint. Found 'hostname' in response. Full cloud compromise possible.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/disclaimer.htm?url=
+2. Use payload: http://169.254.169.254/metadata/v1/
+3. Observe: Server fetched DIGITALOCEAN metadata endpoint. Found 'hostname' in response. Full cloud compromise possible.
+4. Confirm the SSRF to DIGITALOCEAN Cloud Metadata vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker can force the server to make requests to internal services, potentially accessing cloud provider metadata (AWS keys, GCP tokens), internal APIs, databases, and admin panels that are not exposed to the internet.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Block requests to metadata IPs (169.254.169.254). Use allowlists for outbound URLs.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#6 — CHAIN: XSS + Cookies Without HttpOnly = Session Hijacking</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>Multiple endpoints (see chain details)</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">XSS combined with cookies that lack HttpOnly flag. Session cookies can be stolen via document.cookie.
+
+ATTACK SCENARIO:
+1. Exploit XSS to run document.cookie
+2. Exfiltrate cookies to attacker server
+3. Use stolen session to access victim's account</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: Multiple endpoints (see chain details)
+3. Observe: XSS combined with cookies that lack HttpOnly flag. Session cookies can be stolen via document.cookie.
+
+ATTACK SCENARIO:
+1. Exploit XSS to run document.cookie
+2. Exfiltrate cookies to attacker server
+3
+4. Confirm the CHAIN: XSS + Cookies Without HttpOnly = Session Hijacking vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This critical-severity vulnerability (CHAIN: XSS + Cookies Without HttpOnly = Session Hijacking) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Fix the individual vulnerabilities that enable this chain.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#7 — CHAIN: SQL Injection + Sensitive Data = Full Breach</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>Multiple endpoints (see chain details)</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">SQL injection on an application that stores sensitive data. Full database extraction possible including credentials, PII, and financial data.
+
+ATTACK SCENARIO:
+1. Exploit SQLi to enumerate databases and tables
+2. Extract user credentials (emails, hashed passwords)
+3. Extract PII (names, addresses, phone numbers)
+4. Potentially execute OS commands via xp_cmdshell/LOAD_FILE</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: Multiple endpoints (see chain details)
+3. Observe: SQL injection on an application that stores sensitive data. Full database extraction possible including credentials, PII, and financial data.
+
+ATTACK SCENARIO:
+1. Exploit SQLi to enumerate databases a
+4. Confirm the CHAIN: SQL Injection + Sensitive Data = Full Breach vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker can extract the entire database including customer credentials, PII (names, addresses, emails, phone numbers), financial records, and internal business data. This can lead to mass data breaches, regulatory fines (GDPR/CCPA), and complete loss of customer trust.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Fix the individual vulnerabilities that enable this chain.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#8 — CHAIN: Exposed Git + Secrets in Code = Full Compromise</h3>
+        <span class="sev sev-critical">CRITICAL</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>Multiple endpoints (see chain details)</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Exposed .git repository likely contains hardcoded credentials, API keys, and internal configuration in commit history.
+
+ATTACK SCENARIO:
+1. Download exposed .git directory
+2. Reconstruct full source code with git-dumper
+3. Search commit history for passwords, API keys, secrets
+4. Use discovered credentials to access internal systems</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: Multiple endpoints (see chain details)
+3. Observe: Exposed .git repository likely contains hardcoded credentials, API keys, and internal configuration in commit history.
+
+ATTACK SCENARIO:
+1. Download exposed .git directory
+2. Reconstruct full source c
+4. Confirm the CHAIN: Exposed Git + Secrets in Code = Full Compromise vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This critical-severity vulnerability (CHAIN: Exposed Git + Secrets in Code = Full Compromise) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Fix the individual vulnerabilities that enable this chain.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#9 — Wayback: Backup Files Discovered</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>1 URLs found</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Wayback Machine reveals 1 backup files: http://demo.testfire.net:80/.config.php.swp</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: 1 URLs found
+3. Observe: Wayback Machine reveals 1 backup files: http://demo.testfire.net:80/.config.php.swp
+4. Confirm the Wayback: Backup Files Discovered vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This high-severity vulnerability (Wayback: Backup Files Discovered) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Review and remove exposed backup files from production.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#10 — Wayback: Config Files Discovered</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>5 URLs found</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Wayback Machine reveals 5 config files: http://demo.testfire.net:80/bank/queryxpath.aspxhttp://demo.testfire.net/PR/Docs.xml, http://demo.testfire.net:80/administration.config, http://demo.testfire.net:80/.config, http://demo.testfire.net:80/!.htaccess, https://demo.testfire.net/atom.xml</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: 5 URLs found
+3. Observe: Wayback Machine reveals 5 config files: http://demo.testfire.net:80/bank/queryxpath.aspxhttp://demo.testfire.net/PR/Docs.xml, http://demo.testfire.net:80/administration.config, http://demo.testfire.ne
+4. Confirm the Wayback: Config Files Discovered vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This high-severity vulnerability (Wayback: Config Files Discovered) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Review and remove exposed config files from production.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#11 — Reflected XSS</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/index.jsp?content=</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Payload reflected unescaped in HTML response</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/index.jsp?content=
+2. Use payload: '-alert(1)-'
+3. Observe: Payload reflected unescaped in HTML response
+4. Confirm the Reflected XSS vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker can craft malicious links that, when clicked by authenticated users, steal their session cookies, redirect them to phishing pages, or perform actions on their behalf (transfer funds, change passwords, exfiltrate data).</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Sanitize the 'content' parameter. Use output encoding. Implement Content-Security-Policy header.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#12 — Reflected XSS (POST)</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.testfire.net/search.jsp [field: query]</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">POST form field 'query' reflects payload unescaped in HTML</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.testfire.net/search.jsp [field: query]
+2. Use payload: <script>alert(1)</script>
+3. Observe: POST form field 'query' reflects payload unescaped in HTML
+4. Confirm the Reflected XSS (POST) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker can craft malicious links that, when clicked by authenticated users, steal their session cookies, redirect them to phishing pages, or perform actions on their behalf (transfer funds, change passwords, exfiltrate data).</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Sanitize the 'query' field. Use output encoding.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#13 — Context-Aware XSS (html_body)</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/index.jsp?content=</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Reflection context: html_body. Payload broke out of context successfully.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/index.jsp?content=
+2. Use payload: <details open ontoggle=alert(1)>
+3. Observe: Reflection context: html_body. Payload broke out of context successfully.
+4. Confirm the Context-Aware XSS (html_body) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This high-severity vulnerability (Context-Aware XSS (html_body)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Context: html_body. Apply context-specific output encoding for 'content'.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#14 — Context-Aware XSS POST (html_body)</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.testfire.net/search.jsp [field: query]</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">POST field 'query' reflection context: html_body. Payload broke out.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.testfire.net/search.jsp [field: query]
+2. Use payload: <img src=x onerror=alert(1)>
+3. Observe: POST field 'query' reflection context: html_body. Payload broke out.
+4. Confirm the Context-Aware XSS POST (html_body) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This high-severity vulnerability (Context-Aware XSS POST (html_body)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Context: html_body. Sanitize and encode 'query' field output.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#15 — Debug Mode Enabled via Parameter</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/search.jsp?debug=true</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Adding 'debug=true' enables debug output (2396 bytes extra)</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/search.jsp?debug=true
+2. Use payload: debug=true
+3. Observe: Adding 'debug=true' enables debug output (2396 bytes extra)
+4. Confirm the Debug Mode Enabled via Parameter vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This high-severity vulnerability (Debug Mode Enabled via Parameter) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Remove debug parameters from production. Use environment variables for debug mode.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#16 — Debug Mode Enabled via Parameter</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/search.jsp?debug=1</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Adding 'debug=1' enables debug output (2396 bytes extra)</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/search.jsp?debug=1
+2. Use payload: debug=1
+3. Observe: Adding 'debug=1' enables debug output (2396 bytes extra)
+4. Confirm the Debug Mode Enabled via Parameter vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This high-severity vulnerability (Debug Mode Enabled via Parameter) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Remove debug parameters from production. Use environment variables for debug mode.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#17 — Debug Mode Enabled via Parameter</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/search.jsp?test=true</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Adding 'test=true' enables debug output (2396 bytes extra)</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/search.jsp?test=true
+2. Use payload: test=true
+3. Observe: Adding 'test=true' enables debug output (2396 bytes extra)
+4. Confirm the Debug Mode Enabled via Parameter vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This high-severity vulnerability (Debug Mode Enabled via Parameter) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Remove debug parameters from production. Use environment variables for debug mode.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#18 — Debug Mode Enabled via Parameter</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/search.jsp?test=1</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Adding 'test=1' enables debug output (2396 bytes extra)</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/search.jsp?test=1
+2. Use payload: test=1
+3. Observe: Adding 'test=1' enables debug output (2396 bytes extra)
+4. Confirm the Debug Mode Enabled via Parameter vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This high-severity vulnerability (Debug Mode Enabled via Parameter) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Remove debug parameters from production. Use environment variables for debug mode.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#19 — Debug Mode Enabled via Parameter</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/search.jsp?verbose=true</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Adding 'verbose=true' enables debug output (2396 bytes extra)</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/search.jsp?verbose=true
+2. Use payload: verbose=true
+3. Observe: Adding 'verbose=true' enables debug output (2396 bytes extra)
+4. Confirm the Debug Mode Enabled via Parameter vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This high-severity vulnerability (Debug Mode Enabled via Parameter) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Remove debug parameters from production. Use environment variables for debug mode.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#20 — Debug Mode Enabled via Parameter</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/search.jsp?verbose=1</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Adding 'verbose=1' enables debug output (2396 bytes extra)</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/search.jsp?verbose=1
+2. Use payload: verbose=1
+3. Observe: Adding 'verbose=1' enables debug output (2396 bytes extra)
+4. Confirm the Debug Mode Enabled via Parameter vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This high-severity vulnerability (Debug Mode Enabled via Parameter) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Remove debug parameters from production. Use environment variables for debug mode.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#21 — Debug Mode Enabled via Parameter</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/search.jsp?internal=true</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Adding 'internal=true' enables debug output (2396 bytes extra)</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/search.jsp?internal=true
+2. Use payload: internal=true
+3. Observe: Adding 'internal=true' enables debug output (2396 bytes extra)
+4. Confirm the Debug Mode Enabled via Parameter vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This high-severity vulnerability (Debug Mode Enabled via Parameter) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Remove debug parameters from production. Use environment variables for debug mode.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#22 — Debug Mode Enabled via Parameter</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/search.jsp?internal=1</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Adding 'internal=1' enables debug output (2396 bytes extra)</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/search.jsp?internal=1
+2. Use payload: internal=1
+3. Observe: Adding 'internal=1' enables debug output (2396 bytes extra)
+4. Confirm the Debug Mode Enabled via Parameter vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This high-severity vulnerability (Debug Mode Enabled via Parameter) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Remove debug parameters from production. Use environment variables for debug mode.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#23 — Client-Side Prototype Pollution Vector</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/swagger/swagger-ui-standalone-preset.js</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">JavaScript uses vulnerable pattern: Object.assign({}, ...). May allow prototype pollution via URL params or JSON input.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/swagger/swagger-ui-standalone-preset.js
+2. Use payload: Pattern: Object\.assign\s*\(\s*\{\}
+3. Observe: JavaScript uses vulnerable pattern: Object.assign({}, ...). May allow prototype pollution via URL params or JSON input.
+4. Confirm the Client-Side Prototype Pollution Vector vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This high-severity vulnerability (Client-Side Prototype Pollution Vector) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Replace Object.assign({}, ...) with safe alternatives. Use Object.create(null) for data objects.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#24 — Client-Side Prototype Pollution Vector</h3>
+        <span class="sev sev-high">HIGH</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/swagger/swagger-ui-bundle.js</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">JavaScript uses vulnerable pattern: Object.assign({}, ...). May allow prototype pollution via URL params or JSON input.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/swagger/swagger-ui-bundle.js
+2. Use payload: Pattern: Object\.assign\s*\(\s*\{\}
+3. Observe: JavaScript uses vulnerable pattern: Object.assign({}, ...). May allow prototype pollution via URL params or JSON input.
+4. Confirm the Client-Side Prototype Pollution Vector vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This high-severity vulnerability (Client-Side Prototype Pollution Vector) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Replace Object.assign({}, ...) with safe alternatives. Use Object.create(null) for data objects.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#25 — Forgotten Endpoint (Wayback)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/?get=D%3A%2Fdownloads%2FAltoroMutual_v6%2Fwebsite%2F%2FWS_FTP.LOG</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Old endpoint still responds (HTTP 200, 9405 bytes). Found via Wayback Machine.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/?get=D%3A%2Fdownloads%2FAltoroMutual_v6%2Fwebsite%2F%2FWS_FTP.LOG
+2. Use payload: http://demo.testfire.net:80/?get=D%3A%2Fdownloads%2FAltoroMutual_v6%2Fwebsite%2F%2FWS_FTP.LOG
+3. Observe: Old endpoint still responds (HTTP 200, 9405 bytes). Found via Wayback Machine.
+4. Confirm the Forgotten Endpoint (Wayback) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Forgotten Endpoint (Wayback)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Review if this endpoint should still be accessible. Remove or restrict if deprecated.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#26 — Forgotten Endpoint (Wayback)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/?get=D%3A%2Fdownloads%2FAltoroMutual_v6%2Fwebsite%2F%2Fweb.config</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Old endpoint still responds (HTTP 200, 9405 bytes). Found via Wayback Machine.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/?get=D%3A%2Fdownloads%2FAltoroMutual_v6%2Fwebsite%2F%2Fweb.config
+2. Use payload: http://demo.testfire.net:80/?get=D%3A%2Fdownloads%2FAltoroMutual_v6%2Fwebsite%2F%2Fweb.config
+3. Observe: Old endpoint still responds (HTTP 200, 9405 bytes). Found via Wayback Machine.
+4. Confirm the Forgotten Endpoint (Wayback) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Forgotten Endpoint (Wayback)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Review if this endpoint should still be accessible. Remove or restrict if deprecated.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#27 — Forgotten Endpoint (Wayback)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/?fdir=D%3A%2Fdownloads%2FAltoroMutual_v6%2Fwebsite%2F&del=D%3A%2Fdownloads%2FAltoroMutual_v6%2Fwebsite%2F%2Fweb.config</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Old endpoint still responds (HTTP 200, 9405 bytes). Found via Wayback Machine.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/?fdir=D%3A%2Fdownloads%2FAltoroMutual_v6%2Fwebsite%2F&del=D%3A%2Fdownloads%2FAltoroMutual_v6%2Fwebsite%2F%2Fweb.config
+2. Use payload: http://demo.testfire.net:80/?fdir=D%3A%2Fdownloads%2FAltoroMutual_v6%2Fwebsite%2F&del=D%3A%2Fdownloads%2FAltoroMutual_v6%2Fwebsite%2F%2Fweb.config
+3. Observe: Old endpoint still responds (HTTP 200, 9405 bytes). Found via Wayback Machine.
+4. Confirm the Forgotten Endpoint (Wayback) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Forgotten Endpoint (Wayback)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Review if this endpoint should still be accessible. Remove or restrict if deprecated.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#28 — Wayback: Debug Endpoints Discovered</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>2 URLs found</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Wayback Machine reveals 2 debug endpoints: http://demo.testfire.net/%EF%82%97http://testasp.acunetix.com/, http://demo.testfire.net/%EF%82%97http://testasp.acunetix.com/%EF%82%97</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: 2 URLs found
+3. Observe: Wayback Machine reveals 2 debug endpoints: http://demo.testfire.net/%EF%82%97http://testasp.acunetix.com/, http://demo.testfire.net/%EF%82%97http://testasp.acunetix.com/%EF%82%97
+4. Confirm the Wayback: Debug Endpoints Discovered vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Wayback: Debug Endpoints Discovered) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Review and remove exposed debug endpoints from production.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#29 — Cross-Site Request Forgery (CSRF)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.testfire.net/doLogin</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Form at https://demo.testfire.net/login.jsp has no CSRF token. Fields: uid, passw, btnSubmit. An attacker can forge requests on behalf of authenticated users.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.testfire.net/doLogin
+2. Use payload: Form fields: uid, passw, btnSubmit
+3. Observe: Form at https://demo.testfire.net/login.jsp has no CSRF token. Fields: uid, passw, btnSubmit. An attacker can forge requests on behalf of authenticated users.
+4. Confirm the Cross-Site Request Forgery (CSRF) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker can trick authenticated users into performing unintended actions (changing passwords, transferring funds, modifying settings) by luring them to a malicious page.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Add a CSRF token to all state-changing forms. Use SameSite cookie attribute.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#30 — Cross-Site Request Forgery (CSRF)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>POST https://demo.testfire.net/sendFeedback</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Form at https://demo.testfire.net/feedback.jsp has no CSRF token. Fields: cfile, name, email_addr, subject, submit. An attacker can forge requests on behalf of authenticated users.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a POST request to: https://demo.testfire.net/sendFeedback
+2. Use payload: Form fields: cfile, name, email_addr, subject, submit, reset
+3. Observe: Form at https://demo.testfire.net/feedback.jsp has no CSRF token. Fields: cfile, name, email_addr, subject, submit. An attacker can forge requests on behalf of authenticated users.
+4. Confirm the Cross-Site Request Forgery (CSRF) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker can trick authenticated users into performing unintended actions (changing passwords, transferring funds, modifying settings) by luring them to a malicious page.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Add a CSRF token to all state-changing forms. Use SameSite cookie attribute.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#31 — Response Anomaly (boolean_true)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/index.jsp?content=' AND '1'='1</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Param 'content' causes significant response change. Diffs: {'body_length': (10149, 6951), 'body_length_diff': 3198, 'body_changed': True, 'word_count': (787, 472), 'line_count': (203, 141)}</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/index.jsp?content=' AND '1'='1
+2. Use payload: ' AND '1'='1
+3. Observe: Param 'content' causes significant response change. Diffs: {'body_length': (10149, 6951), 'body_length_diff': 3198, 'body_changed': True, 'word_count': (787, 472), 'line_count': (203, 141)}
+4. Confirm the Response Anomaly (boolean_true) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Response Anomaly (boolean_true)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Investigate the 'content' parameter for injection vulnerabilities.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#32 — Response Anomaly (boolean_false)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/index.jsp?content=' AND '1'='2</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Param 'content' causes significant response change. Diffs: {'body_length': (10149, 6951), 'body_length_diff': 3198, 'body_changed': True, 'word_count': (787, 472), 'line_count': (203, 141)}</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/index.jsp?content=' AND '1'='2
+2. Use payload: ' AND '1'='2
+3. Observe: Param 'content' causes significant response change. Diffs: {'body_length': (10149, 6951), 'body_length_diff': 3198, 'body_changed': True, 'word_count': (787, 472), 'line_count': (203, 141)}
+4. Confirm the Response Anomaly (boolean_false) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Response Anomaly (boolean_false)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Investigate the 'content' parameter for injection vulnerabilities.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#33 — Response Anomaly (single_quote)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/index.jsp?content='</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Param 'content' causes significant response change. Diffs: {'body_length': (10149, 6940), 'body_length_diff': 3209, 'body_changed': True, 'word_count': (787, 470), 'line_count': (203, 141)}</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/index.jsp?content='
+3. Observe: Param 'content' causes significant response change. Diffs: {'body_length': (10149, 6940), 'body_length_diff': 3209, 'body_changed': True, 'word_count': (787, 470), 'line_count': (203, 141)}
+4. Confirm the Response Anomaly (single_quote) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Response Anomaly (single_quote)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Investigate the 'content' parameter for injection vulnerabilities.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#34 — Response Anomaly (double_quote)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/index.jsp?content="</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Param 'content' causes significant response change. Diffs: {'body_length': (10149, 6940), 'body_length_diff': 3209, 'body_changed': True, 'word_count': (787, 470), 'line_count': (203, 141)}</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/index.jsp?content="
+3. Observe: Param 'content' causes significant response change. Diffs: {'body_length': (10149, 6940), 'body_length_diff': 3209, 'body_changed': True, 'word_count': (787, 470), 'line_count': (203, 141)}
+4. Confirm the Response Anomaly (double_quote) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Response Anomaly (double_quote)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Investigate the 'content' parameter for injection vulnerabilities.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#35 — Response Anomaly (backslash)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/index.jsp?content=\</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Param 'content' causes significant response change. Diffs: {'status_code': (200, 400), 'body_length': (10149, 0), 'body_length_diff': 10149, 'body_changed': True, 'word_count': (787, 0), 'line_count': (203, 0), 'title': ('Altoro Mutual', ''), 'content_type': ('text/html;charset=ISO-8859-1', '')}</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/index.jsp?content=\
+3. Observe: Param 'content' causes significant response change. Diffs: {'status_code': (200, 400), 'body_length': (10149, 0), 'body_length_diff': 10149, 'body_changed': True, 'word_count': (787, 0), 'line_count':
+4. Confirm the Response Anomaly (backslash) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Response Anomaly (backslash)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Investigate the 'content' parameter for injection vulnerabilities.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#36 — Response Anomaly (null_byte)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/index.jsp?content=%00</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Param 'content' causes significant response change. Diffs: {'body_length': (10149, 6940), 'body_length_diff': 3209, 'body_changed': True, 'word_count': (787, 470), 'line_count': (203, 141)}</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/index.jsp?content=%00
+3. Observe: Param 'content' causes significant response change. Diffs: {'body_length': (10149, 6940), 'body_length_diff': 3209, 'body_changed': True, 'word_count': (787, 470), 'line_count': (203, 141)}
+4. Confirm the Response Anomaly (null_byte) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Response Anomaly (null_byte)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Investigate the 'content' parameter for injection vulnerabilities.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#37 — Response Anomaly (template_49)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/index.jsp?content={{7*7}}</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Param 'content' causes significant response change. Diffs: {'status_code': (200, 400), 'body_length': (10149, 0), 'body_length_diff': 10149, 'body_changed': True, 'word_count': (787, 0), 'line_count': (203, 0), 'title': ('Altoro Mutual', ''), 'content_type': ('text/html;charset=ISO-8859-1', '')}</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/index.jsp?content={{7*7}}
+2. Use payload: {{7*7}}
+3. Observe: Param 'content' causes significant response change. Diffs: {'status_code': (200, 400), 'body_length': (10149, 0), 'body_length_diff': 10149, 'body_changed': True, 'word_count': (787, 0), 'line_count':
+4. Confirm the Response Anomaly (template_49) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Response Anomaly (template_49)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Investigate the 'content' parameter for injection vulnerabilities.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#38 — Response Anomaly (large_value)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/index.jsp?content=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Param 'content' causes significant response change. Diffs: {'body_length': (10149, 11939), 'body_length_diff': 1790, 'body_changed': True, 'word_count': (787, 470), 'line_count': (203, 141)}</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/index.jsp?content=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+2. Use payload: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+3. Observe: Param 'content' causes significant response change. Diffs: {'body_length': (10149, 11939), 'body_length_diff': 1790, 'body_changed': True, 'word_count': (787, 470), 'line_count': (203, 141)}
+4. Confirm the Response Anomaly (large_value) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Response Anomaly (large_value)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Investigate the 'content' parameter for injection vulnerabilities.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#39 — Response Anomaly (negative_id)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/index.jsp?content=-1</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Param 'content' causes significant response change. Diffs: {'body_length': (10149, 6941), 'body_length_diff': 3208, 'body_changed': True, 'word_count': (787, 470), 'line_count': (203, 141)}</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/index.jsp?content=-1
+3. Observe: Param 'content' causes significant response change. Diffs: {'body_length': (10149, 6941), 'body_length_diff': 3208, 'body_changed': True, 'word_count': (787, 470), 'line_count': (203, 141)}
+4. Confirm the Response Anomaly (negative_id) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Response Anomaly (negative_id)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Investigate the 'content' parameter for injection vulnerabilities.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#40 — Response Anomaly (zero_id)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/index.jsp?content=0</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Param 'content' causes significant response change. Diffs: {'body_length': (10149, 6940), 'body_length_diff': 3209, 'body_changed': True, 'word_count': (787, 470), 'line_count': (203, 141)}</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/index.jsp?content=0
+3. Observe: Param 'content' causes significant response change. Diffs: {'body_length': (10149, 6940), 'body_length_diff': 3209, 'body_changed': True, 'word_count': (787, 470), 'line_count': (203, 141)}
+4. Confirm the Response Anomaly (zero_id) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Response Anomaly (zero_id)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Investigate the 'content' parameter for injection vulnerabilities.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#41 — Response Anomaly (max_int)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/index.jsp?content=999999999</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Param 'content' causes significant response change. Diffs: {'body_length': (10149, 6948), 'body_length_diff': 3201, 'body_changed': True, 'word_count': (787, 470), 'line_count': (203, 141)}</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/index.jsp?content=999999999
+2. Use payload: 999999999
+3. Observe: Param 'content' causes significant response change. Diffs: {'body_length': (10149, 6948), 'body_length_diff': 3201, 'body_changed': True, 'word_count': (787, 470), 'line_count': (203, 141)}
+4. Confirm the Response Anomaly (max_int) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Response Anomaly (max_int)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Investigate the 'content' parameter for injection vulnerabilities.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#42 — Response Anomaly (special_chars)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/index.jsp?content=<>"';&|`$(){}[]</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Param 'content' causes significant response change. Diffs: {'status_code': (200, 400), 'body_length': (10149, 0), 'body_length_diff': 10149, 'body_changed': True, 'word_count': (787, 0), 'line_count': (203, 0), 'title': ('Altoro Mutual', ''), 'content_type': ('text/html;charset=ISO-8859-1', '')}</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/index.jsp?content=<>"';&|`$(){}[]
+2. Use payload: <>"';&|`$(){}[]
+3. Observe: Param 'content' causes significant response change. Diffs: {'status_code': (200, 400), 'body_length': (10149, 0), 'body_length_diff': 10149, 'body_changed': True, 'word_count': (787, 0), 'line_count':
+4. Confirm the Response Anomaly (special_chars) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Response Anomaly (special_chars)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Investigate the 'content' parameter for injection vulnerabilities.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#43 — Response Anomaly (backslash)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/default.jsp?content=\</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Param 'content' causes significant response change. Diffs: {'status_code': (404, 400), 'body_length': (6958, 0), 'body_length_diff': 6958, 'body_changed': True, 'word_count': (475, 0), 'line_count': (138, 0), 'title': ('Altoro Mutual', ''), 'content_type': ('text/html;charset=ISO-8859-1', '')}</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/default.jsp?content=\
+3. Observe: Param 'content' causes significant response change. Diffs: {'status_code': (404, 400), 'body_length': (6958, 0), 'body_length_diff': 6958, 'body_changed': True, 'word_count': (475, 0), 'line_count': (
+4. Confirm the Response Anomaly (backslash) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Response Anomaly (backslash)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Investigate the 'content' parameter for injection vulnerabilities.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#44 — Response Anomaly (template_49)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/default.jsp?content={{7*7}}</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Param 'content' causes significant response change. Diffs: {'status_code': (404, 400), 'body_length': (6958, 0), 'body_length_diff': 6958, 'body_changed': True, 'word_count': (475, 0), 'line_count': (138, 0), 'title': ('Altoro Mutual', ''), 'content_type': ('text/html;charset=ISO-8859-1', '')}</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/default.jsp?content={{7*7}}
+2. Use payload: {{7*7}}
+3. Observe: Param 'content' causes significant response change. Diffs: {'status_code': (404, 400), 'body_length': (6958, 0), 'body_length_diff': 6958, 'body_changed': True, 'word_count': (475, 0), 'line_count': (
+4. Confirm the Response Anomaly (template_49) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Response Anomaly (template_49)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Investigate the 'content' parameter for injection vulnerabilities.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#45 — Response Anomaly (special_chars)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/default.jsp?content=<>"';&|`$(){}[]</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Param 'content' causes significant response change. Diffs: {'status_code': (404, 400), 'body_length': (6958, 0), 'body_length_diff': 6958, 'body_changed': True, 'word_count': (475, 0), 'line_count': (138, 0), 'title': ('Altoro Mutual', ''), 'content_type': ('text/html;charset=ISO-8859-1', '')}</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/default.jsp?content=<>"';&|`$(){}[]
+2. Use payload: <>"';&|`$(){}[]
+3. Observe: Param 'content' causes significant response change. Diffs: {'status_code': (404, 400), 'body_length': (6958, 0), 'body_length_diff': 6958, 'body_changed': True, 'word_count': (475, 0), 'line_count': (
+4. Confirm the Response Anomaly (special_chars) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Response Anomaly (special_chars)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Investigate the 'content' parameter for injection vulnerabilities.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#46 — Response Anomaly (backslash)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/disclaimer.htm?url=\</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Param 'url' causes significant response change. Diffs: {'status_code': (200, 400), 'body_length': (2083, 0), 'body_length_diff': 2083, 'body_changed': True, 'word_count': (197, 0), 'line_count': (73, 0), 'title': ('Altoro Mutual: Link Disclaimer', ''), 'content_type': ('text/html', '')}</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/disclaimer.htm?url=\
+3. Observe: Param 'url' causes significant response change. Diffs: {'status_code': (200, 400), 'body_length': (2083, 0), 'body_length_diff': 2083, 'body_changed': True, 'word_count': (197, 0), 'line_count': (73, 
+4. Confirm the Response Anomaly (backslash) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Response Anomaly (backslash)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Investigate the 'url' parameter for injection vulnerabilities.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#47 — Response Anomaly (template_49)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/disclaimer.htm?url={{7*7}}</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Param 'url' causes significant response change. Diffs: {'status_code': (200, 400), 'body_length': (2083, 0), 'body_length_diff': 2083, 'body_changed': True, 'word_count': (197, 0), 'line_count': (73, 0), 'title': ('Altoro Mutual: Link Disclaimer', ''), 'content_type': ('text/html', '')}</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/disclaimer.htm?url={{7*7}}
+2. Use payload: {{7*7}}
+3. Observe: Param 'url' causes significant response change. Diffs: {'status_code': (200, 400), 'body_length': (2083, 0), 'body_length_diff': 2083, 'body_changed': True, 'word_count': (197, 0), 'line_count': (73, 
+4. Confirm the Response Anomaly (template_49) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Response Anomaly (template_49)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Investigate the 'url' parameter for injection vulnerabilities.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#48 — Response Anomaly (special_chars)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/disclaimer.htm?url=<>"';&|`$(){}[]</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Param 'url' causes significant response change. Diffs: {'status_code': (200, 400), 'body_length': (2083, 0), 'body_length_diff': 2083, 'body_changed': True, 'word_count': (197, 0), 'line_count': (73, 0), 'title': ('Altoro Mutual: Link Disclaimer', ''), 'content_type': ('text/html', '')}</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/disclaimer.htm?url=<>"';&|`$(){}[]
+2. Use payload: <>"';&|`$(){}[]
+3. Observe: Param 'url' causes significant response change. Diffs: {'status_code': (200, 400), 'body_length': (2083, 0), 'body_length_diff': 2083, 'body_changed': True, 'word_count': (197, 0), 'line_count': (73, 
+4. Confirm the Response Anomaly (special_chars) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Response Anomaly (special_chars)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Investigate the 'url' parameter for injection vulnerabilities.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#49 — Response Anomaly (backslash)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/Privacypolicy.jsp?sec=\</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Param 'sec' causes significant response change. Diffs: {'status_code': (404, 400), 'body_length': (6958, 0), 'body_length_diff': 6958, 'body_changed': True, 'word_count': (475, 0), 'line_count': (138, 0), 'title': ('Altoro Mutual', ''), 'content_type': ('text/html;charset=ISO-8859-1', '')}</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/Privacypolicy.jsp?sec=\
+3. Observe: Param 'sec' causes significant response change. Diffs: {'status_code': (404, 400), 'body_length': (6958, 0), 'body_length_diff': 6958, 'body_changed': True, 'word_count': (475, 0), 'line_count': (138,
+4. Confirm the Response Anomaly (backslash) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Response Anomaly (backslash)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Investigate the 'sec' parameter for injection vulnerabilities.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#50 — Response Anomaly (template_49)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/Privacypolicy.jsp?sec={{7*7}}</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Param 'sec' causes significant response change. Diffs: {'status_code': (404, 400), 'body_length': (6958, 0), 'body_length_diff': 6958, 'body_changed': True, 'word_count': (475, 0), 'line_count': (138, 0), 'title': ('Altoro Mutual', ''), 'content_type': ('text/html;charset=ISO-8859-1', '')}</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/Privacypolicy.jsp?sec={{7*7}}
+2. Use payload: {{7*7}}
+3. Observe: Param 'sec' causes significant response change. Diffs: {'status_code': (404, 400), 'body_length': (6958, 0), 'body_length_diff': 6958, 'body_changed': True, 'word_count': (475, 0), 'line_count': (138,
+4. Confirm the Response Anomaly (template_49) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Response Anomaly (template_49)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Investigate the 'sec' parameter for injection vulnerabilities.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#51 — Response Anomaly (special_chars)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/Privacypolicy.jsp?sec=<>"';&|`$(){}[]</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Param 'sec' causes significant response change. Diffs: {'status_code': (404, 400), 'body_length': (6958, 0), 'body_length_diff': 6958, 'body_changed': True, 'word_count': (475, 0), 'line_count': (138, 0), 'title': ('Altoro Mutual', ''), 'content_type': ('text/html;charset=ISO-8859-1', '')}</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/Privacypolicy.jsp?sec=<>"';&|`$(){}[]
+2. Use payload: <>"';&|`$(){}[]
+3. Observe: Param 'sec' causes significant response change. Diffs: {'status_code': (404, 400), 'body_length': (6958, 0), 'body_length_diff': 6958, 'body_changed': True, 'word_count': (475, 0), 'line_count': (138,
+4. Confirm the Response Anomaly (special_chars) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Response Anomaly (special_chars)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Investigate the 'sec' parameter for injection vulnerabilities.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#52 — Response Anomaly (backslash)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/Privacypolicy.jsp?template=\</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Param 'template' causes significant response change. Diffs: {'status_code': (404, 400), 'body_length': (6958, 0), 'body_length_diff': 6958, 'body_changed': True, 'word_count': (475, 0), 'line_count': (138, 0), 'title': ('Altoro Mutual', ''), 'content_type': ('text/html;charset=ISO-8859-1', '')}</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/Privacypolicy.jsp?template=\
+3. Observe: Param 'template' causes significant response change. Diffs: {'status_code': (404, 400), 'body_length': (6958, 0), 'body_length_diff': 6958, 'body_changed': True, 'word_count': (475, 0), 'line_count': 
+4. Confirm the Response Anomaly (backslash) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Response Anomaly (backslash)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Investigate the 'template' parameter for injection vulnerabilities.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#53 — Response Anomaly (template_49)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/Privacypolicy.jsp?template={{7*7}}</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Param 'template' causes significant response change. Diffs: {'status_code': (404, 400), 'body_length': (6958, 0), 'body_length_diff': 6958, 'body_changed': True, 'word_count': (475, 0), 'line_count': (138, 0), 'title': ('Altoro Mutual', ''), 'content_type': ('text/html;charset=ISO-8859-1', '')}</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/Privacypolicy.jsp?template={{7*7}}
+2. Use payload: {{7*7}}
+3. Observe: Param 'template' causes significant response change. Diffs: {'status_code': (404, 400), 'body_length': (6958, 0), 'body_length_diff': 6958, 'body_changed': True, 'word_count': (475, 0), 'line_count': 
+4. Confirm the Response Anomaly (template_49) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Response Anomaly (template_49)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Investigate the 'template' parameter for injection vulnerabilities.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#54 — Response Anomaly (special_chars)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/Privacypolicy.jsp?template=<>"';&|`$(){}[]</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Param 'template' causes significant response change. Diffs: {'status_code': (404, 400), 'body_length': (6958, 0), 'body_length_diff': 6958, 'body_changed': True, 'word_count': (475, 0), 'line_count': (138, 0), 'title': ('Altoro Mutual', ''), 'content_type': ('text/html;charset=ISO-8859-1', '')}</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/Privacypolicy.jsp?template=<>"';&|`$(){}[]
+2. Use payload: <>"';&|`$(){}[]
+3. Observe: Param 'template' causes significant response change. Diffs: {'status_code': (404, 400), 'body_length': (6958, 0), 'body_length_diff': 6958, 'body_changed': True, 'word_count': (475, 0), 'line_count': 
+4. Confirm the Response Anomaly (special_chars) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Response Anomaly (special_chars)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Investigate the 'template' parameter for injection vulnerabilities.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#55 — Response Anomaly (backslash)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/survey_questions.jsp?step=\</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Param 'step' causes significant response change. Diffs: {'status_code': (200, 400), 'body_length': (7090, 0), 'body_length_diff': 7090, 'body_changed': True, 'word_count': (488, 0), 'line_count': (145, 0), 'title': ('Altoro Mutual', ''), 'content_type': ('text/html;charset=ISO-8859-1', '')}</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/survey_questions.jsp?step=\
+3. Observe: Param 'step' causes significant response change. Diffs: {'status_code': (200, 400), 'body_length': (7090, 0), 'body_length_diff': 7090, 'body_changed': True, 'word_count': (488, 0), 'line_count': (145
+4. Confirm the Response Anomaly (backslash) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Response Anomaly (backslash)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Investigate the 'step' parameter for injection vulnerabilities.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#56 — Response Anomaly (template_49)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/survey_questions.jsp?step={{7*7}}</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Param 'step' causes significant response change. Diffs: {'status_code': (200, 400), 'body_length': (7090, 0), 'body_length_diff': 7090, 'body_changed': True, 'word_count': (488, 0), 'line_count': (145, 0), 'title': ('Altoro Mutual', ''), 'content_type': ('text/html;charset=ISO-8859-1', '')}</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/survey_questions.jsp?step={{7*7}}
+2. Use payload: {{7*7}}
+3. Observe: Param 'step' causes significant response change. Diffs: {'status_code': (200, 400), 'body_length': (7090, 0), 'body_length_diff': 7090, 'body_changed': True, 'word_count': (488, 0), 'line_count': (145
+4. Confirm the Response Anomaly (template_49) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Response Anomaly (template_49)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Investigate the 'step' parameter for injection vulnerabilities.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#57 — Response Anomaly (special_chars)</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/survey_questions.jsp?step=<>"';&|`$(){}[]</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">Param 'step' causes significant response change. Diffs: {'status_code': (200, 400), 'body_length': (7090, 0), 'body_length_diff': 7090, 'body_changed': True, 'word_count': (488, 0), 'line_count': (145, 0), 'title': ('Altoro Mutual', ''), 'content_type': ('text/html;charset=ISO-8859-1', '')}</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/survey_questions.jsp?step=<>"';&|`$(){}[]
+2. Use payload: <>"';&|`$(){}[]
+3. Observe: Param 'step' causes significant response change. Diffs: {'status_code': (200, 400), 'body_length': (7090, 0), 'body_length_diff': 7090, 'body_changed': True, 'word_count': (488, 0), 'line_count': (145
+4. Confirm the Response Anomaly (special_chars) vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>This medium-severity vulnerability (Response Anomaly (special_chars)) could be exploited by an attacker to compromise the application's security posture.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Investigate the 'step' parameter for injection vulnerabilities.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#58 — Missing Rate Limiting</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>https://demo.testfire.net/login.jsp</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">No rate limiting after 12 rapid login attempts. Brute force possible.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: https://demo.testfire.net/login.jsp
+2. Use payload: 12 POST requests with wrong credentials
+3. Observe: No rate limiting after 12 rapid login attempts. Brute force possible.
+4. Confirm the Missing Rate Limiting vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker can perform brute force attacks against login endpoints, password reset functions, or OTP verification without being blocked.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Implement rate limiting (e.g., 5 attempts per minute). Add CAPTCHA after failed attempts. Use account lockout.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#59 — Missing Rate Limiting</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>http://demo.testfire.net/admin/login.aspx%E2%80%93</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">No rate limiting after 12 rapid login attempts. Brute force possible.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: http://demo.testfire.net/admin/login.aspx%E2%80%93
+2. Use payload: 12 POST requests with wrong credentials
+3. Observe: No rate limiting after 12 rapid login attempts. Brute force possible.
+4. Confirm the Missing Rate Limiting vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker can perform brute force attacks against login endpoints, password reset functions, or OTP verification without being blocked.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Implement rate limiting (e.g., 5 attempts per minute). Add CAPTCHA after failed attempts. Use account lockout.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>#60 — Missing Rate Limiting</h3>
+        <span class="sev sev-medium">MEDIUM</span>
+
+        <p class="label">Affected URL</p>
+        <p class="value"><code>http://demo.testfire.net:80/bank/login</code></p>
+
+        <p class="label">Description</p>
+        <p class="value">No rate limiting after 12 rapid login attempts. Brute force possible.</p>
+
+        <p class="label">Steps to Reproduce</p>
+        <pre>1. Send a GET request to: http://demo.testfire.net:80/bank/login
+2. Use payload: 12 POST requests with wrong credentials
+3. Observe: No rate limiting after 12 rapid login attempts. Brute force possible.
+4. Confirm the Missing Rate Limiting vulnerability is present in the response.</pre>
+
+        <div class="impact">
+            <p class="label">Impact</p>
+            <p>An attacker can perform brute force attacks against login endpoints, password reset functions, or OTP verification without being blocked.</p>
+        </div>
+
+        <div class="fix">
+            <p class="label">Recommended Fix</p>
+            <p>Implement rate limiting (e.g., 5 attempts per minute). Add CAPTCHA after failed attempts. Use account lockout.</p>
+        </div>
+    </div>
+
+</div>
+
+<div class="footer">
+    <p>Security Report | demo.testfire.net | April 16, 2026</p>
+</div>
+
+</body>
+</html>

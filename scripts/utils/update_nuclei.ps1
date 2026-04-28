@@ -1,0 +1,1 @@
+C:\Users\raxxhidh\Downloads\bounty-agent\tools\nuclei.exe -update-templates

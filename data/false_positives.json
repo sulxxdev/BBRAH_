@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "finding_type": "Hardcoded API Key in JS",
+      "pattern": "sentry",
+      "pattern_type": "contains",
+      "_old_pattern": "sentry.*dsn",
+      "pattern_type": "regex",
+      "domain": "*",
+      "reason": "Sentry DSN release IDs look like API keys but are public identifiers",
+      "added": "2026-04-15",
+      "source": "semrush.com scan"
+    },
+    {
+      "finding_type": "Hardcoded API Key in JS",
+      "pattern": "GTM-",
+      "pattern_type": "contains",
+      "domain": "*",
+      "reason": "Google Tag Manager container IDs are public, not secrets",
+      "added": "2026-04-15",
+      "source": "semrush.com scan"
+    },
+    {
+      "finding_type": "Hardcoded API Key in JS",
+      "pattern": "UA-",
+      "pattern_type": "startswith",
+      "domain": "*",
+      "reason": "Google Analytics tracking IDs are public, not secrets",
+      "added": "2026-04-15",
+      "source": "semrush.com scan"
+    },
+    {
+      "finding_type": "Hardcoded API Key in JS",
+      "pattern": "G-",
+      "pattern_type": "startswith",
+      "domain": "*",
+      "reason": "GA4 measurement IDs are public, not secrets",
+      "added": "2026-04-15",
+      "source": "semrush.com scan"
+    },
+    {
+      "finding_type": "SSTI",
+      "pattern": "49",
+      "pattern_type": "baseline_exists",
+      "domain": "*",
+      "reason": "Pages naturally containing '49' trigger false SSTI detection with ${7*7}",
+      "added": "2026-04-15",
+      "source": "semrush.com scan"
+    },
+    {
+      "finding_type": "OAuth Open Redirect",
+      "pattern": "invalid_request|error=|redirect_uri_mismatch|invalid_client",
+      "pattern_type": "regex",
+      "domain": "*",
+      "reason": "OAuth endpoints that validate client_id show error pages, not actual redirects",
+      "added": "2026-04-15",
+      "source": "semrush.com scan"
+    },
+    {
+      "finding_type": "SQL Injection",
+      "pattern": "^sql$",
+      "pattern_type": "regex_evidence",
+      "domain": "*",
+      "reason": "The word 'sql' appearing in page content is not an SQL error -- it's just text",
+      "added": "2026-04-15",
+      "source": "semrush.com scan"
+    },
+    {
+      "finding_type": "Hardcoded API Key in JS",
+      "pattern": "abcdefghijklmnop",
+      "pattern_type": "contains",
+      "domain": "*",
+      "reason": "Alphabet/charset strings that look like hex keys",
+      "added": "2026-04-15",
+      "source": "common pattern"
+    },
+    {
+      "finding_type": "Hardcoded API Key in JS",
+      "pattern": "0123456789",
+      "pattern_type": "contains",
+      "domain": "*",
+      "reason": "Numeric charset strings that look like API keys",
+      "added": "2026-04-15",
+      "source": "common pattern"
+    },
+    {
+      "finding_type": "Hardcoded API Key in JS",
+      "pattern": "pk_test_|sk_test_",
+      "pattern_type": "regex",
+      "domain": "*",
+      "reason": "Stripe test-mode keys are not sensitive -- only live keys matter",
+      "added": "2026-04-15",
+      "source": "common pattern"
+    }
+  ]
+}

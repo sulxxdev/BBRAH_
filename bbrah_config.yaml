@@ -1,0 +1,225 @@
+# BBRAH Framework Configuration
+# Version: 4.0 (Advanced Engines Edition)
+# Generated: 2026-04-28
+
+# ═══════════════════════════════════════════════════════════
+# CORE SETTINGS
+# ═══════════════════════════════════════════════════════════
+framework:
+  name: "BBRAH"
+  version: "4.0"
+  mode: "autonomous"  # autonomous, manual, stealth
+  
+# Output settings
+output:
+  directory: "./output"
+  format: ["json", "markdown"]  # json, markdown, pdf
+  save_requests: true
+  save_responses: true
+  max_evidence_size: 1048576  # 1MB
+
+# ═══════════════════════════════════════════════════════════
+# ENGINE TOGGLES
+# ═══════════════════════════════════════════════════════════
+engines:
+  # Auto-Exploit Chaining (Strix + PentestGPT)
+  auto_exploit_chain:
+    enabled: true
+    max_iterations: 300
+    max_depth: 10
+    patterns: ["sequential", "parallel", "conditional", "hierarchical"]
+    
+  # Self-Healing Recovery (Fenjing + vlnr)
+  self_healing:
+    enabled: true
+    max_recovery_attempts: 5
+    cooldown_base: 2.0  # seconds
+    cooldown_max: 120.0
+    strategies: ["mutate", "backoff", "rotate_identity", "change_endpoint"]
+    
+  # Advanced PoC Generator (vlnr + LLM)
+  poc_generator:
+    enabled: true
+    use_llm: true  # Set to false for template-only mode
+    validate_with_docker: true
+    output_formats: ["python", "curl", "html_csrf", "nuclei"]
+    
+  # Timing SQLi Scanner (sqlmap + NoSQLMap)
+  sqli_scanner:
+    enabled: true
+    techniques: ["time_blind", "boolean_blind", "error_based", "nosql"]
+    sleep_time: 5.0  # seconds
+    bisection_depth: 7
+    
+  # CSP-Aware XSS Engine (XSStrike + CSP B Gone)
+  xss_scanner:
+    enabled: true
+    min_priority: 7  # 1-11 scale
+    detect_context: true
+    parse_csp: true
+    
+  # Genetic WAF Bypass
+  genetic_waf:
+    enabled: true
+    population_size: 50
+    generations: 20
+    mutation_rate: 0.3
+    
+  # False Positive Learner (BrainCore)
+  fp_learner:
+    enabled: true
+    auto_retrain: false
+    confidence_threshold: 0.75
+    
+  # State Bus Orchestrator
+  state_bus:
+    enabled: true
+    persistence: true  # Save evidence to disk
+    causal_tracking: true
+
+# ═══════════════════════════════════════════════════════════
+# LLM PROFILES
+# ═══════════════════════════════════════════════════════════
+llm:
+  # Default provider
+  default_provider: "gemini"  # gemini, openai, anthropic
+  
+  # Google Gemini
+  gemini:
+    model: "gemini-pro"
+    api_key_env: "GEMINI_API_KEY"
+    temperature: 0.7
+    max_tokens: 2048
+    timeout: 30
+    
+  # OpenAI
+  openai:
+    model: "gpt-4-turbo-preview"
+    api_key_env: "OPENAI_API_KEY"
+    temperature: 0.7
+    max_tokens: 2048
+    timeout: 30
+    
+  # Anthropic Claude
+  anthropic:
+    model: "claude-3-sonnet-20240229"
+    api_key_env: "ANTHROPIC_API_KEY"
+    temperature: 0.7
+    max_tokens: 2048
+    timeout: 30
+
+# ═══════════════════════════════════════════════════════════
+# SAFETY LIMITS
+# ═══════════════════════════════════════════════════════════
+safety:
+  # Rate limiting
+  max_rps: 10  # Requests per second (0 = unlimited)
+  delay_between_requests: 0.1  # seconds
+  
+  # Budget controls
+  max_requests_per_scan: 10000
+  max_scan_duration: 3600  # seconds (1 hour)
+  
+  # Target restrictions
+  allowed_domains: []  # Empty = all domains
+  blocked_domains: []  # Always block these
+  
+  # Ethical constraints
+  respect_robots_txt: false
+  user_agent: "BBRAH/4.0 (Autonomous Security Testing)"
+  
+  # Stop conditions
+  stop_on_critical: false  # Stop after first critical finding
+  max_findings_per_type: 100
+
+# ═══════════════════════════════════════════════════════════
+# HTTP CLIENT SETTINGS
+# ═══════════════════════════════════════════════════════════
+http:
+  timeout: 10  # seconds
+  max_redirects: 5
+  verify_ssl: true
+  follow_redirects: true
+  
+  # Retries
+  retries: 3
+  retry_backoff: 2.0  # exponential backoff multiplier
+  
+  # Proxies (optional)
+  proxies:
+    http: ""  # e.g., "http://127.0.0.1:8080"
+    https: ""  # e.g., "https://127.0.0.1:8080"
+  
+  # User agents rotation
+  rotate_user_agent: true
+  user_agents:
+    - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36"
+    - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36"
+    - "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0"
+
+# ═══════════════════════════════════════════════════════════
+# ADVANCED FEATURES
+# ═══════════════════════════════════════════════════════════
+advanced:
+  # Docker integration for PoC validation
+  docker:
+    enabled: true
+    image: "python:3.12-slim"
+    cleanup: true  # Auto-remove containers
+    
+  # Genetic algorithm settings
+  genetic:
+    elitism_rate: 0.2
+    crossover_rate: 0.7
+    mutation_rate: 0.3
+    fitness_threshold: 0.85
+    
+  # WAF fingerprinting
+  waf_detection:
+    enabled: true
+    signatures_db: "./modules/data/waf_signatures.json"
+    hash_profiling: true
+    
+  # Reconnaissance depth
+  recon:
+    subdomain_enumeration: true
+    port_scanning: true
+    tech_detection: true
+    js_secret_mining: true
+    github_dorking: false  # Requires API key
+
+# ═══════════════════════════════════════════════════════════
+# LOGGING & DEBUGGING
+# ═══════════════════════════════════════════════════════════
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "./bbrah.log"
+  console: true
+  colorize: true
+  
+  # What to log
+  log_requests: false  # Log all HTTP requests (verbose)
+  log_responses: false  # Log all HTTP responses (very verbose)
+  log_state_bus: false  # Log state bus events
+
+# ═══════════════════════════════════════════════════════════
+# REPORTING
+# ═══════════════════════════════════════════════════════════
+reporting:
+  # Include only verified findings
+  tp_only: true
+  
+  # Report sections
+  include_recon: true
+  include_vulnerabilities: true
+  include_poc: true
+  include_recommendations: true
+  
+  # Branding
+  author: "BBRAH Framework"
+  company: ""  # Your company name (optional)
+  
+  # Export formats
+  export_json: true
+  export_markdown: true
+  export_pdf: false  # Requires reportlab
