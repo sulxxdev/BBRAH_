@@ -32,7 +32,7 @@ import json
 import urllib.parse
 from datetime import datetime
 from pathlib import Path
-from typing import Optional
+from typing import Optional, Dict
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -1367,7 +1367,16 @@ def _guess_db(error: str) -> str:
 # MAIN ENTRY POINT
 # ─────────────────────────────────────────
 
-async def intelligent_hunt(domain: str, aggressive: bool = False, progress_callback=None, callback_url: str = None, profile: str = "default") -> dict:
+async def intelligent_hunt(
+    domain: str, 
+    aggressive: bool = False, 
+    progress_callback=None, 
+    callback_url: str = None, 
+    profile: str = "default", 
+    mode: str = "balanced",
+    phase_mask: Optional[Dict[str, bool]] = None,
+    resume_state: Optional[Dict] = None,
+) -> dict:
     """
     Run the full intelligent bug hunting pipeline.
 
@@ -1388,6 +1397,38 @@ async def intelligent_hunt(domain: str, aggressive: bool = False, progress_callb
     Returns knowledge graph with all findings + exploits.
     """
     knowledge = TargetKnowledge(domain=domain)
+
+    # ═══════════════════════════════════════════════
+    # RESUME LOGIC: Restore from saved state if provided
+    # ═══════════════════════════════════════════════
+    if resume_state:
+        saved = resume_state
+        # Restore knowledge
+        knowledge.endpoints = saved.get("endpoints", [])
+        knowledge.parameters = saved.get("parameters", [])
+        knowledge.forms = saved.get("forms", [])
+        knowledge.reflected_params = saved.get("reflected_params", [])
+        knowledge.api_endpoints = saved.get("api_endpoints", [])
+        knowledge.waf_detected = saved.get("waf", "")
+        for f in saved.get("findings", []):
+            knowledge.findings.append(f)
+        
+        # Skip phases already completed
+        completed_phase = saved.get("phase", "")
+        phase_order = [
+            "discover", "smart_wordlist", "js_recon", "xss", "sqli", "redirect",
+            "ssrf", "cors", "csrf", "lfi", "context_xss", "time_sqli", "idor",
+            "diff", "api_probe", "deep", "advanced", "jwt", "nosql", "graphql",
+            "upload", "dom_xss", "xxe", "ssrf_attack", "pp", "race", "ssti",
+            "payment", "deser", "extras", "oauth", "cloud_infra", "blind", "chain", "nuclei",
+        ]
+        if completed_phase in phase_order:
+            skip_index = phase_order.index(completed_phase)
+            if phase_mask is None:
+                phase_mask = {}
+            for name in phase_order[:skip_index + 1]:
+                phase_mask[name] = False
+        cb("resume", f"Resumed from phase '{completed_phase}', {len(knowledge.findings)} findings restored.")
 
     # Fix Windows encoding issues globally
     import sys as _sys
@@ -1562,21 +1603,34 @@ async def intelligent_hunt(domain: str, aggressive: bool = False, progress_callb
         except BaseException as e:
             cb("waf_done", f"WAF fingerprint: {e}")
 
-        cb("discover", "Mapping attack surface...")
-        await discover_endpoints(domain, knowledge, client)
-        # Sanitize and cap -- remove non-ASCII URLs, cap to prevent RAM overload
-        def _safe_url(u):
-            try:
-                return u.encode('ascii', errors='ignore').decode('ascii')
-            except Exception:
-                return ""
-        knowledge.endpoints   = [u for u in knowledge.endpoints[:100] if _safe_url(u)]
-        knowledge.parameters  = knowledge.parameters[:100]
-        knowledge.js_files    = [u for u in knowledge.js_files[:50] if _safe_url(u)]
+        # ═══════════════════════════════════════════════
+        # Phase 1: DISCOVERY -- Subdomains, endpoints, params
+        # ═══════════════════════════════════════════════
+        if not phase_mask or phase_mask.get("discover", True):
+            cb("discover", "Mapping attack surface...")
+            await discover_endpoints(domain, knowledge, client)
+            # Sanitize and cap -- remove non-ASCII URLs, cap to prevent RAM overload
+            def _safe_url(u):
+                try:
+                    return u.encode('ascii', errors='ignore').decode('ascii')
+                except Exception:
+                    return ""
+            knowledge.endpoints   = [u for u in knowledge.endpoints[:100] if _safe_url(u)]
+            knowledge.parameters  = knowledge.parameters[:100]
+            knowledge.js_files    = [u for u in knowledge.js_files[:50] if _safe_url(u)]
 
-        # Brief pause to let connections settle after crawling
-        await asyncio.sleep(0.5)
-        cb("discover_done", f"{len(knowledge.endpoints)} endpoints, {len(knowledge.parameters)} params, {len(knowledge.js_files)} JS")
+            # Brief pause to let connections settle after crawling
+            await asyncio.sleep(0.5)
+            cb("discover_done", f"{len(knowledge.endpoints)} endpoints, {len(knowledge.parameters)} params, {len(knowledge.js_files)} JS")
+            
+            # Save state after phase completion
+            try:
+                from modules.scan_state import save_state
+                save_state(domain, knowledge, "discover")
+            except Exception:
+                pass
+        else:
+            cb("discover_skip", "Phase 'discover' skipped via phase_mask")
 
         # ═══════════════════════════════════════════════
         # Phase 1a: DNS RECON (zone transfer, vhost, ASN, OS, reverse DNS)
@@ -2294,6 +2348,36 @@ async def intelligent_hunt(domain: str, aggressive: bool = False, progress_callb
                 knowledge.add_finding(f["type"], f["severity"], f["location"], f["evidence"], f.get("payload", ""), f.get("remediation", ""))
             knowledge.attempts += ssrf_results.get("tested", 0)
             cb("ssrf_done", f"{len(ssrf_results.get('findings', []))} SSRF findings")
+            
+            # ═══════════════════════════════════════════════
+            # Phase 5g-CLOUD: Auto Cloud Exploitation (if SSRF found & mode allows)
+            # ═══════════════════════════════════════════════
+            if mode in ["deep", "cloud"] and ssrf_results.get("findings"):
+                try:
+                    from modules.cloud_infra_scanner import hunt_cloud_from_ssrf
+                    cb("cloud_infra", "SSRF detected! Launching cloud infrastructure exploitation...")
+                    cloud_results = await asyncio.wait_for(
+                        hunt_cloud_from_ssrf(
+                            domain=domain,
+                            ssrf_findings=ssrf_results.get("findings", []),
+                            validate_creds=True
+                        ),
+                        timeout=120
+                    )
+                    for f in cloud_results.findings:
+                        knowledge.add_finding(
+                            vuln_type=f.title,
+                            severity=f.severity,
+                            location=f.location,
+                            evidence=f.evidence,
+                            payload=f.location,
+                            remediation=f.remediation
+                        )
+                    if cloud_results.valid_credentials:
+                        cb("cloud_creds", f"CRITICAL: {len(cloud_results.valid_credentials)} valid cloud credentials extracted!")
+                    cb("cloud_infra_done", f"{len(cloud_results.findings)} cloud findings")
+                except Exception as e:
+                    cb("cloud_infra_done", f"Cloud exploit: {e}")
         except BaseException as e:
             cb("ssrf_done", f"SSRF: {e}")
 

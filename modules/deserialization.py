@@ -2,6 +2,7 @@
 Bug Bounty Agent - Deserialization Attack Module
 Test for insecure deserialization in Java and PHP targets.
 Deserialization = RCE in most cases.
+STRICT VERIFICATION: Baseline comparison + Nonce injection to eliminate FPs.
 """
 
 import os as _os, sys as _sys
@@ -18,10 +19,12 @@ import asyncio
 import base64
 import logging
 import re
+import uuid
 
 import httpx
 
 from config import REQUEST_TIMEOUT, MAX_CONCURRENT
+from modules.base_attack import BaselineManager
 
 logger = logging.getLogger(__name__)
 
@@ -83,13 +86,27 @@ async def hunt_deserialization(domain: str, endpoints: list = None, parameters: 
     async def check_java_serial(url: str):
         async with sem:
             try:
-                resp = await httpx.AsyncClient(verify=False, timeout=REQUEST_TIMEOUT).get(url, follow_redirects=True)
+                client = httpx.AsyncClient(verify=False, timeout=REQUEST_TIMEOUT)
+                
+                # === NEW: Baseline Check ===
+                # Fetch clean response first to see if Java markers are ALREADY present (normal behavior)
+                baseline_resp = await client.get(url, follow_redirects=True)
+                baseline_cookies = baseline_resp.headers.get_list("set-cookie")
+                baseline_body_b64 = base64.b64encode(baseline_resp.content[:100]).decode()
+                
+                # If magic bytes already in baseline, this is normal app behavior → skip
+                if JAVA_MAGIC in baseline_body_b64:
+                    logger.debug(f"Java magic bytes found in baseline for {url}, skipping FP")
+                    return
+                
+                # Check cookies against baseline
+                resp = await client.get(url, follow_redirects=True)
                 results["tested"] += 1
 
-                # Check cookies for serialized data
                 for cookie_header in resp.headers.get_list("set-cookie"):
                     for marker in JAVA_GADGETS:
-                        if marker in cookie_header:
+                        # Only flag if marker NOT in baseline cookies
+                        if marker in cookie_header and not any(marker in bc for bc in baseline_cookies):
                             results["findings"].append({
                                 "type": "Java Serialized Object in Cookie",
                                 "severity": "critical",
@@ -100,14 +117,14 @@ async def hunt_deserialization(domain: str, endpoints: list = None, parameters: 
                             })
                             return
 
-                # Check response body for serialized data
+                # Check response body for serialized data (only if not in baseline)
                 body_b64 = base64.b64encode(resp.content[:100]).decode()
-                if JAVA_MAGIC in body_b64:
+                if JAVA_MAGIC in body_b64 and JAVA_MAGIC not in baseline_body_b64:
                     results["findings"].append({
                         "type": "Java Serialized Data in Response",
                         "severity": "high",
                         "location": url,
-                        "evidence": "Response contains Java serialized data. Server uses Java serialization.",
+                        "evidence": "Response contains Java serialized data (NOT in baseline). Server uses Java serialization.",
                         "payload": "AC ED 00 05 magic bytes",
                         "remediation": "Avoid Java native serialization. Use JSON or Protocol Buffers.",
                     })

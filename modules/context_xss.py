@@ -219,12 +219,19 @@ def detect_context(html: str, canary: str) -> list[str]:
 
 async def context_aware_xss(domain: str, params: list[dict], forms: list[dict] = None) -> dict:
     """
-    Smart XSS testing:
-    1. Inject canary to find reflection points
-    2. Detect context of each reflection
-    3. Use context-specific payloads to break out
+    Smart XSS testing with strict verification:
+    1. Establish baseline
+    2. Inject canary + nonce to find reflection points
+    3. Verify nonce is NOT in baseline (rules out cached content)
+    4. Detect context of each reflection
+    5. Use context-specific payloads with nonce verification
     """
+    from modules.base_attack import BaselineManager, NoncePayloadFactory, ResponseAnalyzer
+    import uuid
+    
     results = {"findings": [], "tested": 0, "reflections_found": 0}
+    baseline_mgr = BaselineManager()
+    analyzer = ResponseAnalyzer()
 
     base_url = f"https://{domain}"
     try:
@@ -236,6 +243,10 @@ async def context_aware_xss(domain: str, params: list[dict], forms: list[dict] =
     sem = asyncio.Semaphore(MAX_CONCURRENT)
 
     async with httpx.AsyncClient(verify=False, timeout=REQUEST_TIMEOUT) as client:
+        # Establish baseline first
+        await baseline_mgr.record_baseline(client, base_url)
+        baseline = baseline_mgr.get_baseline(base_url)
+        baseline_body = baseline.get("body_sample", "").lower()
 
         # Test GET parameters
         for param_info in params[:25]:
@@ -246,45 +257,56 @@ async def context_aware_xss(domain: str, params: list[dict], forms: list[dict] =
 
             async with sem:
                 try:
-                    # Step 1: Inject canary
-                    canary_url = f"{url}?{param}={CANARY}"
+                    # Step 1: Inject canary + unique nonce
+                    nonce = uuid.uuid4().hex[:8]
+                    canary_value = f"{CANARY}-{nonce}"
+                    canary_url = f"{url}?{param}={canary_value}"
                     resp = await client.get(canary_url, headers={"User-Agent": USER_AGENTS[0]}, follow_redirects=True)
                     results["tested"] += 1
-
-                    if CANARY not in resp.content.decode('utf-8', errors='replace'):
-                        continue  # Not reflected
+                    
+                    body = resp.content.decode('utf-8', errors='replace')
+                    
+                    # CRITICAL: Nonce must be reflected (proves response is from OUR request)
+                    if nonce not in body or CANARY not in body:
+                        continue
+                    
+                    # CRITICAL: Canary pattern must NOT be in baseline (rules out pre-existing content)
+                    if CANARY.lower() in baseline_body:
+                        continue
 
                     results["reflections_found"] += 1
 
                     # Step 2: Detect context
-                    contexts = detect_context(resp.content.decode('utf-8', errors='replace'), CANARY)
+                    contexts = detect_context(body, canary_value)
 
                     if not contexts:
                         contexts = ["html_body"]  # Default fallback
 
-                    # Step 3: Try context-specific payloads
+                    # Step 3: Try context-specific payloads WITH NONCE
                     for context in contexts:
                         payloads = CONTEXT_PAYLOADS.get(context, CONTEXT_PAYLOADS["html_body"])
 
                         for payload in payloads[:3]:  # Top 3 per context
                             try:
-                                encoded = urllib.parse.quote(payload, safe='')
+                                # Embed nonce in payload without breaking syntax
+                                nonced_payload = f"{payload}<!--{nonce}-->"
+                                encoded = urllib.parse.quote(nonced_payload, safe='')
                                 test_url = f"{url}?{param}={encoded}"
                                 resp2 = await client.get(test_url, headers={"User-Agent": USER_AGENTS[0]}, follow_redirects=True)
                                 results["tested"] += 1
 
-                                body = resp2.text
+                                body2 = resp2.text
 
-                                # Check if payload landed unescaped
-                                # For JS context, check for the payload as-is
-                                # For HTML context, check for the tag
-                                if payload in body:
+                                # STRICT VERIFICATION: Both nonce AND payload must be present
+                                is_xss, _ = analyzer.check_reflected_xss(body2, payload, nonce)
+                                if is_xss and payload in body2:
                                     results["findings"].append({
-                                        "type": f"Context-Aware XSS ({context})",
+                                        "type": f"Context-Aware XSS ({context}) [VERIFIED]",
                                         "severity": "critical" if "script" in context else "high",
                                         "location": f"{url}?{param}=",
-                                        "evidence": f"Reflection context: {context}. Payload broke out of context successfully.",
+                                        "evidence": f"Reflection context: {context}. Nonce {nonce} confirmed. Payload broke out of context successfully.",
                                         "payload": payload,
+                                        "nonce": nonce,
                                         "remediation": f"Context: {context}. Apply context-specific output encoding for '{param}'.",
                                     })
                                     break  # Found XSS in this context, move on

@@ -20,6 +20,7 @@ import logging
 import re
 import time
 import urllib.parse
+import uuid
 from typing import Optional
 
 import httpx
@@ -251,9 +252,15 @@ async def test_business_logic(domain: str, forms: list = None) -> dict:
 
                         # Check for privilege escalation indicators
                         if param in ("role", "is_admin", "admin", "access_level", "user_type", "permission"):
-                            if size_diff > 200:
-                                admin_indicators = ["admin", "dashboard", "manage", "settings", "configuration", "users list"]
-                                if any(ind in body.lower() for ind in admin_indicators):
+                            # NEW: stricter check — must see specific admin-only content patterns
+                            admin_patterns = ["admin dashboard", "manage users", "site administration",
+                                              "administrator panel", "user management"]
+                            if size_diff > 200 and any(p in body for p in admin_patterns):
+                                # additional verification: inject a nonce in the same request and check reflection
+                                nonce = uuid.uuid4().hex[:8]
+                                test_url2 = f"{test_url}&bbrah_nonce={nonce}"
+                                resp2 = await client.get(test_url2, headers={"User-Agent": USER_AGENTS[0]}, follow_redirects=True)
+                                if nonce in resp2.text:
                                     results["findings"].append({
                                         "type": "Privilege Escalation via Parameter",
                                         "severity": "critical",
@@ -546,14 +553,19 @@ async def test_cache_poisoning(domain: str) -> dict:
 
                 # Check if the injected value appears in the response
                 if header_value in body and header_value not in clean_body:
-                    results["findings"].append({
-                        "type": "Web Cache Poisoning",
-                        "severity": "high",
-                        "location": base_url,
-                        "evidence": f"Header '{header_name}: {header_value}' reflected in response. If cached, this poisons the cache for all users.",
-                        "payload": f"{header_name}: {header_value}",
-                        "remediation": "Don't use unkeyed headers to generate response content. Add Vary header for reflected inputs.",
-                    })
+                    # NEW: Confirm cache by sending a second normal request
+                    await asyncio.sleep(0.5)
+                    confirm_resp = await client.get(base_url, headers={"User-Agent": USER_AGENTS[0]})
+                    if header_value in confirm_resp.text:
+                        results["findings"].append({
+                            "type": "Web Cache Poisoning",
+                            "severity": "high",
+                            "location": base_url,
+                            "evidence": f"Header '{header_name}: {header_value}' reflected in response. If cached, this poisons the cache for all users.",
+                            "payload": f"{header_name}: {header_value}",
+                            "remediation": "Don't use unkeyed headers to generate response content. Add Vary header for reflected inputs.",
+                        })
+                    # else: just a reflected header, not cache poisoning → skip
 
                 # Check if redirect is influenced
                 location = resp.headers.get("location", "")

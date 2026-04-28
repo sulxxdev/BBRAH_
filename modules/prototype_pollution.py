@@ -2,6 +2,7 @@
 Bug Bounty Agent - Prototype Pollution Module
 Pollute JavaScript object prototypes via JSON merge operations.
 Can lead to XSS, RCE, privilege escalation in Node.js apps.
+STRICT VERIFICATION: Unique nonce pollution values to eliminate FPs.
 """
 
 import os as _os, sys as _sys
@@ -18,6 +19,7 @@ import asyncio
 import json
 import logging
 import re
+import uuid
 
 import httpx
 
@@ -89,10 +91,29 @@ async def hunt_prototype_pollution(domain: str, endpoints: list = None, forms: l
     async def test_server_pp(url: str, payload: dict):
         async with sem:
             try:
+                # === NEW: Generate unique nonce for pollution value ===
+                # Instead of generic "polluted": "true", use unique token to prove OUR payload worked
+                nonce = f"PP_{uuid.uuid4().hex[:8]}"
+                
+                # Modify payload to use our unique nonce
+                nonced_payload = {}
+                for key, value in payload.items():
+                    if isinstance(value, dict):
+                        # Replace any "polluted" values with our nonce
+                        new_val = {}
+                        for k, v in value.items():
+                            if k == "polluted" or (isinstance(v, str) and v == "true"):
+                                new_val[k] = nonce
+                            else:
+                                new_val[k] = v
+                        nonced_payload[key] = new_val
+                    else:
+                        nonced_payload[key] = value
+                
                 # Try PUT (common for update operations)
                 resp = await httpx.AsyncClient(verify=False, timeout=REQUEST_TIMEOUT).put(
                     url,
-                    json=payload,
+                    json=nonced_payload,
                     headers={"Content-Type": "application/json"},
                 )
                 results["tested"] += 1
@@ -100,39 +121,45 @@ async def hunt_prototype_pollution(domain: str, endpoints: list = None, forms: l
                 # Check if pollution worked
                 body = resp.content.decode('utf-8', errors='replace').lower()
                 if resp.status_code in [200, 201, 204]:
-                    # Check if "polluted" appears in any subsequent response
+                    # Check if our UNIQUE nonce appears in any subsequent response
+                    # This proves OUR specific pollution payload was merged, not just random "polluted" text
                     check = await httpx.AsyncClient(verify=False, timeout=REQUEST_TIMEOUT).get(
                         url, follow_redirects=True
                     )
                     results["tested"] += 1
 
-                    if "polluted" in check.text.lower() or '"polluted":"true"' in check.text.lower():
+                    if nonce in check.text or nonce.lower() in check.text.lower():
                         results["findings"].append({
                             "type": "Server-Side Prototype Pollution",
                             "severity": "critical",
                             "location": url,
-                            "evidence": "Prototype pollution payload persisted. __proto__ properties are being merged into objects.",
-                            "payload": json.dumps(payload),
+                            "evidence": f"Prototype pollution payload persisted with unique nonce '{nonce}'. __proto__ properties are being merged into objects.",
+                            "payload": json.dumps(nonced_payload),
                             "remediation": "Sanitize JSON input. Block __proto__, constructor, prototype keys. Use Object.create(null).",
                         })
                         return True
 
-                    # Check for privilege escalation indicators
+                    # Check for privilege escalation indicators (still require nonce for extra confidence)
                     if any(w in check.text.lower() for w in ["admin", "isadmin", "role.*admin"]):
-                        results["findings"].append({
-                            "type": "Prototype Pollution (Privilege Escalation)",
-                            "severity": "critical",
-                            "location": url,
-                            "evidence": "Prototype pollution may have escalated privileges. Admin indicators found after pollution.",
-                            "payload": json.dumps(payload),
-                            "remediation": "Sanitize JSON input. Block __proto__ keys in all merge operations.",
-                        })
-                        return True
+                        # Extra verification: send another request to see if nonce persists
+                        check2 = await httpx.AsyncClient(verify=False, timeout=REQUEST_TIMEOUT).get(
+                            url, follow_redirects=True
+                        )
+                        if nonce in check2.text:
+                            results["findings"].append({
+                                "type": "Prototype Pollution (Privilege Escalation)",
+                                "severity": "critical",
+                                "location": url,
+                                "evidence": f"Prototype pollution escalated privileges with nonce '{nonce}'. Admin indicators found after pollution.",
+                                "payload": json.dumps(nonced_payload),
+                                "remediation": "Sanitize JSON input. Block __proto__ keys in all merge operations.",
+                            })
+                            return True
 
                 # Also try POST
                 resp2 = await httpx.AsyncClient(verify=False, timeout=REQUEST_TIMEOUT).post(
                     url,
-                    json=payload,
+                    json=nonced_payload,
                     headers={"Content-Type": "application/json"},
                 )
                 results["tested"] += 1

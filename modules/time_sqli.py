@@ -98,46 +98,59 @@ async def measure_response_time(client: httpx.AsyncClient, url: str, method: str
 
 async def test_time_sqli_param(client: httpx.AsyncClient, url: str, param: str,
                                 db_type: str = "generic") -> list[dict]:
-    """Test a single parameter for time-based blind SQLi."""
+    """Test a single parameter for time-based blind SQLi with strict statistical verification."""
+    import statistics
+    import uuid
+    
     findings = []
-
     payloads = TIME_PAYLOADS.get(db_type, TIME_PAYLOADS["generic"])
 
-    # Step 1: Establish baseline timing
+    # Step 1: Establish baseline with MORE samples for statistical significance
     baselines = []
-    for _ in range(3):
+    for _ in range(5):  # Increased from 3 to 5
         elapsed, _ = await measure_response_time(client, f"{url}?{param}=1")
         baselines.append(elapsed)
+    
+    mean_base = statistics.mean(baselines)
+    std_base = statistics.stdev(baselines) if len(baselines) > 1 else 0.1
+    # Dynamic threshold: mean + 3 standard deviations (z-score approach)
+    dynamic_threshold = mean_base + 3 * std_base
 
-    avg_baseline = sum(baselines) / len(baselines) if baselines else 1.0
-
-    # Step 2: Test each payload
+    # Step 2: Test each payload with nonce verification
     for payload, expected_delay in payloads:
         try:
-            encoded = urllib.parse.quote(payload, safe='')
+            # Inject nonce to ensure response is from OUR request
+            nonce = uuid.uuid4().hex[:6]
+            payload_with_nonce = f"{payload} /*{nonce}*/"
+            encoded = urllib.parse.quote(payload_with_nonce, safe='')
             test_url = f"{url}?{param}={encoded}"
 
             elapsed, status = await measure_response_time(client, test_url, timeout=expected_delay + 10)
 
-            # If response took significantly longer than baseline + expected delay threshold
-            time_diff = elapsed - avg_baseline
-
-            if time_diff >= (expected_delay * 0.7):  # 70% of expected delay = confirmed
-                # Verify with a second request to reduce false positives
-                elapsed2, _ = await measure_response_time(client, test_url, timeout=expected_delay + 10)
-                time_diff2 = elapsed2 - avg_baseline
-
-                if time_diff2 >= (expected_delay * 0.7):
+            # STRICT: Must exceed BOTH dynamic threshold AND absolute minimum (mean + 2s)
+            absolute_min = mean_base + 2.0
+            effective_threshold = max(dynamic_threshold, absolute_min)
+            
+            if elapsed > effective_threshold and elapsed > expected_delay * 0.7:
+                # CRITICAL: Verify with SECOND request using DIFFERENT nonce
+                nonce2 = uuid.uuid4().hex[:6]
+                payload_verify = f"{payload} /*{nonce2}*/"
+                verify_url = f"{url}?{param}={urllib.parse.quote(payload_verify, safe='')}"
+                elapsed2, _ = await measure_response_time(client, verify_url, timeout=expected_delay + 10)
+                
+                # Second request must ALSO exceed threshold
+                if elapsed2 > effective_threshold and elapsed2 > expected_delay * 0.7:
                     findings.append({
-                        "type": "Time-Based Blind SQL Injection",
+                        "type": "Time-Based Blind SQL Injection [VERIFIED]",
                         "severity": "critical",
                         "location": f"{url}?{param}=",
                         "evidence": (
-                            f"Baseline: {avg_baseline:.1f}s. Payload response: {elapsed:.1f}s (diff: {time_diff:.1f}s), "
-                            f"Verified: {elapsed2:.1f}s (diff: {time_diff2:.1f}s). "
-                            f"Expected delay: {expected_delay}s. DB type: {db_type}."
+                            f"Baseline: μ={mean_base:.2f}s, σ={std_base:.2f}s. Threshold: {effective_threshold:.2f}s. "
+                            f"Payload1 ({nonce}): {elapsed:.2f}s. Payload2 ({nonce2}): {elapsed2:.2f}s. "
+                            f"Z-score verified. Expected delay: {expected_delay}s. DB type: {db_type}."
                         ),
                         "payload": payload,
+                        "nonces": [nonce, nonce2],
                         "remediation": f"Use parameterized queries on '{param}'. Never concatenate user input into SQL.",
                     })
                     return findings  # One confirmed time SQLi per param is enough

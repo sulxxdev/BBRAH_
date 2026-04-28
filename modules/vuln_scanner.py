@@ -16,6 +16,7 @@ if _sys.platform == "win32":
 import asyncio
 import logging
 import random
+import uuid
 from dataclasses import dataclass, asdict
 from typing import Optional
 
@@ -25,6 +26,7 @@ from config import (
     REQUEST_TIMEOUT, MAX_CONCURRENT, USER_AGENTS,
     SENSITIVE_PATHS, SECURITY_HEADERS,
 )
+from modules.base_attack import BaselineManager
 
 logger = logging.getLogger(__name__)
 
@@ -49,30 +51,51 @@ async def check_sensitive_path(
     base_url: str,
     path: str,
     sem: asyncio.Semaphore,
+    baseline_mgr: 'BaselineManager' = None,   # new param
 ) -> Optional[Finding]:
-    """Check if a sensitive path is accessible."""
+    """Check if a sensitive path is accessible with strict verification."""
     async with sem:
         url = f"{base_url.rstrip('/')}{path}"
         try:
+            # Get baseline first (if not already)
+            baseline = {}
+            if baseline_mgr:
+                baseline = baseline_mgr.get_baseline(base_url) or {}
+            
             response = await client.get(
                 url,
                 headers={"User-Agent": random.choice(USER_AGENTS)},
                 timeout=REQUEST_TIMEOUT,
-                follow_redirects=False,  # Don't follow redirects for sensitive files
+                follow_redirects=False,
             )
-
             status = response.status_code
             content = response.text[:500].lower()
-            content_type = response.headers.get("content-type", "").lower()
             content_length = len(response.text)
-
-            # Skip if redirect (usually means auth required = good)
-            if status in (301, 302, 303, 307, 308):
+            
+            # Skip redirects and empty pages
+            if status in (301, 302, 303, 307, 308) or (status == 200 and content_length < 50):
                 return None
+            
+            # ---- NEW: Baseline comparison ----
+            # If the page looks exactly like the homepage (same length, similar first bytes),
+            # it's likely a soft-404 or a catch-all → skip.
+            if baseline and status == 200:
+                base_len = baseline.get("length", 0)
+                base_sample = (baseline.get("body_sample", "") or "").lower()
+                if abs(content_length - base_len) < 50 and content[:100] == base_sample[:100]:
+                    return None  # probably a generic page
+            
+            # ---- NEW: Nonce-based verification for critical files ----
+            if status == 200 and any(kw in path for kw in [".env", ".git/config", "backup.sql"]):
+                # Add a unique marker to the URL to ensure it's not a cached copy
+                nonce = uuid.uuid4().hex[:8]
+                resp_nonce = await client.get(f"{url}?nonce={nonce}", 
+                                              headers={"User-Agent": random.choice(USER_AGENTS)})
+                if nonce not in resp_nonce.text:
+                    # The response doesn't reflect our nonce → it's likely a static/cached page, not a real file
+                    return None
 
-            # Skip if clearly a custom 404 page
-            if status == 200 and content_length < 50:
-                return None
+            # ... rest of the existing content checks ...
 
             # Determine severity and check for real exposure
             if status == 200:
@@ -335,9 +358,13 @@ async def scan_vulnerabilities(target: str) -> dict:
     sem = asyncio.Semaphore(MAX_CONCURRENT)
 
     # 1. Check sensitive paths
+    baseline_mgr = BaselineManager()
     async with httpx.AsyncClient(verify=False) as client:
+        # Record baseline first
+        await baseline_mgr.record_baseline(client, base_url)
+        
         path_tasks = [
-            check_sensitive_path(client, base_url, path, sem)
+            check_sensitive_path(client, base_url, path, sem, baseline_mgr)
             for path in SENSITIVE_PATHS
         ]
         path_results = await asyncio.gather(*path_tasks)
